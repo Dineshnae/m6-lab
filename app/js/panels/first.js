@@ -2,7 +2,7 @@
 import { CONFIG } from '../config.js';
 import { h, fix, show, missing, pending, link, verdict } from '../dom.js';
 import { failing } from '../pair.js';
-import { standing } from './common.js';
+import { standing, open as openSheet } from './common.js';
 
 const $ = (id) => document.getElementById(id);
 const target = (r, id) => (r.validation_targets ?? []).find((t) => t.id === id);
@@ -70,6 +70,16 @@ function trials(r) {
     : `${ids.map((id) => `${title(id)}: ${of(runs.filter((b) => b.task === id)).join(' of ')}`).join('. ')}${once ? '. One trial per model and task' : ''}${before === passes ? '' : `. With the first limits, before they were corrected: ${before} of ${all}`}` };
 }
 
+/** How many of the wrong answers with a known verdict do not pass, and by what they are stopped. */
+export function stopped(r) {
+  const all = (r.benchmark_controls ?? []).filter((q) => (q.kind === 'wrong' || q.kind === 'shortcut') && typeof q.solved === 'boolean'), out = all.filter((q) => !q.solved), check = out.filter((q) => q.reward >= 0.9995).length, open = all.length - out.length;
+  if (!all.length) return null;
+  return { value: `${out.length} of ${all.length}`, context: `${out.length - check} by the graders${check ? `, ${check} by a check that the simulations were really run` : ''}. ${open === 1 ? 'The other 1 passes; it is listed with the reason' : open ? `The other ${open} pass; they are listed with the reason` : 'None passes'}` };
+}
+
+/** A link that also opens a sheet of the section it leads to. */
+function sheetLink(id, key, ...text) { const a = h('a', { href: `#${id}` }, ...text); a.addEventListener('click', () => openSheet(id, key)); return a; }
+
 /** The numbers a tile shows. What the file does not say is looked up in the tables of the same file. */
 export function tile(r, q) {
   const t = target(r, q.target_id ?? { cp_rms_2308: 'A1', u95_cl_sweep: 'V7' }[q.id]), out = { label: q.label, value: q.value ?? (typeof t?.value === 'number' ? t.value : null), unit: q.unit, target: q.target ?? t?.target, met: q.met ?? (q.target ? under(q) : t?.met), context: q.context, source: q.source, link: q.link };
@@ -82,6 +92,8 @@ export function tile(r, q) {
     if (control) out.context = `${control.model}, the best control: ${show(control.field_rmse)}`;
   }
   if (q.id === 'agents' && missing(out.value)) { const all = trials(r); if (all) { out.value = all.value; out.context ??= all.context; } }
+  if (q.id === 'stopped' && missing(out.value)) { const all = stopped(r); if (all) { out.value = all.value; out.context ??= all.context; } }
+  out.sheet = { agents: 'models', stopped: 'tasks', surrogate_rmse: 'models' }[q.id];
   return out;
 }
 
@@ -98,14 +110,16 @@ export function firstScreen(app, r, error) {
   $('byline').replaceChildren(...(people || !missing(r.contact)
     ? [people, people && !missing(r.contact) ? '. ' : '', missing(r.contact) ? '' : mail ? h('a', { href: `mailto:${r.contact}` }, r.contact) : link(short(r.contact), r.contact), ...site]
     : [pending('Author and contact: pending')]));
+  if (!missing(r.repository)) { $('repo').setAttribute('href', r.repository); $('repo').removeAttribute('hidden'); }
+  $('actions').replaceChildren(h('a', { href: '#benchmark' }, 'See the agent benchmark'), ...(missing(r.repository) ? [] : [link('Code and data', r.repository)]), ...(mail ? [h('a', { href: `mailto:${r.contact}` }, 'Contact')] : []));
   $('tiles').replaceChildren(...(r.headline ?? []).map((q) => {
     const t = tile(r, q), have = !missing(t.value);
     return h('div.tile',
       h('div.value', have ? h('span', show(t.value), t.unit && h('small', ` ${t.unit}`)) : pending(), have && !missing(t.met) && verdict(t.met)),
-      h('div', t.link ? h('a', { href: `#${t.link}` }, t.label) : h('span', t.label),
+      h('div', t.link ? (t.sheet ? sheetLink(t.link, t.sheet, t.label) : h('a', { href: `#${t.link}` }, t.label)) : h('span', t.label),
         h('p', missing(t.target) ? '' : /^[≤≥\d]/.test(t.target) ? `Limit ${t.target.replace(/^≤ /, '')}` : t.target, !missing(t.target) && !missing(t.context) ? '. ' : '', t.context ?? '')));
   }));
-  $('tally').replaceChildren(...(tally(r) ? [`${tally(r)} `, h('a', { href: '#validation' }, 'All of them')] : []));
+  $('tally').replaceChildren(...(tally(r) ? [`${tally(r)} `, sheetLink('validation', 'targets', 'All of them')] : []));
   if (!missing(r.results_due) && (r.headline ?? []).every((q) => missing(tile(r, q).value))) $('tiles').after(h('p.note', `Results are due on ${r.results_due}.`));
   const { title, note, items = [] } = r.deliverables ?? {};
   $('offer').hidden = !items.length;

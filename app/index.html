@@ -31,14 +31,21 @@
 <a class="skip" href="#validation">Skip to the validation</a>
 <p id="devbar" hidden>This page is not final. Some results are still being computed.</p>
 <nav class="bar" aria-label="Sections">
-  <a class="brand" href="#first">M6 Lab</a>
+  <a class="brand" href="#first" aria-label="M6 Lab"><span>M6 Lab</span></a>
   <div class="links" id="links"><a href="#validation">Validation</a><a href="#benchmark">Benchmark</a><a href="#explorer">Explorer</a><a href="#surrogate">Surrogate</a><a href="#reproduce">Reproduce</a></div>
   <span class="state" id="state"></span>
+  <div class="tools"><a id="repo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><span>Code</span></a><button type="button" id="theme" aria-label="Light or dark page" title="Light or dark page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
 </nav>
 
 <main>
 <section id="first" class="first" aria-labelledby="claim">
-  <h1 id="claim">Steady RANS of the ONERA M6 wing, compared tap by tap with the wind tunnel.</h1>
+  <div class="pitch">
+    <p class="eyebrow">Transonic CFD, surrogate model, agent benchmark</p>
+    <h1 id="claim">Steady RANS of the ONERA M6 wing, compared tap by tap with the wind tunnel.</h1>
+    <p id="lead">A surrogate model on this page fills in the conditions between the runs.</p>
+    <div class="actions" id="actions"></div>
+    <p id="byline" class="byline" hidden></p>
+  </div>
 
   <div class="instrument" id="instrument" role="group" aria-label="Interactive wing">
     <div class="compare" id="compare" role="group" aria-label="Two wind-tunnel tests to compare" hidden></div>
@@ -85,12 +92,8 @@
     </form>
   </div>
 
-  <div class="findings">
-    <p id="lead">A surrogate model on this page fills in the conditions between the runs.</p>
-    <div id="tiles" class="tiles"></div>
-    <p id="tally" class="tally"></p>
-    <p id="byline" class="byline" hidden></p>
-  </div>
+  <div id="tiles" class="tiles"></div>
+  <p id="tally" class="tally"></p>
   <p id="summary" class="sr" role="status"></p>
 </section>
 
@@ -102,7 +105,7 @@
 <section id="explorer" class="band" aria-labelledby="explorer-title">
   <header class="head">
     <h2 id="explorer-title">Explorer</h2>
-    <p>Pressure at the seven tunnel stations for any condition: the surrogate everywhere, the CFD run and the tunnel readings where they are stored. The wing at the top of the page shows the same condition.</p>
+    <div><p>Pressure at the seven tunnel stations for any condition: the surrogate everywhere, the CFD run and the tunnel readings where they are stored. The wing at the top of the page shows the same condition.</p></div>
   </header>
   <p class="empty" id="explorer-error" hidden></p>
   <div class="desk">

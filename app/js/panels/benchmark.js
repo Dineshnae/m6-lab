@@ -2,7 +2,7 @@
 import { h, fix, show, missing, pending, link, command, tooltip, sourceLine } from '../dom.js';
 import { exactInterval } from '../physics.js';
 import { chart } from '../chart.js';
-import { panel, block, fold, grid, sharedSource } from './common.js';
+import { panel, tabs, block, fold, grid, sharedSource } from './common.js';
 
 const MANY = 3; // trials of one model on one task from which a rate says more than a list
 const pct = (v) => `${(100 * v).toFixed(0)} %`;
@@ -18,9 +18,11 @@ const scored = (r) => (r.benchmark_results ?? []).filter((q) => q.trials > 0 && 
 export function benchmark(app, r) {
   const tasks = r.benchmark_tasks ?? [], names = new Map(tasks.map((t) => [t.id, t.title])), taskName = (id) => names.get(id) ?? id;
   panel('benchmark', 'Benchmark', [`Engineering tasks with a checkable answer, built on the simulations of this project${scored(r).length ? ', and what AI agents did with them' : ''}.`, r.benchmark_grading],
-    overview(r, tasks), gaps(r, taskName), results(r, taskName),
-    tasks.length || !missing(r.benchmark_held_back?.text) ? h('div.block.details', h('h3', 'The tasks in detail'), ...tasks.map((t) => detail(r, t)), heldBack(r.benchmark_held_back)) : null,
-    failure(r, taskName), runIt(r));
+    ...tabs('benchmark', 'Parts of the benchmark', [
+      ['tasks', 'Tasks', null, overview(r, tasks), tasks.length || !missing(r.benchmark_held_back?.text) ? h('div.block.details', h('h3', 'The tasks in detail'), ...tasks.map((t) => detail(r, t)), heldBack(r.benchmark_held_back)) : null, runIt(r)],
+      ['models', 'Results by model', null, results(r, taskName)],
+      ['gaps', 'Known gaps', open(r).length || null, gaps(r, taskName)],
+      ['failure', 'One failure, explained', null, failure(r, taskName)]]));
 }
 
 // --- the overview --------------------------------------------------------------------------------------------------------------------
@@ -40,17 +42,19 @@ function overview(r, tasks) {
     ['Wrong analyses stopped', (t) => show(t.wrong_rejected), 'n'], ['Short cuts stopped', (t) => show(t.shortcuts_rejected), 'n'],
     ['Known gaps', (t) => { const own = rows.filter((q) => q.task === t.id); return own.length ? String(own.filter((q) => typeof q.solved === 'boolean' && !asItMust(q)).length || 'none') : pending(); }, 'n'], ['Trials of AI models', outcome]],
     { stack: true, className: 'overview' }),
-  rows.length ? h('p.note', `Wrong analyses and short cuts are complete answers whose verdict is known, scored by the same grader as the agents. A task is solved only with full credit in every part${failed.length ? `, so even a score of ${two(Math.max(...failed))} fails` : ''}.${
+  rows.length ? h('p.note.long', `Wrong analyses and short cuts are complete answers whose verdict is known, scored by the same grader as the agents. A task is solved only with full credit in every part${failed.length ? `, so even a score of ${two(Math.max(...failed))} fails` : ''}.${
     refused ? ` Full credit is not enough either when the files claim simulations that were never run: a second check compares them with the computing time that the agent really used. It stops ${refused} of the short cuts here, the grader all others that are stopped.` : ''} ${r.benchmark_controls_note ?? ''}`)
     : h('p.empty', 'Pending: no answer with a known verdict has been scored on real CFD data yet.'));
 }
 
-/** Every answer with the wrong verdict, with the reason. It is never folded away. */
+/** Every answer with the wrong verdict. */
+const open = (r) => (r.benchmark_controls ?? []).filter((q) => typeof q.solved === 'boolean' && !asItMust(q));
+/** They are listed with the reason. The tab says how many there are, so that they are not overlooked. */
 function gaps(r, taskName) {
-  const open = (r.benchmark_controls ?? []).filter((q) => typeof q.solved === 'boolean' && !asItMust(q));
-  if (!open.length) return null;
-  const strict = open.some((q) => !q.solved); // a right answer that fails
-  return block(strict ? 'Known gaps: answers with the wrong verdict' : 'Known gaps: answers that pass although they should not', grid(null, open, [
+  const list = open(r);
+  if (!list.length) return null;
+  const strict = list.some((q) => !q.solved); // a right answer that fails
+  return block(strict ? 'Known gaps: answers with the wrong verdict' : 'Known gaps: answers that pass although they should not', grid(null, list, [
     ['Answer', (q) => [h('b', q.submission), h('small', `${KINDS[q.kind] ?? q.kind}, ${taskName(q.task)}`)]], ['What was done', (q) => q.what ?? ''], ...(strict ? [['Verdict', (q) => h('span.missed', q.solved ? 'passes' : 'fails')]] : []), ['Why', (q) => q.note ?? '']],
   { stack: true, className: 'gaps' }));
 }
@@ -77,7 +81,7 @@ function list(rows, taskName, note) {
     ['Model', (q) => [h('b', q.model), version(q) && h('small', version(q))]], ...(task ? [] : [['Task', (q) => taskName(q.task)]]), ...(effort ? [] : [['Effort', (q) => show(q.effort)]]),
     ['Solved', (q) => `${q.passes} of ${q.trials}`, 'n'], ['Score', (q) => mean(q.mean_score), 'n'], ['Minutes', (q) => (Number.isFinite(q.wall_time_min) ? q.wall_time_min.toFixed(1) : ''), 'n'], ['Timed out', (q) => (q.timeouts ? String(q.timeouts) : ''), 'n'], ['Void', (q) => (q.voided ? String(q.voided) : ''), 'n'],
     ...(date ? [] : [['Date', (q) => show(q.date)]]), ['', (q) => [q.transcript_url ? link('transcript', q.transcript_url) : null, missing(q.note) ? null : h('small', q.note)]]], { stack: true, className: 'results' }),
-  h('p.note', `${single ? 'One trial shows that a model can solve the task, not how often it does. ' : ''}${facts}${facts ? ' ' : ''}${note}`));
+  h('p.note.long', `${single ? 'One trial shows that a model can solve the task, not how often it does. ' : ''}${facts}${facts ? ' ' : ''}${note}`));
 }
 
 /** From three trials on: the share solved with its interval, the mean score of each part, and all numbers in a fold. */

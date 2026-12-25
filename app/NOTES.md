@@ -1,7 +1,10 @@
 # Notes on the app
 
 ## The page
-- **Order**: claim, three results and the live wing on the first screen; directly below it the list `deliverables` of report.json; then Validation, Benchmark, Explorer, Surrogate, Reproduce.
+- **Order**: claim, the live wing and four results on the first screen; directly below it the list `deliverables` of report.json; then Validation, Benchmark, Explorer, Surrogate, Reproduce.
+- **Look**: the first screen, the navigation and the footer are dark in both themes; everything else follows the setting of the system or the button in the navigation. Every block is a card.
+- **Sheets**: Validation, Benchmark and Surrogate have a row of tabs (`tabs` in js/panels/common.js). What stands against the work can be seen without opening a sheet: the number of missed targets and of known gaps is on the tab itself.
+  A closed sheet has `hidden="until-found"`, so the search of the browser finds its text and opens it. Each sheet has an address, such as `#benchmark-gaps` or `#validation-targets`. Printed, all sheets are open.
 - **The claim** is one sentence made from target A1 and the row of test 2308, with the Mach number and the angle for which it holds. It says "matches" only if the limit is met. If it is missed, it compares
   the error with those of NASA's codes at the same taps (`anchor_context`), on their finest grids first. The lines below it give the numbers, the limit, and the tests of the same Mach number at which the simulation fails. While the result is pending they say only what is compared.
   `claim` in report.json replaces the sentence. An equal distance from the tunnel is not agreement between the codes, so the text below the seven section plots gives their distance from each other (`solution_distance`).
@@ -44,7 +47,7 @@
 
 ## Benchmark
 - Scores, limits, budgets and hashes are read from bench/ by dev/bench_to_report.mjs. It stops at a row of a task card that it does not know, and at a number in a text that is not in the row or sentence of the card that the text rests on.
-- One table comes first, a row per task. Then the known gaps: every submission with the wrong verdict, always in view, with the reason. The lists of rows with the right verdict and the parts of the score are in closed folds at all widths.
+- One table comes first, a row per task, with the number of known gaps. The gaps have a sheet of their own: every submission with the wrong verdict, with the reason. The lists of rows with the right verdict and the parts of the score are in closed folds at all widths.
 - Results of models are a table until one model has three trials on a task (`MANY` in js/panels/benchmark.js). From then on the share solved is drawn with its interval, and all numbers are in a fold.
 - Rows that would help to solve a task, or tell how the audit was put together, are counted but not shown (`HIDDEN` in the script).
 - The tile on the first screen counts the trials that solved a task and says how many trials each model had.
@@ -55,8 +58,8 @@
 - Lines are ribbons of constant width on the screen with mitred joints. Pulses run with the `time` attribute; `slowdown` gives the factor in the caption.
 - Surface lines have three levels (js/lines.js): while the wing is small every second or fourth line is drawn. The spacing comes from `settings.friction_spacing_m` of the flow file.
 - While surface lines are on, the pressure colours and the legend are paler, so that the lines read on them.
-- The camera takes the largest picture of the wing that touches neither the legend nor the buttons (`clear` in js/view3d.js). The legend has a solid ground, for a wing turned by hand. The label of the outermost station is hidden while the vortex lines run through it.
-- The caption is one running text of at most six lines, so that it stands under the wing at 1440 x 900 with all layers on. It says that the colours and the white line on the wing are the surrogate's. Heights above one chord are given with one decimal, the place where the shocks join as a share of the span.
+- The camera takes the largest picture of the wing that touches neither the legend nor the buttons (`clear` in js/view3d.js). The label of the outermost station is hidden while the vortex lines run through it.
+- The caption always says which solution the layers come from, and that the colours and the white line on the wing are the surrogate's. What each layer shows opens on request. Heights above one chord are given with one decimal, the place where the shocks join as a share of the span.
 - Pause stops the pulses. With `prefers-reduced-motion` they stand still until "Play" is pressed.
 
 ## Measured on the authoring laptop (Intel UHD Graphics, 24 December)

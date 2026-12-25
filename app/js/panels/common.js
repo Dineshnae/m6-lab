@@ -20,6 +20,42 @@ export const fold = (summary, ...content) => h('details', h('summary', summary),
 export const tuck = (summary, ...content) => h('details.tuck', { open: !NARROW.matches }, h('summary', summary), ...content);
 NARROW.addEventListener('change', () => { for (const d of document.querySelectorAll('details.tuck')) d.open = !NARROW.matches; });
 
+const sections = new Map();
+/** The sheets of a section with a row of tabs above them. sheets: [key, name, count or null, ...blocks]; one without blocks is left out.
+ *  A closed sheet stays in the page: the search of the browser finds its text and opens it, and open() does it for links. */
+export function tabs(id, name, sheets) {
+  const list = sheets.map(([key, title, count, ...blocks]) => ({ key, blocks: blocks.flat().filter(Boolean), title, count })).filter((q) => q.blocks.length);
+  const show = (k) => list.forEach((q, i) => {
+    q.tab.setAttribute('aria-selected', String(i === k)); q.tab.setAttribute('tabindex', i === k ? '0' : '-1');
+    if (i === k) q.sheet.removeAttribute('hidden'); else q.sheet.setAttribute('hidden', 'until-found');
+  });
+  for (const [i, q] of list.entries()) {
+    q.tab = h('button', { type: 'button', role: 'tab', id: `${id}-tab-${q.key}`, 'aria-controls': `${id}-${q.key}` }, q.title, missing(q.count) ? '' : h('small', q.count));
+    q.sheet = h('div.sheet', { role: 'tabpanel', id: `${id}-${q.key}`, 'aria-labelledby': `${id}-tab-${q.key}` }, ...q.blocks);
+    q.tab.addEventListener('click', () => { show(i); up(); });
+    q.sheet.addEventListener('beforematch', () => show(i));
+  }
+  const bar = h('div.tabs', h('div', { role: 'tablist', 'aria-label': name }, list.map((q) => q.tab)));
+  bar.addEventListener('keydown', (e) => {
+    const now = list.findIndex((q) => q.tab === document.activeElement), to = { ArrowRight: now + 1, ArrowLeft: now - 1, Home: 0, End: list.length - 1 }[e.key];
+    if (now < 0 || to === undefined) return;
+    e.preventDefault(); const k = (to + list.length) % list.length; show(k); list[k].tab.focus();
+  });
+  // Someone deep in a long sheet sees the beginning of the next one, not its middle.
+  const up = () => { const top = bar.parentElement.getBoundingClientRect().top - bar.offsetHeight; if (top < 0) scrollBy({ top: top - 8, behavior: 'instant' }); };
+  sections.set(id, (key) => { const k = list.findIndex((q) => q.key === key); if (k >= 0) show(k); });
+  show(0);
+  return [bar, ...list.map((q) => q.sheet)];
+}
+/** Opens one sheet of a section, for links that lead to it. */
+export const open = (id, key) => sections.get(id)?.(key);
+/** Goes to the place that an address names: a section, or one of its sheets, such as #benchmark-models, which is then opened. */
+export function goTo(hash) {
+  const [, id, key] = /^#([a-z]+)-([a-z]+)$/.exec(hash) ?? [];
+  if (sections.has(id)) open(id, key);
+  document.getElementById(sections.has(id) ? id : hash.slice(1))?.scrollIntoView();
+}
+
 /** Content that folds more on narrow screens: it is built again when the width of the window crosses the limit. */
 export function byWidth(make) {
   const box = h('div.block'), fill = () => box.replaceChildren(...make(NARROW.matches));

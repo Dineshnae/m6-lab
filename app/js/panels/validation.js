@@ -7,16 +7,23 @@ import { testPair, steepestRise } from '../pair.js';
 import { chart } from '../chart.js';
 import { planform } from '../planform.js';
 import { groupTests, rootChord } from '../data.js';
-import { sentence, standing, panel, block, fold, tuck, byWidth, grid, sharedSource } from './common.js';
+import { sentence, standing, panel, tabs, block, fold, tuck, byWidth, grid, sharedSource } from './common.js';
 
 const ANCHOR = '2308', DOT_LIMIT = 0.2; // the test that carries the targets; Cp difference at the ends of the dot colours
 const signed = (v, n) => `${v > 0 ? '+' : ''}${fix(v, n)}`;
 
 export function validation(app, r) {
   panel('validation', 'Validation', ['How far the simulation is from the wind tunnel, from NASA’s codes, from a second solver and from its own answer on finer grids.', r.targets_note],
-    seven(app, r), sideBySide(app, r), targets(r), everyTest(app, r), trailingEdge(r), gridStudy(r), h('div.pair.wide-left.roomy', secondSolver(r), flatPlate(r)),
-    block('Known weaknesses of the experiment and of the comparison', tuck(`${(r.experiment_weaknesses ?? []).length} points to keep in mind`, h('ul.plain.columns', (r.experiment_weaknesses ?? []).map((t) => h('li', t))))));
+    ...tabs('validation', 'Parts of the validation', [
+      ['tunnel', 'Wind tunnel', null, seven(app, r), sideBySide(app, r)],
+      ['tests', 'All tests', (r.tests ?? []).length || null, everyTest(app, r), trailingEdge(r)],
+      ['targets', 'Targets', verdicts(r), targets(r)],
+      ['grids', 'Grids and solvers', null, gridStudy(r), h('div.pair.wide-left.roomy', secondSolver(r), flatPlate(r))],
+      ['weaknesses', 'Weaknesses', (r.experiment_weaknesses ?? []).length || null, block('Known weaknesses of the experiment and of the comparison', h('ul.plain.columns', (r.experiment_weaknesses ?? []).map((t) => h('li', t))))]]));
 }
+
+/** For the tab: how many targets are met and missed, so that a missed one is seen before the sheet is open. */
+const verdicts = (r) => { const n = (what) => (r.validation_targets ?? []).filter((t) => standing(t) === what).length; return n('met') + n('missed') ? `${n('met')} met, ${n('missed')} missed` : null; };
 
 // --- the main figure -----------------------------------------------------------------------------------------------------------------
 
@@ -35,7 +42,7 @@ function seven(app, r) {
   const method = [...(r.method ?? []), !missing(r.uval_note) && { item: 'Uncertainty u_val', value: r.uval_note }].filter(Boolean);
   const out = block(`CFD against the wind tunnel${missing(r.anchor_grid) ? '' : `, grid ${r.anchor_grid}`}`,
     h('p', sentence(r.anchor_condition), have.length ? '' : ' The CFD curves are pending; the tunnel readings are shown alone.'), key,
-    h('div.seven', plots.map((p) => p.figure), guide), apart(r.solution_distance), missing(r.anchor_note) ? null : h('p.note', r.anchor_note),
+    h('div.seven', plots.map((p) => p.figure), guide), h('div.pair', apart(r.solution_distance), missing(r.anchor_note) ? null : h('p.note', r.anchor_note)),
     method.length ? fold('Method and reference values', h('dl.facts', method.map((m) => h('div', h('dt', m.item), h('dd', m.value))))) : null);
 
   // The readings need tunnel.csv only. The shape of the wing adds the plan view.
@@ -116,7 +123,7 @@ function sideBySide(app, r) {
   const [calm, poor] = pair, shares = pair.every(share) && poor.fails ? ` The wall shear points upstream on ${share(poor)} of the upper surface, against ${share(calm)} at ${calm.angle}.` : '';
   const out = block('Where it comes close, and where it fails', h('div.pair.cases', parts.map((p) => p.element)),
     h('ul.keys', h('li', h('i.wall-key'), h('span', 'flow line at the wall')), h('li', h('i.wall-key.back'), h('span', 'the same, running upstream')), markKey(['cfd', 'tunnel', 'star'])),
-    poor.fails && h('p', sentence(r.failure_text), shares, missing(r.failure_cause) ? '' : ` ${sentence(r.failure_cause)}`));
+    poor.fails && h('p.long', sentence(r.failure_text), shares, missing(r.failure_cause) ? '' : ` ${sentence(r.failure_cause)}`));
   Promise.all([app.tunnel, app.shape]).then(([tests, mesh]) => {
     const found = parts.map(({ c }) => onCurves(tests.find((t) => t.test === String(c.test)), mesh, r)?.sections[index] ?? []), low = Math.min(-1.5, ...found.flat().map((t) => t.cp), ...pair.flatMap((c) => c.upper_cp));
     for (const [i, { c, plan, plot, where, wait }] of parts.entries()) {

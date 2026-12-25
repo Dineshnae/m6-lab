@@ -6,7 +6,7 @@ import { chart } from '../chart.js';
 import { coverage } from '../coverage.js';
 import { errorMap } from '../condmap.js';
 import { CpPlot, DifferenceStrip, markKey } from '../cpplot.js';
-import { panel, block, sentence, byWidth } from './common.js';
+import { panel, tabs, block, sentence, byWidth } from './common.js';
 
 const by = (list) => { const m = new Map(); for (const p of list ?? []) m.set(p.model, [...(m.get(p.model) ?? []), p]); return [...m]; };
 
@@ -16,9 +16,10 @@ export function surrogate(app, r) {
     xLabel: 'training runs', yLabel: 'RMS error in Cp', x: { zero: true }, y: { zero: true }, digits: [0, 4], alt: 'The values for all training runs are in the table of this section.' });
   const bands = coverage(r).map(bandChart), charts = [curve, ...bands].filter(Boolean);
   panel('surrogate', 'Surrogate', ['How well the fast model reproduces CFD runs it has not seen. All errors here are against CFD, not against the tunnel.', r.surrogate_rule],
-    h((r.surrogate_tests ?? []).some((t) => t.hidden_runs && t.tunnel_runs) ? 'div.pair.roomy' : 'div.pair', block('Models compared', models(r)), h('div.block', mapOfErrors(app, r), weakSpot(r.surrogate_weak_spot, r.surrogate_area))),
-    charts.length ? h(charts.length === 3 ? 'div.charts.one-two' : 'div.charts', charts) : block('Learning curve and band', h('p.empty', 'Pending: error against the number of training runs, and the share of the wing inside the band.')),
-    worst(app, r.worst_case ?? {}));
+    ...tabs('surrogate', 'Parts of the tests of the surrogate', [
+      ['models', 'Models and weak places', null, h((r.surrogate_tests ?? []).some((t) => t.hidden_runs && t.tunnel_runs) ? 'div.pair.roomy' : 'div.pair', block('Models compared', models(r)), mapOfErrors(app, r)), weakSpot(r.surrogate_weak_spot, r.surrogate_area)],
+      ['band', 'Learning curve and band', null, charts.length ? h(charts.length === 3 ? 'div.charts.one-two' : 'div.charts', charts) : block('Learning curve and band', h('p.empty', 'Pending: error against the number of training runs, and the share of the wing inside the band.'))],
+      ['worst', 'Worst case', null, worst(app, r.worst_case ?? {})]]));
 }
 
 /** One row per model: cross-validation over the training runs, and the sets that played no part in training or in the choice of the model. On narrow screens the two numbers of a set share a cell. */
@@ -43,7 +44,7 @@ export function weakSpot(w, area) {
   if (ok(fast?.rmse)) say.push(['High Mach number', 'whole wing', `${fix(fast.rmse, 3)} in the ${fast.n} runs from Mach ${fast.from} on, ${fix(fast.rest_rmse, 3)} in the other ${fast.rest_n}`]);
   if (ok(w?.nose_sep)) say.push(['Separated flow behind the nose', w.place, `${fix(w.nose_sep, 3)} in the ${w.separated} runs that have it, all from ${fix(w.from_deg, 1)}° up, ${fix(w.nose_rest, 3)} in the others`]);
   if (ok(aside?.nose) && ok(aside.nose_cv) && aside.nose > aside.nose_cv) say.push(['Nose', 'in front of 10 % chord, inside the training range', `${fix(aside.nose, 3)} in the runs kept aside, ${fix(aside.nose_cv, 3)} in cross-validation`]);
-  return say.length ? h('div.block', h('h4', 'Where it is weakest'), h('ul.plain', say.map(([name, place, text]) => h('li', h('b', name), `${missing(place) ? '' : ` (${place})`}: ${text}.`)))) : null;
+  return say.length ? h('div.block', h('h3', 'Where it is weakest'), h('ul.plain.columns', say.map(([name, place, text]) => h('li', h('b', name), `${missing(place) ? '' : ` (${place})`}: ${text}.`)))) : null;
 }
 
 /** The map of Mach number and angle once more, every training run with the error of a surrogate that was fitted without it. */

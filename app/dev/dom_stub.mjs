@@ -25,6 +25,9 @@ class Node {
   insertBefore(c, at) { this.childNodes.splice(Math.max(0, this.childNodes.indexOf(at)), 0, text(c)); }
   after(...list) { this.parent?.append(...list); }
   get isConnected() { return true; }
+  get parentElement() { return this.parent ?? null; }
+  focus() { document.activeElement = this; }
+  scrollIntoView() { document.gone = this; }
   get children() { return this.childNodes.filter((c) => c.tagName); }
   get firstChild() { return this.childNodes[0] ?? null; }
   get lastElementChild() { return this.children.at(-1) ?? null; }

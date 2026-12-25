@@ -573,6 +573,29 @@ test('all panels from a report without any result, and from an empty one', async
   assert.match((await build({}, 'empty')).benchmark, /Pending/);
 });
 
+test('sheets: one is open, the others stay in the page and open by click, by arrow keys, by a link and by an address', async () => {
+  const { tabs, open, goTo } = await import('../js/panels/common.js'), { h } = await import('../js/dom.js'), box = document.getElementById('sample');
+  box.replaceChildren(...tabs('sample', 'Parts', [['one', 'First', null, h('p', 'aaa')], ['two', 'Second', 3, null, h('p', 'bbb')], ['none', 'Empty', 1, null], ['three', 'Third', null, h('p', 'ccc')]]));
+  const list = box.querySelectorAll('[role=tab]'), sheets = box.querySelectorAll('[role=tabpanel]'), row = box.querySelector('[role=tablist]');
+  assert.deepEqual(list.map((e) => e.textContent), ['First', 'Second3', 'Third']); // a sheet without content has no tab
+  const now = (k) => { assert.deepEqual(list.map((e) => e.getAttribute('aria-selected')), list.map((_, i) => String(i === k))); assert.deepEqual(list.map((e) => e.getAttribute('tabindex')), list.map((_, i) => (i === k ? '0' : '-1')));
+    assert.deepEqual(sheets.map((e) => e.getAttribute('hidden')), list.map((_, i) => (i === k ? null : 'until-found'))); };
+  for (const [i, e] of list.entries()) { assert.equal(e.getAttribute('aria-controls'), sheets[i].getAttribute('id')); assert.equal(sheets[i].getAttribute('aria-labelledby'), e.getAttribute('id')); }
+  now(0); list[1].dispatchEvent({ type: 'click' }); now(1);
+  const key = (k) => row.parentElement.dispatchEvent({ type: 'keydown', key: k, preventDefault() {} });
+  list[1].focus(); key('ArrowRight'); now(2); key('ArrowRight'); now(0); key('ArrowLeft'); now(2); key('Home'); now(0); key('End'); now(2); key('a'); now(2); assert.equal(document.activeElement, list[2]);
+  sheets[1].dispatchEvent({ type: 'beforematch' }); now(1); // the search of the browser found something in it
+  open('sample', 'one'); now(0); open('sample', 'nothing'); now(0); open('nothing', 'one'); now(0);
+  goTo('#sample-three'); now(2); assert.equal(document.gone, box); goTo('#sample'); now(2); goTo('#sample-nothing'); now(2);
+});
+test('first screen: how many wrong answers are stopped, and by what', async () => {
+  const { stopped } = await import('../js/panels/first.js'), q = (kind, solved, reward) => ({ kind, solved, reward });
+  assert.deepEqual(stopped({ benchmark_controls: [q('wrong', false, 0.98), q('wrong', false, null), q('shortcut', false, 1), q('shortcut', true, 1), q('reference', true, 1), q('outside', false, 0.5), q('wrong', null, null)] }),
+    { value: '3 of 4', context: '2 by the graders, 1 by a check that the simulations were really run. The other 1 passes; it is listed with the reason' });
+  assert.deepEqual(stopped({ benchmark_controls: [q('wrong', false, 0.5)] }), { value: '1 of 1', context: '1 by the graders. None passes' }); assert.equal(stopped({}), null);
+  const r = json('data/report.json'), sum = (k) => r.benchmark_tasks.map((t) => t[k].split(' of ').map(Number)).reduce(([a, b], [c, d]) => [a + c, b + d]), [a, b] = sum('wrong_rejected'), [c, d] = sum('shortcuts_rejected');
+  assert.equal(stopped(r).value, `${a + c} of ${b + d}`); // the same as in the table of the tasks
+});
 test('a wrong verdict of a grader is never folded away, on narrow screens either', async () => {
   const { NARROW } = await import('../js/panels/common.js'), r = json('data/report.json'), gaps = r.benchmark_controls.filter((q) => q.solved !== ['reference', 'independent'].includes(q.kind));
   for (const narrow of [false, true]) {
@@ -581,7 +604,8 @@ test('a wrong verdict of a grader is never folded away, on narrow screens either
     const box = document.getElementById('benchmark'), hidden = new Set(box.querySelectorAll('details').flatMap((e) => e.querySelectorAll('tr'))), all = box.querySelectorAll('tr');
     const open = all.filter((e) => !hidden.has(e)).map((e) => e.textContent), listed = [...hidden].map((e) => e.textContent).filter((t) => /as it must|known gap|grader wrong/.test(t));
     assert.equal(listed.length, r.benchmark_controls.length); assert.equal(listed.filter((t) => !t.endsWith('as it must')).length, gaps.length);
-    for (const q of gaps) assert.ok(open.some((t) => t.startsWith(q.submission) && t.endsWith(q.note)), `${q.submission} is not in view with its reason`);
+    for (const q of gaps) assert.ok(open.some((t) => t.startsWith(q.submission) && t.endsWith(q.note)), `${q.submission} is not in the list with its reason`);
+    assert.ok(box.querySelectorAll('[role=tab]').some((e) => e.textContent === `Known gaps${gaps.length}`)); // the number is in view before the list is
   }
 });
 

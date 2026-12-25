@@ -274,9 +274,9 @@ export class Stage {
     if (!on) return [h('p', `Loading the flow layers at ${where}`)];
     const { doc } = flow, q = doc.stats ?? {}, has = (k) => Number.isFinite(q[k]), out = [], say = (name, ...text) => out.push(' ', h('b', `${name}:`), ' ', ...text);
     const model = { SA: 'Spalart–Allmaras' }[doc.turbulence_model] ?? doc.turbulence_model, invented = doc.stand_in || app.flowStandIn, star = cpStar(e.mach), line = app.last?.p.cp.some((v) => v < star);
-    // One running text, so that all of it stands under the wing. A figure is given only as finely as it is known.
-    out.push(invented ? h('span.flag', 'Invented stand-in, not a solution') : h('b', 'CFD solution, not the surrogate:'),
-      ` ${doc.solver}, ${model}, grid ${String(doc.grid).toUpperCase()}, ${where}. The colours ${line ? 'and the white line ' : ''}on the wing are the surrogate’s.`);
+    // What the layers are is always said; the explanation of each one opens on request. A figure is given only as finely as it is known.
+    const what = [invented ? h('span.flag', 'Invented stand-in, not a solution') : h('b', 'The flow layers are a CFD solution, not the surrogate:'),
+      ` ${doc.solver}, ${model}, grid ${String(doc.grid).toUpperCase()}, ${where}. The colours ${line ? 'and the white line ' : ''}on the wing are the surrogate’s.`];
     if (shown.sonic) say('Sonic surface', `supersonic inside${has('mach_max') ? `, up to Mach ${fix(q.mach_max, 2)}` : ''}; its rear end is the shock.`,
       has('sonic_area_percent') ? ` The pressure is below the critical value on ${fix(q.sonic_area_percent, 0)} % of the upper surface.` : '',
       has('sonic_height_max_chord') ? ` Highest point: ${fix(q.sonic_height_max_chord, q.sonic_height_max_chord < 1 ? 2 : 1)} chord.` : '',
@@ -286,6 +286,7 @@ export class Stage {
     if (shown.vortex) say('Tip vortex', 'air that rolls up behind the tip. Denser lines have lost more total pressure', has('p0_core') ? `; ${fix(q.p0_core, 2)} of it is left in the core just behind the tip.` : '.');
     if (shown.friction || shown.vortex) say('Pulses', `slowed about ${(100 * Math.round(this.slowdown(e.mach) / 100)).toLocaleString('en-GB')} times`,
       shown.friction && doc.settings?.friction_time_speed ? `; on the surface, where the air stands still, they run at ${doc.settings.friction_time_speed}.` : '.');
-    return [h('p', ...out)];
+    const was = $('flow-caption').querySelector?.('details')?.open;
+    return [h('p', ...what), out.length ? h('details', { open: was }, h('summary', 'What the layers show'), h('p', ...out)) : ''];
   }
 }

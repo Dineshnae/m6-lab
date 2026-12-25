@@ -33,6 +33,14 @@
       "unit": "",
       "source": "bench/results/results.json",
       "link": "benchmark"
+    },
+    {
+      "id": "stopped",
+      "label": "Wrong answers and short cuts stopped",
+      "value": null,
+      "unit": "",
+      "source": "bench/results/results.json",
+      "link": "benchmark"
     }
   ],
   "validation_targets": [
@@ -4948,7 +4956,7 @@
     "note": null,
     "code": {
       "path": "the lines of src/, cfd/, campaign/, analysis/, surrogate/, bench/, app/js/ in MANIFEST.sha256",
-      "sha256": "b196f5e4bd519ede9527adf5f49107ca7947ecad8de96fd2c49f25cc1a7b78cd"
+      "sha256": "bb3c452f988818ec029790845ea46855d9c8187cff87087527594832ae24f890"
     }
   },
   "sources": [
@@ -5924,5 +5932,6 @@
       }
     ]
   },
-  "site": "https://dineshnae.github.io/"
+  "site": "https://dineshnae.github.io/",
+  "repository": "https://github.com/Dineshnae/m6-lab"
 }

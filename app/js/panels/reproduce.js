@@ -20,7 +20,7 @@ export function reproduce(app, r) {
     block('Sources and fingerprints',
       fold(`${(r.sources ?? []).length} sources of data and software, with their licences`, grid(null, r.sources, [['Source', (q) => link(q.name, q.url)], ['Used for', (q) => show(q.used_for)], ['Licence', (q) => show(q.licence)]], { stack: true })),
       prints.length ? fold(`${prints.length} fingerprints of code, images and data`, grid(null, prints, [['', (q) => q.what], ['Name', (q) => q.name], ['Fingerprint', (q) => h('span.source', q.value)]], { stack: true })) : h('p.empty', 'Pending: git commit, image digests and SHA-256 of every data file.'), !missing(p.note) && h('p.note', p.note)),
-    block('Use of AI assistance', h('p', missing(r.ai_assistance) ? pending() : r.ai_assistance)));
+    block('Use of AI assistance', h('p.long', missing(r.ai_assistance) ? pending() : r.ai_assistance)));
 }
 
 function selfTest(app, r) {

@@ -4,7 +4,7 @@
 
 At Mach 0.84 and 3 degrees, the standard test, the error in surface pressure is as small as that of NASA's own codes: 0.064 (RMS of Cp) against 0.066 to 0.071 on grids of this size and 0.063 to 0.065 on their finest ones. It still misses the limit of 0.060 that we had set beforehand. At the same Mach number the simulation fails at 5 and 6 degrees; near Mach 0.88 and 0.92 the error passes 0.10 already at 4 and at 3 degrees.
 
-![Surface pressure of the ONERA M6 wing while the Mach number rises, as the surrogate predicts it in the browser, with the wind tunnel readings where a test exists](report/figures/hero.gif)
+[![First screen of the web app: the wing in 3D with the predicted surface pressure and the region of supersonic flow, sliders for Mach number and angle of attack, and the main results with a missed limit marked as missed](report/figures/web_app.png)](https://dineshnae.github.io/m6-lab/)
 
 **[Open the web app](https://dineshnae.github.io/m6-lab/)** · [Validation report](report/VALIDATION_REPORT.md) · [Agent benchmark](bench/README.md) · [Surrogate model card](surrogate/m6/MODEL_CARD.md) · [Data set card](data/dataset/README.md)
 
@@ -23,6 +23,8 @@ model that says how sure it is, a web app, and a benchmark that asks whether an 
 | [Surrogate](surrogate/m6/MODEL_CARD.md) | Neural-field ensemble that says how sure it is, tested on 10 simulations that were kept aside and on the 30 at the conditions of the wind tunnel; the model was fixed first, and each set was opened once | RMS error of Cp against these simulations, not against the measurements: 0.030 on the runs kept aside, best simple interpolation 0.048; 0.018 at the tunnel conditions, best simple interpolation 0.036. Shock position on the first set: 1.0 % chord, best simple interpolation 3.1 % |
 | [Web app](app/README.md) | one static page: the wing in 3D, sonic surface, surface flow lines, tip vortex, the surrogate running in the browser, and every result of this page | static files only, no tracking, works offline |
 | [Agent benchmark](bench/README.md) | two graded tasks for AI agents, with hidden references, wrong analyses that must fail, and scripts that compute every score from the files | of 42 wrong answers and short cuts of our own the graders reject 32 and a check of the run stops 6 more; the other 4 pass and are listed with the reason. Four Claude models solved 6 of 8 trials |
+
+![Surface pressure of the ONERA M6 wing while the Mach number rises, as the surrogate predicts it in the browser, with the wind tunnel readings where a test exists](report/figures/hero.gif)
 
 ## Results against limits that were fixed first
 

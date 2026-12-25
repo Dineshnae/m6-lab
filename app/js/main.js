@@ -7,6 +7,7 @@ import { Controls } from './controls.js';
 import { Stage } from './stage.js';
 import { Explorer } from './explorer.js';
 import { firstScreen, lead, notice, footer, followSections } from './panels/first.js';
+import { goTo } from './panels/common.js';
 import { validation } from './panels/validation.js';
 import { benchmark } from './panels/benchmark.js';
 import { surrogate } from './panels/surrogate.js';
@@ -27,11 +28,16 @@ const onBytes = (n) => { bytes += n; const e = $('bytes'); if (e) e.textContent 
 // An address with a section, such as #benchmark, is reached before the sections above it have their content. So go there again, until the reader moves.
 let moving = false;
 for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, () => { moving = true; }, { once: true, passive: true });
-const toSection = () => { if (!moving && location.hash) $(location.hash.slice(1))?.scrollIntoView(); };
+const toSection = () => { if (!moving && location.hash) goTo(location.hash); };
 
 $('from-disk').remove(); // a page opened from disk does not get here, and keeps the line that says how to open it
 enable(false); // nothing to control until the model is here, or if it never arrives
 followSections();
+$('theme').addEventListener('click', () => { // the first screen is dark either way
+  const root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+});
+addEventListener('hashchange', () => goTo(location.hash));
 notice(app); // invented data are named before the first number is on the page
 const report = loadJson(CONFIG.reportUrl).then((r) => { app.report = r; notice(app); firstScreen(app, r); return r; });
 const begun = report.catch(() => {}).then(breathe);
