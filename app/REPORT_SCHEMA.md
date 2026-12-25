@@ -101,7 +101,7 @@ A text about a task stands in `TASKS` of that script together with the rows or s
 
 | Field | Meaning |
 |---|---|
-| `deliverables` | **new**. `title`, `note` and `items` (`name`, `text`): what this work shows its author can deliver, who did the work, and what is private |
+| `deliverables` | **new**. `title`, `note` and `items` (`name`, `text`): what this work shows its author can deliver, and what is private |
 | `benchmark_grading` | text: grading rule fixed in advance |
 | `benchmark_tasks` | `id`, `title`, `asks`, `grading`, `tolerance_origin`*, `reference_passes`*, `empty_fails`*, `wrong_rejected`* (texts such as "yes", "4 of 4"). **New**: `difficulty`* (why it is hard, one or two sentences), `budget`* (`cpus`, `memory_gb`, `time_min`, `network`), `parts` (`part`, `weight`, `checks`, `limit`*, `origin`*), `second_solver_passes`* (right answers by other methods) and `shortcuts_rejected`* (texts as above), `card_url`, `source` (file the entry was taken from) |
 | `benchmark_controls`* | **new**. Submissions with a known verdict, scored by the same grader as the agents: `task` (id), `submission`, `kind` (reference, independent, empty, outside: right but outside the stated tolerance, wrong, shortcut), `what` (what was done), `reward` (0 to 1; null with `reward_withheld`: true when the card gives only a formula), `solved` (true, false), `lost` (list of `part` names without full credit), `note` (why a wrong one passes), `more` (true: shown after unfolding; one with the wrong verdict stands in the sheet "Known gaps", outside every fold), `count` (how many submissions the row stands for), `several` (true: the row stands for more than one, and the card does not say how many). Data: the "Validation table" of each task card, real CFD data only |
@@ -127,7 +127,6 @@ From the table of `bench/harness/aggregate.py`: `trials` = valid, `passes` = sol
 | `provenance` | **new**. `commit` (git commit of the numbers) or `code` (`path`, `sha256`: fingerprint of the code folders, written by release/page_facts.py), `images` (`name`, `digest`), `files` (`path`, `sha256`), `hidden_reference` (`task`, `sha256`: salted hash that proves the hidden reference has not changed), `note` |
 | `sources` | `name`, `url` (https), `used_for`, `licence` (null: not checked yet, printed as pending; "none stated": checked, the source gives none) |
 | `limits_of_use` | list of sentences |
-| `ai_assistance` | text: which parts were produced with AI assistance |
 | `licence_code`, `licence_data`, `citation` | texts for the footer |
 
 # app/data/flow/

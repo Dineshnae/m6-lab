@@ -125,7 +125,7 @@ The build stops if one of these fails. Largest value found in the accepted runs 
   Each of these solutions was computed on this grid and from one start (`start_from`){{#if x/flow/starts}}:
   {{x/flow/starts/separated}} of them{{#if x/flow/starts/tests}}, the tunnel tests {{x/flow/tests}} included,{{/if}} from a run that is separated itself, the other {{x/flow/starts/attached}} from one that is not{{/if}} (counted for the separation behind the nose). Whether the
   start matters was tested at one condition, the tunnel test at the highest angle near the Mach number of the NASA case: from an attached flow the same settings end in the same separated solution. The section
-  "Scenario runs" of the validation report shows it, and also a run of that test on the next finer grid. The grid studies above cover flow without this separation only.
+  "Scenario runs" of the validation report shows it, and also a run of that test on the next finer grid; that run had not settled when it ended, and the flow in its last solution is separated as well. The grid studies above cover flow without this separation only.
   But at the one with the highest angle the reversed flow behind the nose grows from grid to grid, up to just below its limit, while the separated area of the whole wing shrinks, and the pressure on the outer wing moves away from the
   tunnel readings (validation report, section "All other tunnel tests"). So a run near the edge of separation can lie on the other side of it on a finer grid.
 {{/if}}

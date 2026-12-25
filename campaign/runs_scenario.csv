@@ -1,6 +1,7 @@
 run,block,grid,cells,mach,alpha_deg,reynolds,re_length,start,start_from,case_options,cores,solver_jobs,iterations,job_hours,core_hours,status,counts,CL,CD,CMy,U_it_CL,U_it_CD,U_it_CMy,y_plus_max
 hisa_g2_m08372_a0606_scn_gl,S,g2,368640,0.8372,6.06,1.171e+07,mean chord,warm,hisa_g2_m08359_a0408_tun,"--grad-u ""Gauss linear"" --cfl-init 1.0 --cfl-max 50",4,2,3700,1.63,6.5,converged,scenario,0.41251,0.057824,-0.291906,2.1e-04,5.4e-05,9.0e-05,1.61
 hisa_g2_m08372_a0606_scn_st,S,g2,368640,0.8372,6.06,1.171e+07,mean chord,warm,hisa_g2_m08359_a0408_tun,--cfl-init 1.0 --cfl-max 50,4,5,7300,3.38,13.5,converged,scenario,0.41861,0.057346,-0.296844,2.8e-04,3.7e-05,2.5e-04,1.11
+hisa_g3_m08372_a0606_scn,S,g3,958320,0.8372,6.06,1.171e+07,mean chord,mapped,hisa_g2_m08372_a0606_tun,--cfl-init 1.0 --cfl-max 50,4,2,10650,11.30,45.2,not_converged,scenario,0.40765,0.055407,-0.286837,9.7e-04,1.8e-04,8.9e-04,0.80
 su2_g2_m08372_a0606_scn,S,g2,368640,0.8372,6.06,1.171e+07,mean chord,cold,,frozen settings of SU2,4,2,9597,1.36,5.4,converged,scenario,0.41762,0.056221,-0.293063,,,,
 su2_g2_m08372_a0606_scn_sst,S,g2,368640,0.8372,6.06,1.171e+07,mean chord,cold,,"SST model, otherwise the frozen settings of SU2",4,1,10249,1.28,5.1,converged,scenario,0.40556,0.054659,-0.280042,,,,
 hisa_g2_m08395_a0276_scn_am,S,g2,368640,0.8395,2.76,1.172e+07,mean chord,warm,hisa_g2_m08395_a0306_tun,--cfl-init 1.0 --cfl-max 50,4,1,1200,0.46,1.8,converged,scenario,0.23920,0.017373,-0.169710,3.1e-05,2.5e-06,2.7e-05,1.12

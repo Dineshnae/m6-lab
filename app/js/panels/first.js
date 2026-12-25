@@ -111,7 +111,7 @@ export function firstScreen(app, r, error) {
   const site = missing(r.site) ? [] : [' · ', link(short(r.site), r.site)];
   $('byline').hidden = false;
   $('byline').replaceChildren(...(people || !missing(r.contact)
-    ? [people, people && !missing(r.contact) ? '. ' : '', missing(r.contact) ? '' : mail ? h('a', { href: `mailto:${r.contact}` }, r.contact) : link(short(r.contact), r.contact), ...site]
+    ? [people, people && !missing(r.contact) ? '. ' : '', h('span.contact', missing(r.contact) ? '' : mail ? h('a', { href: `mailto:${r.contact}` }, r.contact) : link(short(r.contact), r.contact), ...site)]
     : [pending('Author and contact: pending')]));
   if (!missing(r.repository)) { $('repo').setAttribute('href', r.repository); $('repo').removeAttribute('hidden'); }
   $('actions').replaceChildren(h('a', { href: '#benchmark' }, h('span.long', 'See the agent benchmark'), h('span.brief', 'Benchmark')), ...(missing(r.repository) ? [] : [link('Code and data', r.repository)]), ...(mail ? [h('a', { href: `mailto:${r.contact}` }, 'Contact')] : []));

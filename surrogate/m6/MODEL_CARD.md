@@ -1,6 +1,6 @@
 # Model card: surrogate for the pressure and loads of the ONERA M6 wing
 
-Written by `surrogate/m6/make_cards.py` from `results.json` (2026-12-25T05:25:01+00:00). The rules were fixed while the runs were still being computed:
+Written by `surrogate/m6/make_cards.py` from `results.json` (2026-12-25T16:04:16+00:00). The rules were fixed while the runs were still being computed:
 `surrogate/m6/RULES.md`.
 
 ## In short
@@ -357,18 +357,18 @@ The loads of every run are steady, but its residual stays high: it levels off 1.
 
 | Step | Calls | Wall time, s | Processor time, s |
 |---|---|---|---|
-| build | 20 | 16 | 16 |
-| view | 20 | 20 | 20 |
-| cv | 20 | 30 | 37 |
-| nf | 20 | 1115 | 2065 |
-| fit | 18 | 31 | 31 |
-| select | 18 | 55 | 55 |
-| lock | 18 | 0 | 0 |
-| tunnel | 18 | 7 | 7 |
-| hidden | 18 | 4 | 4 |
-| results | 18 | 47 | 46 |
-| export | 17 | 888 | 887 |
-| cards | 16 | 4 | 4 |
+| build | 21 | 16 | 16 |
+| view | 21 | 21 | 20 |
+| cv | 21 | 31 | 38 |
+| nf | 21 | 1115 | 2065 |
+| fit | 19 | 33 | 33 |
+| select | 19 | 58 | 58 |
+| lock | 19 | 0 | 0 |
+| tunnel | 19 | 7 | 7 |
+| hidden | 19 | 4 | 4 |
+| results | 19 | 50 | 50 |
+| export | 18 | 929 | 929 |
+| cards | 17 | 5 | 5 |
 
 Hash of the code `27bd7ecd607d5c8ac5e2adfb3d9fecc086fec41d77d58b8708efb9f4a805468d`, of the dataset `fdbfda746c13ecacb32090c7e22f4e3312b2f8f9c3e2c292575b30a47e6d49af`.
 

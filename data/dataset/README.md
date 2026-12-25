@@ -1,6 +1,6 @@
 # Dataset: steady RANS runs of the ONERA M6 wing over Mach number and angle of attack
 
-Written by `surrogate/m6/make_cards.py` from the dataset folder and `results.json` (2026-12-25T05:25:01+00:00).
+Written by `surrogate/m6/make_cards.py` from the dataset folder and `results.json` (2026-12-25T16:04:16+00:00).
 
 ## In short
 
@@ -191,7 +191,7 @@ The build stops if one of these fails. Largest value found in the accepted runs 
   Each of these solutions was computed on this grid and from one start (`start_from`):
   9 of them, the tunnel tests 2542 and 2564 and 2565 and 2592 and 2593 included, from a run that is separated itself, the other 5 from one that is not (counted for the separation behind the nose). Whether the
   start matters was tested at one condition, the tunnel test at the highest angle near the Mach number of the NASA case: from an attached flow the same settings end in the same separated solution. The section
-  "Scenario runs" of the validation report shows it, and also a run of that test on the next finer grid. The grid studies above cover flow without this separation only.
+  "Scenario runs" of the validation report shows it, and also a run of that test on the next finer grid; that run had not settled when it ended, and the flow in its last solution is separated as well. The grid studies above cover flow without this separation only.
   But at the one with the highest angle the reversed flow behind the nose grows from grid to grid, up to just below its limit, while the separated area of the whole wing shrinks, and the pressure on the outer wing moves away from the
   tunnel readings (validation report, section "All other tunnel tests"). So a run near the edge of separation can lie on the other side of it on a finer grid.
 - **Nose.** With the settings of this project the boundary layer is not turbulent from the leading edge on. On the upper side it stays laminar over about the first 2.8 % of
@@ -298,4 +298,4 @@ U_it is the iterative uncertainty of the solver: the largest of half range, drif
 - Use of AI assistance: Dinesh Natarajan set the goal, the budget and the approvals. Planning, code, simulations, checks and texts were carried out by AI agents (Claude Opus 5.6 and Claude Fable 5.2). Each main part was then given to other agents that had to refute it, and repaired. The numbers come from stored solver output and measured data, not from a language model; the scripts that make them are in this repository, except those that fill the web page and those of the private part of the benchmark.
 - Updates: no updates are planned; errors are corrected when they are reported
 
-<!-- Written by surrogate/m6/make_cards.py from the template with sha256 65bca54e86b9a90cb44bc0abc6e370cfa7b9c83c05eef6cfa1afcf65b04c18b9 -->
+<!-- Written by surrogate/m6/make_cards.py from the template with sha256 76c656aba4af33c0edc18608841a34221d38476a41f6f840d56461b593a839b2 -->

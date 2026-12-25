@@ -46,6 +46,7 @@ d5724a1bc6ff70cf8a269631aa18306e34fd91cf3514a8369cc26aa1dbe9ed96  campaign/PLAN.
 ccef4484f154fc076111b95f869415fa6d70c2322c210642c01ac2581f4f72fd  campaign/PLAN.md  amended 2026-12-24T23:58:25Z (wording only: internal names removed from four lines)
 a6b877155387741d56531e73cfb095ff07a6e22374417bec7db1258293305a4a  campaign/PLAN.md  amended 2026-12-25T00:50:25Z (wording only: the pointer to a note that is not public)
 bcd1aa3e9b9a3e9e40bce67a797bb5adbab24fa0d24da24742e2662c653b2cb9  campaign/PLAN.md  amended 2026-12-25T04:40:05Z (results of the SST runs and of the runs with another angle; test 2593 accepted and the tunnel set opened; one evaluation added after the tunnel runs were known)
+58e2a6e85eb19e6eb19fa155ef249d6190ae42c242cd5aaf0dfc0001e28aab10  campaign/PLAN.md  amended 2026-12-25T16:03:50Z (result of the run of test 2565 on grid g3, block S)
 # Only the last hash of a file can match it. Three of the last ones match no file of the public copy:
 # docs/plan/SPEC.md was changed after 2026-12-23T13:58:10Z without a new record, and the public copy is a shortened one.
 # bench/DESIGN.md was changed after 2026-12-23T07:49:20Z without a new record, and it is not in the public copy.

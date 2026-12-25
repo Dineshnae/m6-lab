@@ -1,6 +1,6 @@
 # Validation report: pressure on the ONERA M6 wing, HiSA against the AR-138 wind-tunnel tests
 
-Made on 2026-12-25 05:30 UTC by `analysis/validation/run.py`. Every number comes from `report/validation/validation.json`.
+Made on 2026-12-25 16:10 UTC by `analysis/validation/run.py`. Every number comes from `report/validation/validation.json`.
 
 ## Summary
 
@@ -640,13 +640,14 @@ They are no results: they count for no target, stand in no other table, figure o
 
 A flow counts as separated here if the wall shear points upstream on at least 5 % of the area of the upper side between 0.02 and 0.25 of the chord and between 0.50 and 0.95 of the semispan. The training runs of the surrogate are sorted by the same definition (`surrogate/m6/regimes.py`).
 
-Ended so far: 9 of 10 planned runs. The free stream of 7 HiSA scenario runs was read back from the stored solution (`campaign/runs_scenario.csv` lists the runs): 7 have that of their condition. For each test the first row is the run of this report:
+Ended so far: 10 of 10 planned runs. The free stream of 7 HiSA scenario runs was read back from the stored solution (`campaign/runs_scenario.csv` lists the runs): 7 have that of their condition. For each test the first row is the run of this report:
 
 | test | set-up | start of the run | end of the run | settings and start as planned | reversed flow behind the nose, % of the area | it begins at x/c, 0.65 | it begins at x/c, 0.80 | it begins at x/c, 0.90 | turbulent from x/c, 0.65 |
 |:---|:---|:---|:---|:---|---:|:---|:---|:---|---:|
 | 2565 | HiSA, frozen settings, the run of this report | hisa_g2_m08349_a0565_swp, separated | converged |  | 64.5 | 0.116 | 0.033 | 0.032 | 0.0303 |
 | 2565 | HiSA, `Gauss linear` for the gradient of the velocity | test 2563, attached | converged | yes | 69.3 | 0.097 | 0.041 | 0.038 | 0.0005 |
 | 2565 | HiSA, frozen settings | test 2563, attached | converged | yes | 64.5 | 0.116 | 0.033 | 0.032 | 0.0303 |
+| 2565 | HiSA, frozen settings, grid G3 | test 2565, separated | not converged | yes | 76.8 | 0.063 | 0.031 | 0.034 | 0.0234 |
 | 2565 | SU2, its frozen settings | uniform flow | converged | yes | 66.2 | 0.111 | 0.039 | 0.034 | 0.0005 |
 | 2565 | SU2 with the SST model, otherwise its frozen settings | uniform flow | converged | yes | 71.6 | 0.099 | 0.036 | 0.034 | 0.0005 |
 | 2564 | HiSA, frozen settings, the run of this report | hisa_g2_m08569_a0543_swp, separated | converged |  | 29.9 | 0.360 | 0.151 | 0.042 | 0.0299 |
@@ -668,6 +669,7 @@ RMS of the difference from the tunnel at the taps:
 | 2565 | HiSA, frozen settings, the run of this report | 0.286 | 0.069 | 0.112 | 0.297 | 0.289 | 0.345 | 0.333 | 0.346 |
 | 2565 | HiSA, `Gauss linear` for the gradient of the velocity | 0.286 | 0.067 | 0.113 | 0.298 | 0.283 | 0.340 | 0.342 | 0.345 |
 | 2565 | HiSA, frozen settings | 0.286 | 0.069 | 0.112 | 0.297 | 0.289 | 0.345 | 0.334 | 0.346 |
+| 2565 | HiSA, frozen settings, grid G3 | 0.274 | 0.068 | 0.131 | 0.321 | 0.276 | 0.300 | 0.311 | 0.335 |
 | 2565 | SU2, its frozen settings | 0.298 | 0.061 | 0.098 | 0.288 | 0.277 | 0.360 | 0.360 | 0.382 |
 | 2565 | SU2 with the SST model, otherwise its frozen settings | 0.289 | 0.060 | 0.111 | 0.288 | 0.276 | 0.344 | 0.343 | 0.367 |
 | 2564 | HiSA, frozen settings, the run of this report | 0.244 | 0.084 | 0.077 | 0.134 | 0.258 | 0.322 | 0.310 | 0.289 |
@@ -684,6 +686,7 @@ RMS of the change of Cp at the taps against the run of this report:
 |:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2565 | HiSA, `Gauss linear` for the gradient of the velocity | 0.020 | 0.012 | 0.015 | 0.038 | 0.021 | 0.012 | 0.012 | 0.018 |
 | 2565 | HiSA, frozen settings | 0.001 | 0.000 | 0.000 | 0.001 | 0.001 | 0.000 | 0.001 | 0.001 |
+| 2565 | HiSA, frozen settings, grid G3 | 0.053 | 0.033 | 0.058 | 0.091 | 0.027 | 0.059 | 0.038 | 0.039 |
 | 2565 | SU2, its frozen settings | 0.039 | 0.024 | 0.046 | 0.046 | 0.035 | 0.032 | 0.041 | 0.045 |
 | 2565 | SU2 with the SST model, otherwise its frozen settings | 0.039 | 0.024 | 0.050 | 0.051 | 0.027 | 0.030 | 0.044 | 0.042 |
 | 2564 | HiSA, `Gauss linear` for the gradient of the velocity | 0.046 | 0.022 | 0.028 | 0.066 | 0.075 | 0.021 | 0.056 | 0.025 |
@@ -699,6 +702,7 @@ Lift, drag and skin friction near the nose:
 | 2565 | HiSA, frozen settings, the run of this report | 0.4185 | 573.4 | 537.5 | 35.9 | 4.2 | 4.3 | 3.6 |
 | 2565 | HiSA, `Gauss linear` for the gradient of the velocity | 0.4125 | 578.2 | 536.1 | 42.2 | 7.0 | 7.2 | 2.7 |
 | 2565 | HiSA, frozen settings | 0.4186 | 573.5 | 537.6 | 35.9 | 4.2 | 4.3 | 3.6 |
+| 2565 | HiSA, frozen settings, grid G3 | 0.4077 | 554.1 | 516.6 | 37.4 | 4.3 | 4.3 | 1.3 |
 | 2565 | SU2, its frozen settings | 0.4176 | 561.9 | 520.5 | 41.5 | 6.1 | 6.3 | 1.7 |
 | 2565 | SU2 with the SST model, otherwise its frozen settings | 0.4056 | 546.3 | 507.5 | 38.8 | 5.9 | 6.1 | 1.1 |
 | 2564 | HiSA, frozen settings, the run of this report | 0.3980 | 451.3 | 412.3 | 39.0 | 4.1 | 4.2 | 4.1 |
@@ -715,13 +719,13 @@ Lift, drag and skin friction near the nose:
 
 Not there, or not to be read as a steady state:
 
-- `hisa_g3_m08372_a0606_scn`: the run has not finished
+- `hisa_g3_m08372_a0606_scn`: not converged (range CL 0.13 %, CD 1.4 counts, CMy 0.11 % over the last 500 iterations)
 
 The rule for reading the three runs of test 2565 was written down before any of them had a result: "if the flow at 2565 stays attached with `Gauss linear` and with SU2 and separates with the frozen settings, the failure comes from the set-up; if it separates in all three, from the model or from the steady method; if the frozen settings stay attached from the attached start, the solution at this condition depends on the start; anything else is reported as it is."
 
 The wall shear points upstream on 69.3 % of the area behind the nose with `Gauss linear`, on 66.2 % with SU2 and on 64.5 % with the frozen settings from an attached start. So the flow separates in all three runs. By the rule the failure at test 2565 comes from the model or from the steady method.
 
-The rule does not name the grid, and its three runs are all on G2. So the frozen settings were run on G3 too, after the three had been read. State of that run: the run has not finished. The grid stays an open cause.
+The rule does not name the grid, and its three runs are all on G2. So the frozen settings were run on G3 too, after the three had been read. State of that run: not converged (range CL 0.13 %, CD 1.4 counts, CMy 0.11 % over the last 500 iterations), so it has not settled. The grid stays an open cause.
 
 How that run would be read was written down before it started: "if it separates, a grid with 2.6 times as many cells does not remove the separation; if it is attached, the failure comes from the grid and the statement above is withdrawn; if it has not settled when the report is closed, it is shown with its state and the grid stays an open cause."
 

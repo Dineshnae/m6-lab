@@ -243,3 +243,6 @@ window ranges, y+ mean and max, notes. Failed runs keep their row.
 - 25 December 2026, 10:10 IST, after all tunnel runs were known. **One evaluation added: the pressure near the trailing edge of the outer wing over the angle of attack** (`analysis/validation/m6val/trailing.py`). It came from the look at test 2299, whose
   RMS of 0.113 nobody had expected. For all 30 tests the mean Cp of the upper taps from 0.85 chord on at stations 4 to 6 is compared between tunnel and simulation. The report gives the angle at which it falls below zero, the same
   angle with two other limits, and what each station alone shows. No target belongs to it, no run was made for it, and no setting was changed after it.
+- 25 December 2026, 21:32 IST. **Block S, the run of test 2565 on grid g3 has not settled.** It ended after 10,650 iterations. Over the last 500 of them CL still moves by 0.13 % and CD by 1.4 counts;
+  the limits are 0.1 % and 0.5 counts. In its last solution the wall shear points upstream on 76.8 % of the area behind the nose, on g2 on 64.5 %, and the RMS difference from the readings is 0.274, on g2 0.286.
+  By the rule of 02:28 IST it is shown with its state, and the grid stays an open cause.

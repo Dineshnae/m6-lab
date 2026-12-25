@@ -1,6 +1,6 @@
 {
   "schema": "m6lab-validation/1",
-  "created_utc": "2026-12-25T05:30:58+00:00",
+  "created_utc": "2026-12-25T16:10:42+00:00",
   "development": null,
   "plan": {
     "path": "docs/plan/validation_plan.md",
@@ -27144,9 +27144,82 @@
         "solver": "hisa",
         "kind": "grid",
         "what": "HiSA, frozen settings, grid G3",
-        "reason": "the run has not finished",
+        "reason": "not converged (range CL 0.13 %, CD 1.4 counts, CMy 0.11 % over the last 500 iterations)",
         "base": "hisa_g2_m08372_a0606_tun",
-        "n_broken": 0
+        "n_broken": 0,
+        "status": "not converged",
+        "settled": false,
+        "ranges": {
+          "CL": 0.0005108391756000197,
+          "CD_counts": 1.3879199326000125,
+          "CMy": 0.00031194096019998563,
+          "CL_pct": 0.12538656330202588,
+          "CMy_pct": 0.10879353227015459,
+          "CD": 0.00013879199326000125
+        },
+        "iterations": 10650,
+        "CL": 0.40765536239931066,
+        "CD_counts": 554.0730386850755,
+        "CDp_counts": 516.628593158843,
+        "CDv_counts": 37.444445526232435,
+        "flow": {
+          "share": 0.7680167971175496,
+          "whole": 0.3520877550346277,
+          "stations": {
+            "3": [
+              0.06317987621236965,
+              0.9645615684899705
+            ],
+            "4": [
+              0.031243893128474923,
+              0.9733123138560437
+            ],
+            "5": [
+              0.034290206426422595,
+              0.9868472728236827
+            ]
+          },
+          "separated": true
+        },
+        "friction": [
+          0.004274265529407599,
+          0.004331071069119526,
+          0.0013132031026024328
+        ],
+        "turbulent_from": 0.02339361799779547,
+        "start": "test 2565, separated",
+        "tunnel": {
+          "rms": 0.27381857781782576,
+          "bias": 0.06012938408487086,
+          "sections": {
+            "1": 0.0676591930885901,
+            "2": 0.13138297921967873,
+            "3": 0.3206143092486011,
+            "4": 0.27611046055775074,
+            "5": 0.3004274472296731,
+            "6": 0.31144241169326065,
+            "7": 0.33541694463533456
+          }
+        },
+        "change": {
+          "rms": 0.05262265532398921,
+          "max_abs": 0.4530559999999999,
+          "sections": {
+            "1": 0.03296787027778625,
+            "2": 0.058041696382676665,
+            "3": 0.0910166509353791,
+            "4": 0.027380261461788166,
+            "5": 0.05884540280457108,
+            "6": 0.03833851438124157,
+            "7": 0.03939243485292502
+          }
+        },
+        "as_planned": true,
+        "deviation": null,
+        "grad_U": "cellLimited faceLeastSquares linear 0.6",
+        "grad_U_file": "cellLimited faceLeastSquares linear 0.6",
+        "other_differences": null,
+        "other_ramp": null
       },
       {
         "case_id": "hisa_g2_m08395_a0336_scn_ap",
@@ -27742,7 +27815,7 @@
       }
     ],
     "n_planned": 10,
-    "n_finished": 9,
+    "n_finished": 10,
     "n_settled": 9,
     "limit_percent": 5.0,
     "span": [
@@ -27762,7 +27835,7 @@
       "rule": "if it separates, a grid with 2.6 times as many cells does not remove the separation; if it is attached, the failure comes from the grid and the statement above is withdrawn; if it has not settled when the report is closed, it is shown with its state and the grid stays an open cause.",
       "factor": 2.599609375,
       "outcome": "open",
-      "text": "The rule does not name the grid, and its three runs are all on G2. So the frozen settings were run on G3 too, after the three had been read. State of that run: the run has not finished. The grid stays an open cause."
+      "text": "The rule does not name the grid, and its three runs are all on G2. So the frozen settings were run on G3 too, after the three had been read. State of that run: not converged (range CL 0.13 %, CD 1.4 counts, CMy 0.11 % over the last 500 iterations), so it has not settled. The grid stays an open cause."
     },
     "model": {
       "rule": "if it separates, the failure is not special to Spalart-Allmaras; if it is attached, the failure comes from that model; if it has not settled when the report is closed, it is shown with its state and says nothing about the model.",
@@ -27791,7 +27864,7 @@
     "definition": "A flow counts as separated here if the wall shear points upstream on at least 5 % of the area of the upper side between 0.02 and 0.25 of the chord and between 0.50 and 0.95 of the semispan. The training runs of the surrogate are sorted by the same definition (`surrogate/m6/regimes.py`).",
     "shock_text": "In the measurement of test 2565 the steepest compression on the upper side lies at x/c 0.35 to 0.40 at 0.65 of the semispan, 0.20 to 0.25 at 0.80 of the semispan and 0.22 to 0.26 at 0.90 of the semispan.",
     "open": [
-      "`hisa_g3_m08372_a0606_scn`: the run has not finished"
+      "`hisa_g3_m08372_a0606_scn`: not converged (range CL 0.13 %, CD 1.4 counts, CMy 0.11 % over the last 500 iterations)"
     ],
     "ramp_text": "Another ramp of the pseudo-time step (CFL number) than in the run of this report was used by `hisa_g2_m08395_a0306_scn_gl` (1 to 50 instead of 0.1 to 20), `hisa_g2_m08395_a0336_scn_ap` (1 to 50 instead of 0.1 to 20), `hisa_g2_m08395_a0276_scn_am` (1 to 50 instead of 0.1 to 20). It is the way to the steady state and does not change the equations.",
     "free_text": "The free stream of 7 HiSA scenario runs was read back from the stored solution (`campaign/runs_scenario.csv` lists the runs): 7 have that of their condition."
@@ -35434,8 +35507,8 @@
   "files": [
     {
       "path": "analysis/validation/evidence/boundary_layer.json",
-      "sha256": "cbd13b0b755a568e69797c6bb7ae005fb37e0a6194907695ae2fafdd9f222e2f",
-      "bytes": 79554,
+      "sha256": "962e5e0d88452f3ab4a510f5d66127bad9ec9a6f788cab5ea38f22c636fe06a7",
+      "bytes": 84690,
       "roles": [
         "place where the boundary layer becomes turbulent"
       ]
@@ -35466,8 +35539,8 @@
     },
     {
       "path": "analysis/validation/evidence/lane_runs_m2.csv",
-      "sha256": "1ffd494adc760cc3f2d51e2f40de12bd9fb5edc620c3effbcd34d2ff2fb6dc67",
-      "bytes": 5485,
+      "sha256": "12313b1832d6bda134445583356e7df60f09447c7dc1a8550906710805c8cd89",
+      "bytes": 5550,
       "roles": [
         "campaign results"
       ]
@@ -35490,8 +35563,8 @@
     },
     {
       "path": "campaign/PLAN.md",
-      "sha256": "bcd1aa3e9b9a3e9e40bce67a797bb5adbab24fa0d24da24742e2662c653b2cb9",
-      "bytes": 33048,
+      "sha256": "58e2a6e85eb19e6eb19fa155ef249d6190ae42c242cd5aaf0dfc0001e28aab10",
+      "bytes": 33548,
       "roles": [
         "campaign plan"
       ]
@@ -35506,8 +35579,8 @@
     },
     {
       "path": "campaign/far_field.csv",
-      "sha256": "26d4b94d54c32583d74df500b78b60a788c8f5feec6095d698199e522e5ee204",
-      "bytes": 9205,
+      "sha256": "2f4ff615372dc948406348543ec98213ed7e5236aa83134d80fc8e585686174e",
+      "bytes": 9206,
       "roles": [
         "free stream read back from the stored solutions"
       ]
@@ -38817,6 +38890,14 @@
       ]
     },
     {
+      "path": "data/cases/hisa_g3_m08372_a0606_scn/surface.npz",
+      "sha256": "98e00d4581631539d6f9845ebd0a22b4a9f7eeeb9a716b51747e978ed2c1cb71",
+      "bytes": 132829,
+      "roles": [
+        "case record"
+      ]
+    },
+    {
       "path": "data/cases/hisa_g3_m08395_a0306_tun/case.json",
       "sha256": "ddcccd64ab05b602150b8fcddebf5cc720e5fea20a885a990e7b131bd34e7164",
       "bytes": 8989,
@@ -39303,7 +39384,7 @@
   "notes": [],
   "values": {
     "created": {
-      "value": "2026-12-25 05:30 UTC",
+      "value": "2026-12-25 16:10 UTC",
       "unit": "-",
       "definition": "time of this run of the report",
       "case_ids": [],
@@ -39422,7 +39503,7 @@
       "status": "ok"
     },
     "n_scenarios": {
-      "value": 9,
+      "value": 10,
       "unit": "runs",
       "definition": "labelled scenario runs that have ended; they are in no other count",
       "case_ids": [
@@ -39432,6 +39513,7 @@
         "hisa_g2_m08395_a0306_scn_gl",
         "hisa_g2_m08395_a0336_scn_ap",
         "hisa_g2_m08447_a0506_scn_gl",
+        "hisa_g3_m08372_a0606_scn",
         "su2_g2_m08372_a0606_scn",
         "su2_g2_m08372_a0606_scn_sst",
         "su2_g2_m08395_a0306_scn_sst"

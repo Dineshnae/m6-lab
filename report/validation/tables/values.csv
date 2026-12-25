@@ -1,5 +1,5 @@
 key,value,unit,definition,status,case ids
-created,2026-12-25 05:30 UTC,-,time of this run of the report,ok,
+created,2026-12-25 16:10 UTC,-,time of this run of the report,ok,
 targets.n_mark,9,targets,targets with a pass mark,ok,
 targets.n_met,3,targets,targets that are met,ok,
 targets.n_missed,5,targets,targets that are missed,ok,
@@ -16,7 +16,7 @@ n_tests,30,tests,tests in the tunnel table,ok,
 n_cases,88,cases,records found in the case folder,ok,
 n_counted,88,cases,records that pass the selection rules,ok,
 n_not_counted,0,cases,records shown but not used for a target,ok,
-n_scenarios,9,runs,labelled scenario runs that have ended; they are in no other count,ok,hisa_g2_m08372_a0606_scn_gl hisa_g2_m08372_a0606_scn_st hisa_g2_m08395_a0276_scn_am hisa_g2_m08395_a0306_scn_gl hisa_g2_m08395_a0336_scn_ap hisa_g2_m08447_a0506_scn_gl su2_g2_m08372_a0606_scn su2_g2_m08372_a0606_scn_sst su2_g2_m08395_a0306_scn_sst
+n_scenarios,10,runs,labelled scenario runs that have ended; they are in no other count,ok,hisa_g2_m08372_a0606_scn_gl hisa_g2_m08372_a0606_scn_st hisa_g2_m08395_a0276_scn_am hisa_g2_m08395_a0306_scn_gl hisa_g2_m08395_a0336_scn_ap hisa_g2_m08447_a0506_scn_gl hisa_g3_m08372_a0606_scn su2_g2_m08372_a0606_scn su2_g2_m08372_a0606_scn_sst su2_g2_m08395_a0306_scn_sst
 n_scenarios_planned,10,runs,labelled scenario runs of block S,ok,
 n_tests_run,30,tests,tunnel tests with a counted run on G2,ok,
 exp.n_values,8130,values,pressure readings in the tunnel table,ok,

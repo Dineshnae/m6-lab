@@ -2,7 +2,7 @@
  "mode": "real",
  "banner": null,
  "label": "M6 Lab sweep: ONERA M6, HiSA (OpenFOAM), Spalart-Allmaras, grid g2, Re 11.72 million",
- "created_utc": "2026-12-25T05:25:01+00:00",
+ "created_utc": "2026-12-25T16:04:16+00:00",
  "config": "config.json",
  "code_sha256": "27bd7ecd607d5c8ac5e2adfb3d9fecc086fec41d77d58b8708efb9f4a805468d",
  "rule": "The neural field is the headline model only if it beats POD + GP on both field RMSE and shock-position error in cross-validation. Otherwise POD + GP is shipped and the negative result is reported.",
@@ -12447,7 +12447,7 @@
  "timing": [
   {
    "step": "build",
-   "calls": 20,
+   "calls": 21,
    "wall_s": 16.18,
    "cpu_s": 16.14,
    "longest_call_wall_s": 1.75,
@@ -12455,55 +12455,55 @@
   },
   {
    "step": "view",
-   "calls": 20,
-   "wall_s": 19.94,
-   "cpu_s": 19.580000000000005,
+   "calls": 21,
+   "wall_s": 20.71,
+   "cpu_s": 20.350000000000005,
    "longest_call_wall_s": 1.17,
    "procs": 2
   },
   {
    "step": "cv",
-   "calls": 20,
-   "wall_s": 29.94,
-   "cpu_s": 37.01,
+   "calls": 21,
+   "wall_s": 30.740000000000002,
+   "cpu_s": 38.309999999999995,
    "longest_call_wall_s": 17.85,
    "procs": 2
   },
   {
    "step": "nf",
-   "calls": 20,
-   "wall_s": 1115.0000000000002,
-   "cpu_s": 2064.85,
+   "calls": 21,
+   "wall_s": 1115.1600000000003,
+   "cpu_s": 2065.0099999999998,
    "longest_call_wall_s": 545.13,
    "procs": 2
   },
   {
    "step": "fit",
-   "calls": 18,
-   "wall_s": 31.410000000000004,
-   "cpu_s": 31.39,
+   "calls": 19,
+   "wall_s": 33.080000000000005,
+   "cpu_s": 33.06,
    "longest_call_wall_s": 1.83,
    "procs": 2
   },
   {
    "step": "select",
-   "calls": 18,
-   "wall_s": 55.41,
-   "cpu_s": 55.379999999999995,
+   "calls": 19,
+   "wall_s": 58.23,
+   "cpu_s": 58.199999999999996,
    "longest_call_wall_s": 3.31,
    "procs": 2
   },
   {
    "step": "lock",
-   "calls": 18,
-   "wall_s": 0.19,
-   "cpu_s": 0.18000000000000002,
+   "calls": 19,
+   "wall_s": 0.2,
+   "cpu_s": 0.19000000000000003,
    "longest_call_wall_s": 0.02,
    "procs": 2
   },
   {
    "step": "tunnel",
-   "calls": 18,
+   "calls": 19,
    "wall_s": 6.66,
    "cpu_s": 6.66,
    "longest_call_wall_s": 6.66,
@@ -12511,7 +12511,7 @@
   },
   {
    "step": "hidden",
-   "calls": 18,
+   "calls": 19,
    "wall_s": 3.52,
    "cpu_s": 3.51,
    "longest_call_wall_s": 2.56,
@@ -12519,25 +12519,25 @@
   },
   {
    "step": "results",
-   "calls": 18,
-   "wall_s": 46.510000000000005,
-   "cpu_s": 46.470000000000006,
-   "longest_call_wall_s": 3.46,
+   "calls": 19,
+   "wall_s": 49.99,
+   "cpu_s": 49.95,
+   "longest_call_wall_s": 3.48,
    "procs": 2
   },
   {
    "step": "export",
-   "calls": 17,
-   "wall_s": 887.8199999999999,
-   "cpu_s": 887.11,
+   "calls": 18,
+   "wall_s": 929.3299999999999,
+   "cpu_s": 928.66,
    "longest_call_wall_s": 59.93,
    "procs": 2
   },
   {
    "step": "cards",
-   "calls": 16,
-   "wall_s": 4.4,
-   "cpu_s": 4.33,
+   "calls": 17,
+   "wall_s": 4.75,
+   "cpu_s": 4.68,
    "longest_call_wall_s": 0.52,
    "procs": 2
   }

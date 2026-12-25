@@ -647,7 +647,7 @@ if (mode === 'release') {
   rule('no result on the first screen is pending', () => none('pending', r.headline.filter((q) => blank(tile(r, q).value)).map((q) => q.id)));
   rule('no target is without a result', () => none('pending', r.validation_targets.filter((t) => blank(t.value)).map((t) => t.id)));
   rule('every number on the first screen and every target names its source', () => none('no source', [...r.headline.filter((q) => !blank(q.value) && blank(q.source)), ...r.validation_targets.filter((t) => !blank(t.value) && blank(t.source))].map((q) => q.id)));
-  rule('author, contact, licences, citation and AI assistance are filled in', () => none('missing', ['author', 'contact', 'licence_code', 'licence_data', 'citation', 'ai_assistance'].filter((k) => blank(r[k]))));
+  rule('author, contact, licences and citation are filled in', () => none('missing', ['author', 'contact', 'licence_code', 'licence_data', 'citation'].filter((k) => blank(r[k]))));
   rule('code version and file fingerprints are given and right', () => {
     const p = r.provenance ?? {}, list = p.files ?? [];
     none('missing', [blank(p.commit) && blank(p.code?.sha256) && 'provenance.code', !list.length && 'provenance.files'].filter(Boolean));

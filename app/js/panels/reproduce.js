@@ -1,5 +1,5 @@
 // Reproduce: self-test in the browser, commands, versions, provenance, compute, limits of use, sources.
-import { h, fix, show, missing, pending, power, link, command, verdict } from '../dom.js';
+import { h, fix, show, missing, power, link, command, verdict } from '../dom.js';
 import { panel, block, fold, grid } from './common.js';
 
 /** What the self-test does and, for a surrogate that runs as a compressed copy (`compression` in model.json), how far that copy is from the networks. */
@@ -19,8 +19,7 @@ export function reproduce(app, r) {
         { empty: 'Pending: core-hours, finished and failed runs, cost.', values: (c) => [c.value], note: 'The hidden runs, the runs behind the benchmark tasks and trials of settings are not counted.' }))),
     block('Sources and fingerprints',
       fold(`${(r.sources ?? []).length} sources of data and software, with their licences`, grid(null, r.sources, [['Source', (q) => link(q.name, q.url)], ['Used for', (q) => show(q.used_for)], ['Licence', (q) => show(q.licence)]], { stack: true })),
-      prints.length ? fold(`${prints.length} fingerprints of code, images and data`, grid(null, prints, [['', (q) => q.what], ['Name', (q) => q.name], ['Fingerprint', (q) => h('span.source', q.value)]], { stack: true })) : h('p.empty', 'Pending: git commit, image digests and SHA-256 of every data file.'), !missing(p.note) && h('p.note', p.note)),
-    block('Use of AI assistance', h('p.long', missing(r.ai_assistance) ? pending() : r.ai_assistance)));
+      prints.length ? fold(`${prints.length} fingerprints of code, images and data`, grid(null, prints, [['', (q) => q.what], ['Name', (q) => q.name], ['Fingerprint', (q) => h('span.source', q.value)]], { stack: true })) : h('p.empty', 'Pending: git commit, image digests and SHA-256 of every data file.'), !missing(p.note) && h('p.note', p.note)));
 }
 
 function selfTest(app, r) {
