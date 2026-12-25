@@ -51,6 +51,6 @@ const document = Object.assign(root, {
 class Observer { constructor(f) { this.f = f; } observe() { queueMicrotask(() => this.f([])); } disconnect() {} }
 
 export function install() {
-  Object.assign(globalThis, { Node, document, ResizeObserver: Observer, IntersectionObserver: class { observe() {} }, matchMedia: () => ({ matches: false, addEventListener() {} }), innerWidth: 1440, innerHeight: 900, getComputedStyle: () => ({ getPropertyValue: () => '' }) });
+  Object.assign(globalThis, { Node, document, ResizeObserver: Observer, IntersectionObserver: class { observe() {} }, matchMedia: () => ({ matches: false, addEventListener() {} }), innerWidth: 1440, innerHeight: 900, addEventListener() {}, getComputedStyle: () => ({ getPropertyValue: () => '' }) });
   return document;
 }

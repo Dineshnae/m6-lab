@@ -1,5 +1,5 @@
 // The Mach-alpha map: where the runs are, where the training range ends, where steady RANS is doubtful, where the reader is. And the same map with the error of every run.
-import { s, fix, tooltip } from './dom.js';
+import { s, fix, tooltip, keepDrawn } from './dom.js';
 import { scale } from './cpplot.js';
 
 /** A run to be crossed out: its status is not "converged" and the file names no other rule by which it was accepted. No status, no cross. */
@@ -59,8 +59,7 @@ export class ConditionMap {
     svg.addEventListener('pointerup', (e) => { if (e.pointerId === down && e.pointerType === 'touch') { pick(e); onPoint(this.under(...at(e))); } down = null; });
     svg.addEventListener('pointercancel', () => { down = null; });
     svg.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') onPoint([]); });
-    this.observer = new ResizeObserver(() => this.layout());
-    this.observer.observe(svg);
+    keepDrawn(svg, () => this.layout());
     this.layout();
   }
 
@@ -161,6 +160,6 @@ export function errorMap(svg, { runs, envelope, range, from = null, apart = [], 
   });
   svg.addEventListener('pointerleave', () => tooltip(null));
   if (onPick) svg.addEventListener('click', (e) => { const r = under(e); if (r) { tooltip(null); onPick(r); } });
-  new ResizeObserver(draw).observe(svg);
+  keepDrawn(svg, draw);
   return limit;
 }

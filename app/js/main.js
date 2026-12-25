@@ -30,13 +30,20 @@ let moving = false;
 for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, () => { moving = true; }, { once: true, passive: true });
 const toSection = () => { if (!moving && location.hash) goTo(location.hash); };
 
+// Up to 1180 px the lines under the claim stand below the results (`order` in app.css). The page itself is put into the same order, so that the Tab key and a screen reader go the way of the eye.
+const slim = matchMedia('(max-width: 1180px)'), arrange = () => (slim.matches ? $('tiles') : $('claim')).after($('lead'), $('tally'));
+arrange();
+slim.addEventListener('change', arrange);
+
 $('from-disk').remove(); // a page opened from disk does not get here, and keeps the line that says how to open it
 enable(false); // nothing to control until the model is here, or if it never arrives
 followSections();
-$('theme').addEventListener('click', () => { // the first screen is dark either way
-  const root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme = dark ? 'light' : 'dark';
-});
+// The first screen is dark either way, so the button itself has to show what a press does: its sign and its name are those of the other look.
+const night = matchMedia('(prefers-color-scheme: dark)'), look = document.documentElement.dataset, dark = () => (look.theme ? look.theme === 'dark' : night.matches);
+const sign = () => { const other = dark() ? 'light' : 'dark'; $('theme').dataset.to = other; $('theme').title = `Switch to the ${other} page`; $('theme').setAttribute('aria-label', $('theme').title); };
+$('theme').addEventListener('click', () => { look.theme = dark() ? 'light' : 'dark'; sign(); });
+night.addEventListener('change', sign);
+sign();
 addEventListener('hashchange', () => goTo(location.hash));
 notice(app); // invented data are named before the first number is on the page
 const report = loadJson(CONFIG.reportUrl).then((r) => { app.report = r; notice(app); firstScreen(app, r); return r; });
@@ -55,7 +62,7 @@ app.ready = begun.then(start);
 report.then(async (r) => {
   for (const panel of [validation, benchmark, surrogate, reproduce]) { await breathe(); try { panel(app, r); } catch (e) { console.error(e); } } // one that fails does not take the others with it
   footer(r);
-  toSection();
+  if (location.hash) goTo(location.hash, !moving); // the sheet that the address names opens even for a reader who is already on the way
 }, (e) => { console.error(e); app.failed = true; notice(app); firstScreen(app, null, e.message); });
 app.ready.then(() => { enable(true); requestAnimationFrame(() => requestAnimationFrame(toSection)); }, (e) => {
   console.error(e);

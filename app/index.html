@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>M6 Lab</title>
-<meta name="claude:search" content="M6 Lab: a CFD simulation of the ONERA M6 wing in transonic flow, compared with wind-tunnel pressures. The first screen states the measured error, where the simulation comes close to the tunnel (3 degrees) and where it fails (6 degrees), with three result tiles beside a live 3D wing: Mach and angle-of-attack controls, sonic surface, surface flow lines, tip vortex. Below: what the author can deliver, validation figures, a benchmark of engineering tasks for AI agents with an overview table, section plots, tests of the surrogate model with a map of its errors, and how to reproduce it. White page, petrol bands.">
+<meta name="claude:search" content="M6 Lab: a CFD simulation of the ONERA M6 wing in transonic flow, compared with wind-tunnel pressures. The first screen states the measured error, where the simulation comes close to the tunnel (3 degrees) and where it fails (6 degrees), with a live 3D wing beside it (Mach and angle-of-attack controls, sonic surface, surface flow lines, tip vortex) and four results below it. Below: what the author can deliver, validation figures, a benchmark of engineering tasks for AI agents with an overview table, section plots, tests of the surrogate model with a map of its errors, and how to reproduce it. Dark first screen, then a light or dark page of cards.">
 <meta name="description" content="A CFD simulation of the ONERA M6 wing, checked against the wind tunnel, with a surrogate model in the browser and graded engineering tasks for AI agents.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="M6 Lab: a transonic wing, from the grid to graded tasks for AI agents">
@@ -34,7 +34,7 @@
   <a class="brand" href="#first" aria-label="M6 Lab"><span>M6 Lab</span></a>
   <div class="links" id="links"><a href="#validation">Validation</a><a href="#benchmark">Benchmark</a><a href="#explorer">Explorer</a><a href="#surrogate">Surrogate</a><a href="#reproduce">Reproduce</a></div>
   <span class="state" id="state"></span>
-  <div class="tools"><a id="repo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><span>Code</span></a><button type="button" id="theme" aria-label="Light or dark page" title="Light or dark page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
+  <div class="tools"><a id="repo" aria-label="Code on GitHub" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><span>Code</span></a><button type="button" id="theme" aria-label="Light or dark page" title="Light or dark page"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg></button></div>
 </nav>
 
 <main>
@@ -43,6 +43,7 @@
     <p class="eyebrow">Transonic CFD, surrogate model, agent benchmark</p>
     <h1 id="claim">Steady RANS of the ONERA M6 wing, compared tap by tap with the wind tunnel.</h1>
     <p id="lead">A surrogate model on this page fills in the conditions between the runs.</p>
+    <p id="tally" class="tally"></p>
     <div class="actions" id="actions"></div>
     <p id="byline" class="byline" hidden></p>
   </div>
@@ -93,7 +94,6 @@
   </div>
 
   <div id="tiles" class="tiles"></div>
-  <p id="tally" class="tally"></p>
   <p id="summary" class="sr" role="status"></p>
 </section>
 

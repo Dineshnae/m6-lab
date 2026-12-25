@@ -1,5 +1,5 @@
 // The wing from above with the tunnel stations: where they are, which one is meant, what was found at the taps, and how the flow runs along the wall.
-import { s } from './dom.js';
+import { s, keepDrawn } from './dom.js';
 import { table } from './colormaps.js';
 import { SPACING, levels } from './lines.js';
 
@@ -71,6 +71,6 @@ export function planform(svg, { stations, marked, only = false, dots = [], limit
     }
     svg.replaceChildren(...out);
   };
-  new ResizeObserver(draw).observe(svg);
+  keepDrawn(svg, draw);
   return { set(more) { ({ marked = marked, dots = dots, lines = lines } = more); draw(); } };
 }

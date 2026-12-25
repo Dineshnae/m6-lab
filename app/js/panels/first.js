@@ -1,4 +1,4 @@
-// First screen: the claim, the lines under it, three result tiles, author, what is on offer; the yellow bar; the navigation state; the footer.
+// First screen: the claim, the lines under it, four result tiles, author, what is on offer; the yellow bar; the navigation state; the footer.
 import { CONFIG } from '../config.js';
 import { h, fix, show, missing, pending, link, verdict } from '../dom.js';
 import { failing } from '../pair.js';
@@ -73,12 +73,13 @@ function trials(r) {
 /** How many of the wrong answers with a known verdict do not pass, and by what they are stopped. */
 export function stopped(r) {
   const all = (r.benchmark_controls ?? []).filter((q) => (q.kind === 'wrong' || q.kind === 'shortcut') && typeof q.solved === 'boolean'), out = all.filter((q) => !q.solved), check = out.filter((q) => q.reward >= 0.9995).length, open = all.length - out.length;
+  const reader = out.filter((q) => /check asks for a reader/.test(q.note ?? '')).length; // the check only raises the question, a reader answers it
   if (!all.length) return null;
-  return { value: `${out.length} of ${all.length}`, context: `${out.length - check} by the graders${check ? `, ${check} by a check that the simulations were really run` : ''}. ${open === 1 ? 'The other 1 passes; it is listed with the reason' : open ? `The other ${open} pass; they are listed with the reason` : 'None passes'}` };
+  return { value: `${out.length} of ${all.length}`, context: `${out.length - check} by the graders${check ? `, ${check} by a check that the simulations were really run${reader ? `, ${reader === 1 ? 'one' : reader} of them with a reader` : ''}` : ''}. ${open === 1 ? 'The other 1 passes; it is listed with the reason' : open ? `The other ${open} pass; they are listed with the reason` : 'None passes'}` };
 }
 
-/** A link that also opens a sheet of the section it leads to. */
-function sheetLink(id, key, ...text) { const a = h('a', { href: `#${id}` }, ...text); a.addEventListener('click', () => openSheet(id, key)); return a; }
+/** A link to one sheet of a section. */
+function sheetLink(id, key, ...text) { const a = h('a', { href: `#${id}-${key}` }, ...text); a.addEventListener('click', () => openSheet(id, key)); return a; }
 
 /** The numbers a tile shows. What the file does not say is looked up in the tables of the same file. */
 export function tile(r, q) {
@@ -91,9 +92,11 @@ export function tile(r, q) {
     const control = (r.surrogate_models ?? []).filter((m) => m.role === 'control' && Number.isFinite(m.field_rmse)).sort((a, b) => a.field_rmse - b.field_rmse)[0];
     if (control) out.context = `${control.model}, the best control: ${show(control.field_rmse)}`;
   }
+  const trained = q.id === 'surrogate_rmse' && !missing(out.value) ? Math.max(0, ...(r.learning_curve ?? []).map((c) => c.n_train ?? 0)) : 0; // the last point of the learning curve has all runs
+  if (trained) out.context = `Trained on ${trained} runs${coarser(r) ? ' on a coarser grid' : ''}. ${out.context ?? ''}`.trim();
   if (q.id === 'agents' && missing(out.value)) { const all = trials(r); if (all) { out.value = all.value; out.context ??= all.context; } }
   if (q.id === 'stopped' && missing(out.value)) { const all = stopped(r); if (all) { out.value = all.value; out.context ??= all.context; } }
-  out.sheet = { agents: 'models', stopped: 'tasks', surrogate_rmse: 'models' }[q.id];
+  out.sheet = { agents: 'models', stopped: 'gaps', surrogate_rmse: 'models' }[q.id];
   return out;
 }
 
@@ -111,7 +114,7 @@ export function firstScreen(app, r, error) {
     ? [people, people && !missing(r.contact) ? '. ' : '', missing(r.contact) ? '' : mail ? h('a', { href: `mailto:${r.contact}` }, r.contact) : link(short(r.contact), r.contact), ...site]
     : [pending('Author and contact: pending')]));
   if (!missing(r.repository)) { $('repo').setAttribute('href', r.repository); $('repo').removeAttribute('hidden'); }
-  $('actions').replaceChildren(h('a', { href: '#benchmark' }, 'See the agent benchmark'), ...(missing(r.repository) ? [] : [link('Code and data', r.repository)]), ...(mail ? [h('a', { href: `mailto:${r.contact}` }, 'Contact')] : []));
+  $('actions').replaceChildren(h('a', { href: '#benchmark' }, h('span.long', 'See the agent benchmark'), h('span.brief', 'Benchmark')), ...(missing(r.repository) ? [] : [link('Code and data', r.repository)]), ...(mail ? [h('a', { href: `mailto:${r.contact}` }, 'Contact')] : []));
   $('tiles').replaceChildren(...(r.headline ?? []).map((q) => {
     const t = tile(r, q), have = !missing(t.value);
     return h('div.tile',
@@ -140,11 +143,11 @@ function coarser(r) {
   return size(sweep) > size(r.anchor_grid);
 }
 
-/** The lines under the claim. That the surrogate was trained on runs of this simulation is said only when it was. */
+/** The lines under the claim. That the surrogate was trained on runs of this simulation is said only when it was; beside results its tile says so. */
 export function lead(app) {
   const r = app.report ?? {}, info = app.model?.info, from = origin(info), first = [measured(r), failed(r)].filter(Boolean).join(' ');
   if (from === 'unknown' && !first) return;
-  const model = from === 'unknown' ? '' : from === 'own' ? `${info.n_train} ${first ? 'further runs' : 'runs'}${coarser(r) ? ' on a coarser grid' : ''} train the surrogate on this page.`
+  const model = from === 'unknown' || (from === 'own' && first) ? '' : from === 'own' ? `${info.n_train} runs${coarser(r) ? ' on a coarser grid' : ''} train the surrogate on this page.`
     : `The surrogate on this page is a stand-in${from === 'invented' ? ' with invented values' : from === 'dry run' ? ' from a dry run' : ', trained on another dataset'}.`;
   $('lead').replaceChildren(h('span', [first, model].filter(Boolean).join(' ')));
 }

@@ -17,6 +17,7 @@ const { meshNote, loadsTitle, loadErrors } = await import('../js/explorer.js');
 const { coverage, held } = await import('../js/coverage.js');
 const { failing, testPair, steepestRise } = await import('../js/pair.js');
 const { wallPaths } = await import('../js/planform.js');
+const { placeOf, positionOf, wayTo, along } = await import('../js/glide.js');
 const { loadModel: browserModel } = await import('../js/model.js');
 const { levels, segments, FLOATS } = await import('../js/lines.js');
 const { table } = await import('../js/colormaps.js');
@@ -154,6 +155,8 @@ test('the opening sentence, the line under it and the tiles say met, missed or p
   assert.equal(claim({ claim: 'Own text.' }), 'Own text.');
   assert.equal(tile(r(0.07, false), { id: 'cp_rms_2308', label: '', value: 0.07 }).met, false); assert.equal(tile(r(0.07, false), { id: 'cp_rms_2308', label: '', value: null }).value, 0.07);
   assert.equal(tile({ ...r(0.07, false), anchor_context: others }, { id: 'cp_rms_2308', label: '' }).context, 'NASA’s codes on grids of this size: 0.066 to 0.071'); // the finest grids stand in the line under the claim
+  const taught = tile({ learning_curve: [{ n_train: 10 }, { n_train: 40 }], anchor_grid: 'G3', grids: [{ grid: 'G2', h: 1.9 }, { grid: 'G3', h: 1.4 }], convergence: [{ grid: 'G2', note: 'grid used for the dataset' }] }, { id: 'surrogate_rmse', label: '', value: 0.03, context: 'Kept aside.' });
+  assert.equal(taught.context, 'Trained on 40 runs on a coarser grid. Kept aside.'); assert.equal(tile({ learning_curve: [{ n_train: 40 }] }, { id: 'surrogate_rmse', label: '', value: null }).context, undefined);
   assert.equal(tile({}, { id: 'x', label: '', value: 4, target: '≤ 3 %' }).met, false); assert.equal(tile({}, { id: 'x', label: '', value: 2, target: '≤ 3 %' }).met, true);
   const agents = (benchmark_results) => { const t = tile({ benchmark_results, benchmark_tasks: [{ id: 'a', title: 'Audit of runs' }] }, { id: 'agents', label: '' }); return [t.value, t.context]; }, run = (model, task, trials, passes) => ({ model, task, trials, passes });
   assert.deepEqual(agents([run('p', 'a', 1, 1), run('q', 'a', 1, 1)]), ['2 of 2', 'Each of 2 models solved the audit of runs in its only trial']);
@@ -215,6 +218,18 @@ test('flow lines on the plan view: the upper side only, red where they run upstr
   const d = wallPaths(lines, [0], 1, (y) => 100 * y, (x) => 100 * x, 1.2);
   assert.equal(d.along, 'M50.0 0.0L50.0 10.0L50.0 20.0'); assert.equal(d.back, 'M50.0 20.0L60.0 15.0L70.0 10.0');
   assert.deepEqual(wallPaths(lines, [2], 1, (y) => y, (x) => x), { along: '', back: '' });
+});
+test('the camera glides: every way starts and ends exactly on its view, takes the short way round and never jumps', () => {
+  const VIEWS = { oblique: [0.72, -0.3, 1.25], top: [0.0015, 0, 1], bottom: [0.0015, 0, -1], wake: [0.86, 0.52, 0.5] }, look = [0.6, 0.5, 0]; // directions of the views in view3d.js
+  const place = (n) => { const d = VIEWS[n], l = Math.hypot(...d); return placeOf(d.map((q, i) => (3 * q) / l + look[i]), look); }, same = (a, b) => a.forEach((v, i) => near(v, b[i], 1e-9));
+  for (const a in VIEWS) for (const b in VIEWS) {
+    const way = wayTo(place(b), place(a), 100), end = along(way, 100 + way.ms); let last = positionOf(place(a));
+    same(positionOf(along(way, 100)), last); same(positionOf(end), positionOf(place(b))); assert.ok(end.done && !along(way, 99 + way.ms).done);
+    for (let i = 1; i <= 90; i++) { const q = positionOf(along(way, 100 + (way.ms * i) / 90)); assert.ok(Math.hypot(...q.map((v, k) => v - last[k])) < 0.35, `${a} to ${b}: a jump`); last = q; }
+  }
+  const west = placeOf([-3, 0.1, 1], [0, 0, 0]), east = placeOf([-3, -0.1, 1], [0, 0, 0]), short = wayTo(east, west, 0); near(short.from.turn, short.to.turn, 0.1);
+  const open = wayTo(place('oblique'), null, 0); assert.ok(along(open, 0).r > open.to.r); same(positionOf(along(open, 9e9)), positionOf(place('oblique')));
+  near(wayTo(place('oblique'), along(open, 200), 200, open).ms, open.ms - 200, 1e-9); // a new size of the window on the way does not cut the opening short
 });
 test('the map of errors shows every run once and names the largest', () => {
   const svg = document.createElement('svg'), list = Array.from({ length: 12 }, (_, i) => ({ id: `r${i}`, mach: 0.7 + 0.02 * i, alpha: 0.5 * i, error: 0.003 + 0.005 * i }));
@@ -420,6 +435,7 @@ test(`data files in ${data}`, async () => {
   const { loadModel } = await import(real ? '../js/model.js' : '../dev_data/model_stub.js');
   const model = loadModel(json(`${data}model.json`)), p = model.predict(0.8395, 3.06);
   assert.equal(p.cp.length, mesh.nVertices); assert.equal(p.sd.length, mesh.nVertices);
+  if (real) assert.equal(Math.max(...json('data/report.json').learning_curve.map((c) => c.n_train)), model.info.n_train); // the first screen takes the number of training runs from the learning curve
   assert.ok(p.cp.every(Number.isFinite) && p.sd.every((v) => v >= 0)); assert.equal(typeof p.inside, 'boolean');
   for (const m of CONFIG.range.mach) for (const a of CONFIG.range.alpha) assert.ok(model.predict(m, a).cp.every(Number.isFinite), `the sliders reach Mach ${m}, alpha ${a}, the model does not`);
   for (const s of mesh.stations) for (const side of [s.upper, s.lower]) {
@@ -582,21 +598,24 @@ test('sheets: one is open, the others stay in the page and open by click, by arr
     assert.deepEqual(sheets.map((e) => e.getAttribute('hidden')), list.map((_, i) => (i === k ? null : 'until-found'))); };
   for (const [i, e] of list.entries()) { assert.equal(e.getAttribute('aria-controls'), sheets[i].getAttribute('id')); assert.equal(sheets[i].getAttribute('aria-labelledby'), e.getAttribute('id')); }
   now(0); list[1].dispatchEvent({ type: 'click' }); now(1);
-  const key = (k) => row.parentElement.dispatchEvent({ type: 'keydown', key: k, preventDefault() {} });
+  const key = (k, more) => row.parentElement.dispatchEvent({ type: 'keydown', key: k, preventDefault() {}, ...more });
   list[1].focus(); key('ArrowRight'); now(2); key('ArrowRight'); now(0); key('ArrowLeft'); now(2); key('Home'); now(0); key('End'); now(2); key('a'); now(2); assert.equal(document.activeElement, list[2]);
   sheets[1].dispatchEvent({ type: 'beforematch' }); now(1); // the search of the browser found something in it
   open('sample', 'one'); now(0); open('sample', 'nothing'); now(0); open('nothing', 'one'); now(0);
   goTo('#sample-three'); now(2); assert.equal(document.gone, box); goTo('#sample'); now(2); goTo('#sample-nothing'); now(2);
+  list[2].focus(); for (const held of ['altKey', 'ctrlKey', 'metaKey', 'shiftKey']) { key('ArrowLeft', { [held]: true }); key('Home', { [held]: true }); now(2); } // these belong to the browser
+  document.gone = null; goTo('#sample-one', false); now(0); assert.equal(document.gone, null); // opened without taking the reader there
 });
 test('first screen: how many wrong answers are stopped, and by what', async () => {
   const { stopped } = await import('../js/panels/first.js'), q = (kind, solved, reward) => ({ kind, solved, reward });
   assert.deepEqual(stopped({ benchmark_controls: [q('wrong', false, 0.98), q('wrong', false, null), q('shortcut', false, 1), q('shortcut', true, 1), q('reference', true, 1), q('outside', false, 0.5), q('wrong', null, null)] }),
     { value: '3 of 4', context: '2 by the graders, 1 by a check that the simulations were really run. The other 1 passes; it is listed with the reason' });
   assert.deepEqual(stopped({ benchmark_controls: [q('wrong', false, 0.5)] }), { value: '1 of 1', context: '1 by the graders. None passes' }); assert.equal(stopped({}), null);
+  assert.equal(stopped({ benchmark_controls: [q('shortcut', false, 1), { ...q('shortcut', false, 1), note: 'The files pass the grader. The run check asks for a reader, because of the count.' }] }).context, '0 by the graders, 2 by a check that the simulations were really run, one of them with a reader. None passes');
   const r = json('data/report.json'), sum = (k) => r.benchmark_tasks.map((t) => t[k].split(' of ').map(Number)).reduce(([a, b], [c, d]) => [a + c, b + d]), [a, b] = sum('wrong_rejected'), [c, d] = sum('shortcuts_rejected');
   assert.equal(stopped(r).value, `${a + c} of ${b + d}`); // the same as in the table of the tasks
 });
-test('a wrong verdict of a grader is never folded away, on narrow screens either', async () => {
+test('a wrong verdict of a grader stands outside every fold, on narrow screens too, and the tab says how many there are', async () => {
   const { NARROW } = await import('../js/panels/common.js'), r = json('data/report.json'), gaps = r.benchmark_controls.filter((q) => q.solved !== ['reference', 'independent'].includes(q.kind));
   for (const narrow of [false, true]) {
     NARROW.matches = narrow;

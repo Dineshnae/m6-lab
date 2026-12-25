@@ -16,7 +16,8 @@ export function validation(app, r) {
   panel('validation', 'Validation', ['How far the simulation is from the wind tunnel, from NASA’s codes, from a second solver and from its own answer on finer grids.', r.targets_note],
     ...tabs('validation', 'Parts of the validation', [
       ['tunnel', 'Wind tunnel', null, seven(app, r), sideBySide(app, r)],
-      ['tests', 'All tests', (r.tests ?? []).length || null, everyTest(app, r), trailingEdge(r)],
+      ['tests', 'All tests', (r.tests ?? []).length || null, everyTest(app, r)],
+      ['edge', 'Trailing edge', null, trailingEdge(r)],
       ['targets', 'Targets', verdicts(r), targets(r)],
       ['grids', 'Grids and solvers', null, gridStudy(r), h('div.pair.wide-left.roomy', secondSolver(r), flatPlate(r))],
       ['weaknesses', 'Weaknesses', (r.experiment_weaknesses ?? []).length || null, block('Known weaknesses of the experiment and of the comparison', h('ul.plain.columns', (r.experiment_weaknesses ?? []).map((t) => h('li', t))))]]));

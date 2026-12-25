@@ -99,6 +99,14 @@ export function command({ label, command: text }) {
   return h('div.command', h('div', h('span', label), copy), h('pre', h('code', document.createTextNode(text))));
 }
 
+/** Draws an SVG at its size on the screen, and again when that changes. A sheet that was never open has no size of its own until the page is printed, so everything is drawn once more then.
+ *  The viewBox is the size of the drawing: on a narrower sheet of paper it shrinks instead of being cut. */
+export function keepDrawn(svg, draw) {
+  const again = () => { const w = svg.clientWidth, height = svg.clientHeight; if (w && height) { svg.setAttribute('viewBox', `0 0 ${w} ${height}`); draw(); } };
+  new ResizeObserver(again).observe(svg);
+  addEventListener('beforeprint', again);
+}
+
 /** A line under the pointer that names the mark. One element for the whole page. */
 let tip = null;
 export function tooltip(event, content) {

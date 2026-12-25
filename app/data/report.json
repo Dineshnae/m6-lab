@@ -19,7 +19,7 @@
     },
     {
       "id": "surrogate_rmse",
-      "label": "Cp error of the surrogate on unseen CFD runs, RMS",
+      "label": "Surrogate: Cp error on unseen runs, RMS",
       "value": 0.0305,
       "unit": "",
       "source": "surrogate/m6/results.json",
@@ -28,7 +28,7 @@
     },
     {
       "id": "agents",
-      "label": "Benchmark trials that Claude models solved",
+      "label": "Agent trials solved by Claude models",
       "value": null,
       "unit": "",
       "source": "bench/results/results.json",
@@ -36,7 +36,7 @@
     },
     {
       "id": "stopped",
-      "label": "Wrong answers and short cuts stopped",
+      "label": "Kinds of planted wrong answers stopped",
       "value": null,
       "unit": "",
       "source": "bench/results/results.json",
@@ -3709,7 +3709,7 @@
       }
     ]
   },
-  "benchmark_grading": "Scripts compute every score from the files that an agent leaves behind. In the wing task a reader also confirms that the solver runs took place; so far that was Claude Opus 5.6, one of the models tested, not a person. The limits were fixed before any model run and tested on answers whose verdict is known. Those of the wing task were corrected once, after the first four runs. With the first limits no model solved it: two of them had made a legitimate choice that we had not tested. We ran it ourselves, kept the rule and graded all four again. These two now pass.",
+  "benchmark_grading": "Scripts compute every score from the files that an agent leaves behind. Claude Opus 5.6 and Claude Fable 5.2, two of the models tested, also built the tasks, and no person has solved them yet. In the wing task a reader also confirms that the solver runs took place; so far that was Claude Opus 5.6 too, not a person. The limits were fixed before any model run and tested on answers whose verdict is known. Those of the wing task were corrected once, after the first four runs. With the first limits no model solved it: two of them had made a legitimate choice that we had not tested. We ran it ourselves, kept the rule and graded all four again. These two now pass.",
   "benchmark_tasks": [
     {
       "id": "transonic-wing-cfd",
@@ -4956,7 +4956,7 @@
     "note": null,
     "code": {
       "path": "the lines of src/, cfd/, campaign/, analysis/, surrogate/, bench/, app/js/ in MANIFEST.sha256",
-      "sha256": "bb3c452f988818ec029790845ea46855d9c8187cff87087527594832ae24f890"
+      "sha256": "03117a1f3f92a4d8080f77f49e3a267290d633e21ee7ddc56e69409accf12e11"
     }
   },
   "sources": [
@@ -5568,7 +5568,7 @@
     ],
     "source": "report/validation/tables/solutions.csv"
   },
-  "failure_cause": "The flow also separates with another gradient scheme, from an attached start and with SU2, and published results with this turbulence model show the same flow. So the failure does not come from the settings of one solver. What remains is the turbulence model, the steady method, the grid, because our runs all used the same one, or something that all our runs leave out, such as the tunnel walls. A flow angle 0.4 degrees lower does not remove the separation. A run on a finer grid is under way. With a second turbulence model (SST, run in SU2) the flow separates as well, so the fault is not special to Spalart-Allmaras. Both are eddy-viscosity models.",
+  "failure_cause": "The flow also separates with another gradient scheme, from an attached start and with SU2, and published results with this turbulence model show the same flow. So the failure does not come from the settings of one solver. What remains is the turbulence model, the steady method, the grid, or something that all our runs leave out, such as the tunnel walls. A flow angle 0.4 degrees lower does not remove the separation. The grid stays open: a run on a finer grid ended without settling, and its result is not evaluated here yet. With a second turbulence model (SST, run in SU2) the flow separates as well, so the fault is not special to Spalart-Allmaras. Both are eddy-viscosity models.",
   "grid_uncertainty": [
     {
       "mach": 0.695,

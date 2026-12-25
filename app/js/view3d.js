@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { contour } from './physics.js';
 import { FlowLayers } from './flow3d.js';
+import { placeOf, positionOf, wayTo, along } from './glide.js';
 
 const SURFACE_VERTEX = /* glsl */ `
   attribute float aField;
@@ -167,6 +168,7 @@ export class WingView {
     this.controls.enableZoom = false; // wheel zoom only after a press inside the view, so the page can scroll
     this.controls.minDistance = 1.2;
     this.controls.maxDistance = 14;
+    this.controls.addEventListener('start', () => { this.way = null; }); // the reader takes over
     this.controls.addEventListener('change', () => { this.moved = true; if (!this.placing) onTurn(); this.request(); });
     canvas.addEventListener('pointerdown', () => { this.controls.enableZoom = true; });
     canvas.addEventListener('pointerleave', () => { this.controls.enableZoom = false; onProbe(null); });
@@ -258,7 +260,7 @@ export class WingView {
     const lines = which.friction && this.flow.layers.friction; // they take over the surface
     this.uniforms.uStationInk.value = lines ? 0.35 : 1;
     this.uniforms.uMute.value = lines ? MUTE : 0;
-    if (this.room !== before && !this.moved) this.setView(this.viewName); // make room for the vortex and the sonic surface
+    if (this.room !== before && !this.moved) this.glide(this.viewName); // make room for the vortex and the sonic surface
     this.request();
   }
 
@@ -277,7 +279,9 @@ export class WingView {
   resize() {
     const w = this.canvas.parentElement.clientWidth, h = this.canvas.parentElement.clientHeight;
     if (!w || !h) return;
-    const ratio = Math.min(devicePixelRatio || 1, w < 600 ? 1.5 : 2);
+    const ratio = Math.min(devicePixelRatio || 1, w < 600 ? 1.5 : 2), size = [w, h, ratio].join();
+    if (size === this.size) return;
+    this.size = size;
     this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
@@ -292,6 +296,7 @@ export class WingView {
   /** Point the camera along a named direction and fit the wing, and the vortex if it is on, between the controls on the canvas. */
   setView(name) {
     this.viewName = name;
+    this.way = null;
     const direction = new THREE.Vector3(...VIEWS[name]).normalize(), { min, max } = this.box;
     const target = new THREE.Vector3().addVectors(min, max).multiplyScalar(0.5);
     // Points that must be on the picture: the edge of the wing, or its outer part in the wake view, and what the flow layers add.
@@ -317,6 +322,26 @@ export class WingView {
     this.controls.update();
     this.placing = this.moved = false;
     this.arrow.visible = name !== 'wake';
+    this.request();
+  }
+
+  /** The same, but the camera travels there from where it is, or from beside the view when the page opens. It jumps for readers who want less motion. */
+  glide(name, opening = false) {
+    const place = () => placeOf(this.camera.position.toArray(), this.controls.target.toArray()), now = performance.now(), { way } = this, here = place();
+    this.setView(name);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this.way = wayTo(place(), opening ? null : here, now, way);
+    this.follow(now);
+  }
+
+  follow(now) {
+    const place = along(this.way, now);
+    this.controls.target.fromArray(place.target);
+    this.camera.position.fromArray(positionOf(place));
+    this.placing = true;
+    this.controls.update();
+    this.placing = this.moved = false;
+    if (place.done) this.way = null;
     this.request();
   }
 
@@ -362,6 +387,7 @@ export class WingView {
   }
 
   zoom(factor) {
+    this.way = null;
     const offset = this.camera.position.clone().sub(this.controls.target).multiplyScalar(factor);
     offset.clampLength(this.controls.minDistance, this.controls.maxDistance);
     this.camera.position.copy(this.controls.target).add(offset);
@@ -387,6 +413,7 @@ export class WingView {
 
   draw(now = performance.now()) {
     this.queued = false;
+    if (this.way) this.follow(now);
     const moving = this.running && this.visible && this.flow.moving;
     if (moving) {
       if (this.last) this.flow.uniforms.uClock.value += (Math.min(100, now - this.last) / 1000) * (RATE / this.flow.uniforms.uPeriod.value);

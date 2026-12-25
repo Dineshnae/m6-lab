@@ -18,8 +18,10 @@ T = tempfile.mkdtemp(prefix="m6runner_")
 FAKES = {
     "bin/m6q": """#!/usr/bin/env bash
 L=%(T)s/logs; case $1 in
-submit) cat > $L/$2.sh; echo 1 > $L/$2.tsp; setsid bash -c "echo \\$\\$ > $L/$2.pid; bash $L/$2.sh > $L/$2.log 2>&1; echo \\$? > $L/$2.done" > /dev/null 2>&1 < /dev/null & ;;
-state) [ -f $L/$2.done ] && echo "FINISHED exit=0" && exit; [ -f $L/$2.pid ] && kill -0 $(cat $L/$2.pid) 2>/dev/null && echo RUNNING || echo "NOT RUNNING" ;; esac
+submit) cat > $L/$2.sh; echo 1 > $L/$2.tsp
+  setsid bash -c "echo \\$\\$ > $L/$2.p; mv $L/$2.p $L/$2.pid; bash $L/$2.sh > $L/$2.log 2>&1; echo \\$? > $L/$2.d; mv $L/$2.d $L/$2.done" > /dev/null 2>&1 < /dev/null & ;;
+state) if [ -f $L/$2.done ]; then echo "FINISHED exit=0"; elif [ ! -f $L/$2.pid ]; then [ -f $L/$2.tsp ] && echo QUEUED || echo "NOT RUNNING"
+  elif kill -0 $(cat $L/$2.pid) 2>/dev/null; then echo RUNNING; else echo "NOT RUNNING"; fi ;; esac
 """,
     "hisa/make_case.py": """import argparse, json, os, sys
 p = argparse.ArgumentParser()
@@ -61,6 +63,15 @@ open(f"{T}/repo/data/exp/agard_ar138_m6.csv", "w").close()
 
 
 STARTED = []
+
+
+def kill_job(job, limit=60):
+    """Cuts a job of the stand-in queue off, as soon as it has started."""
+    f, t = f"{T}/logs/{job}.pid", time.time()
+    while not os.path.exists(f):
+        assert time.time() - t < limit, f"{job} has not started"
+        time.sleep(0.1)
+    os.killpg(int(open(f).read()), 9)
 
 
 class Bench:
@@ -152,7 +163,7 @@ def test_kill_and_lanes():
     p.kill()
     p.wait()
     # the job of c is cut off as well, that of a goes on without a runner
-    os.killpg(int(open(f"{T}/logs/camptest_m2_{c}_1.pid").read()), 9)
+    kill_job(f"camptest_m2_{c}_1")
     b.t.rows[-1]["priority"] = 0
     b.write()
     assert b.start("--lanes", "2").wait(120) == 0
@@ -213,7 +224,7 @@ def test_restart_of_machine():
     f = f"{b.root}/campaign/state.json"
     s = json.load(open(f))
     s["cases"][a]["boot"] = "another boot"
-    os.killpg(int(open(f"{T}/logs/camptest_m2_{a}_1.pid").read()), 9)
+    kill_job(f"camptest_m2_{a}_1")
     json.dump(s, open(f, "w"))
     assert b.start().wait(60) == 0
     r = b.results()[a]

@@ -65,7 +65,7 @@ Tested only in the Chromium pane of the authoring laptop. Without WebGL2 the plo
 | js/data.js, physics.js, colormaps.js, typeset.js, lines.js | decoding, formulas, colour tables, symbols, preparation of flow lines |
 | js/pair.js, coverage.js | which tests agree and fail, and what the bands of the surrogate held: rules without any drawing |
 | js/model.js | the surrogate in the browser, for both forms of model.json |
-| js/stage.js, view3d.js, flow3d.js | the 3D stage: controls and captions, wing and camera, flow layers |
+| js/stage.js, view3d.js, flow3d.js, glide.js | the 3D stage: controls and captions, wing and camera, flow layers, the way of the camera from view to view |
 | js/controls.js, explorer.js, condmap.js, cpplot.js | sliders and status, section plots, both maps, loads |
 | js/panels/ | first screen, Validation, Benchmark, Surrogate, Reproduce, all from report.json |
 | js/dom.js, chart.js, planform.js, panels/common.js | builders shared by the panels: numbers, markers, charts, tables |

@@ -38,8 +38,8 @@ export function tabs(id, name, sheets) {
   const bar = h('div.tabs', h('div', { role: 'tablist', 'aria-label': name }, list.map((q) => q.tab)));
   bar.addEventListener('keydown', (e) => {
     const now = list.findIndex((q) => q.tab === document.activeElement), to = { ArrowRight: now + 1, ArrowLeft: now - 1, Home: 0, End: list.length - 1 }[e.key];
-    if (now < 0 || to === undefined) return;
-    e.preventDefault(); const k = (to + list.length) % list.length; show(k); list[k].tab.focus();
+    if (now < 0 || to === undefined || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; // Alt and the left arrow belong to the browser
+    e.preventDefault(); const k = (to + list.length) % list.length; show(k); list[k].tab.focus(); up();
   });
   // Someone deep in a long sheet sees the beginning of the next one, not its middle.
   const up = () => { const top = bar.parentElement.getBoundingClientRect().top - bar.offsetHeight; if (top < 0) scrollBy({ top: top - 8, behavior: 'instant' }); };
@@ -49,11 +49,11 @@ export function tabs(id, name, sheets) {
 }
 /** Opens one sheet of a section, for links that lead to it. */
 export const open = (id, key) => sections.get(id)?.(key);
-/** Goes to the place that an address names: a section, or one of its sheets, such as #benchmark-models, which is then opened. */
-export function goTo(hash) {
+/** Goes to the place that an address names: a section, or one of its sheets, such as #benchmark-models, which is then opened. scroll: false only opens it. */
+export function goTo(hash, scroll = true) {
   const [, id, key] = /^#([a-z]+)-([a-z]+)$/.exec(hash) ?? [];
   if (sections.has(id)) open(id, key);
-  document.getElementById(sections.has(id) ? id : hash.slice(1))?.scrollIntoView();
+  if (scroll) document.getElementById(sections.has(id) ? id : hash.slice(1))?.scrollIntoView();
 }
 
 /** Content that folds more on narrow screens: it is built again when the width of the window crosses the limit. */

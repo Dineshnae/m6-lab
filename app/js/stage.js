@@ -75,7 +75,8 @@ export class Stage {
     this.view.setSelected(app.state.station);
     $('stage-message').hidden = true;
     $('stage').classList.add('live');
-    this.turn(this.turned); // again, now that the overlays have their size
+    this.press(this.turned);
+    this.view.glide(this.turned, true); // the overlays have their size now
     for (const b of buttons) b.addEventListener('click', () => this.turn(b.dataset.view));
     for (const b of document.querySelectorAll('[data-zoom]')) b.addEventListener('click', () => this.view.zoom(+b.dataset.zoom));
     $('interact').addEventListener('click', () => {
@@ -83,13 +84,8 @@ export class Stage {
       $('interact').setAttribute('aria-pressed', String(on));
       this.view.setTouch(on);
     });
-    const scheme = () => {
-      const ink = getComputedStyle($('stage')).color.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255);
-      this.view.setScheme(ink, ink[0] > 0.5);
-    };
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', scheme);
-    new MutationObserver(scheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    scheme();
+    const ink = getComputedStyle($('stage')).color.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255);
+    this.view.setScheme(ink, ink[0] > 0.5);
     this.applyField();
     if (this.flow.state === 'ready') this.view.setFlow(this.flow.layers); // it was loaded before the 3D library
     this.showFlow();
@@ -97,7 +93,7 @@ export class Stage {
   }
 
   /** One of the four views. Asked for before the 3D library is here, it is the first one. */
-  turn(name) { this.turned = name; this.press?.(name); this.view?.setView(name); }
+  turn(name) { this.turned = name; this.press?.(name); this.view?.glide(name); }
 
   // --- the two compared tests ------------------------------------------------------------------------------------------------------
 

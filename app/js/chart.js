@@ -1,5 +1,5 @@
 // XY charts of the evidence panels: axes end on ticks, whiskers have caps, one look per method, a tooltip on every mark.
-import { h, s, fix, METHODS, methodOf, markerPath, swatch, tooltip } from './dom.js';
+import { h, s, fix, METHODS, methodOf, markerPath, swatch, tooltip, keepDrawn } from './dom.js';
 import { scale } from './cpplot.js';
 
 /** Round step such that the range is covered in about n steps. */
@@ -115,6 +115,6 @@ export function chart(title, { series, xLabel, yLabel, band, limit, x = {}, y = 
     tooltip(near && near.d < 26 ? e : null, near?.text);
   });
   svg.addEventListener('pointerleave', () => tooltip(null));
-  new ResizeObserver(draw).observe(svg);
+  keepDrawn(svg, draw);
   return figure;
 }

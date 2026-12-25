@@ -1,7 +1,7 @@
 // Cp against x/c in SVG. The path builders are DOM-free; CpPlot owns one <svg>.
 // Encoding, the same in every plot: colour is the surface (blue upper, orange lower). A thin crisp line is CFD, solid above and
 // dashed below. A wide pale line with a band is the surrogate. Open ink symbols are the tunnel, circles above, squares below.
-import { h, s, fix } from './dom.js';
+import { h, s, fix, keepDrawn } from './dom.js';
 import { interpolate } from './physics.js';
 
 export const scale = (d0, d1, r0, r1) => (v) => r0 + ((v - d0) * (r1 - r0)) / (d1 - d0);
@@ -74,8 +74,7 @@ export class CpPlot {
       });
       svg.addEventListener('pointerleave', () => { this.setCursor(null); onHover(null); });
     }
-    this.observer = new ResizeObserver(() => { this.layout(); this.draw(); });
-    this.observer.observe(svg);
+    keepDrawn(svg, () => { this.layout(); this.draw(); });
     this.layout();
   }
 
@@ -201,8 +200,7 @@ export class DifferenceStrip {
   constructor(svg, { limit = 0.1, sides = SIZES.large } = {}) {
     Object.assign(this, { svg, limit, sides, data: null });
     this.id = `d${count++}`;
-    this.observer = new ResizeObserver(() => this.draw());
-    this.observer.observe(svg);
+    keepDrawn(svg, () => this.draw());
   }
 
   /** data as for CpPlot. Without a surrogate and a CFD curve the strip says so. */

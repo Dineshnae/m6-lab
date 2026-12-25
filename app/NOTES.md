@@ -1,10 +1,12 @@
 # Notes on the app
 
 ## The page
+- **First screen**: from 1181 px width and about 740 px height the claim, the wing with its controls and all four results are in view at once. The wing takes the height that the rest leaves (`.stage` in app.css); below 860 px height the results are set smaller.
+  The place of everything that arrives later is kept free, so nothing jumps while the page loads. The camera comes in from beside the first view and glides between the views (js/glide.js); it jumps for readers who want less motion.
 - **Order**: claim, the live wing and four results on the first screen; directly below it the list `deliverables` of report.json; then Validation, Benchmark, Explorer, Surrogate, Reproduce.
-- **Look**: the first screen, the navigation and the footer are dark in both themes; everything else follows the setting of the system or the button in the navigation. Every block is a card.
-- **Sheets**: Validation, Benchmark and Surrogate have a row of tabs (`tabs` in js/panels/common.js). What stands against the work can be seen without opening a sheet: the number of missed targets and of known gaps is on the tab itself.
-  A closed sheet has `hidden="until-found"`, so the search of the browser finds its text and opens it. Each sheet has an address, such as `#benchmark-gaps` or `#validation-targets`. Printed, all sheets are open.
+- **Look**: the first screen, the navigation and the footer are dark in both themes; everything else follows the setting of the system or the button in the navigation, whose sign shows the other look. The choice is not stored. Every block is a card.
+- **Sheets**: Validation, Benchmark and Surrogate have a row of tabs (`tabs` in js/panels/common.js). What stands against the work can be seen without opening a sheet: the number of missed targets and of known gaps is on the tab itself, and the first screen says how many targets are met and missed.
+  A closed sheet has `hidden="until-found"`, so the search of the browser finds its text and opens it. Each sheet has an address, such as `#benchmark-gaps` or `#validation-targets`. Printed, all sheets are open; `keepDrawn` in js/dom.js draws what was never on the screen.
 - **The claim** is one sentence made from target A1 and the row of test 2308, with the Mach number and the angle for which it holds. It says "matches" only if the limit is met. If it is missed, it compares
   the error with those of NASA's codes at the same taps (`anchor_context`), on their finest grids first. The lines below it give the numbers, the limit, and the tests of the same Mach number at which the simulation fails. While the result is pending they say only what is compared.
   `claim` in report.json replaces the sentence. An equal distance from the tunnel is not agreement between the codes, so the text below the seven section plots gives their distance from each other (`solution_distance`).
@@ -12,7 +14,7 @@
   The two buttons above the wing set condition, flow layer and top view at once. The page says what happens at 6° (`failure_text`) and names a cause only if `failure_cause` is filled.
 - **Nothing typed in**: numbers come from data files, method limits from `rules` in report.json, display limits from js/config.js.
 - **Missing things**: a missing value reads "pending", a table without any result is one line, a column without entries is left out, a chart leaves out points without a number.
-- **Tablet and phone** (up to 1180 px): the wing follows the headline, before the numbers.
+- **Tablet and phone** (up to 1180 px): headline, links and author, then the wing, the results and the lines under the claim. `arrange` in js/main.js puts the elements into this order, so that the Tab key goes the way of the eye.
 - **Narrow screens** (up to 700 px): tables become lists, side information goes into drop-downs, the seven section plots form a row to swipe. All of this follows the width of the window without a reload (`byWidth` and `tuck` in js/panels/common.js). The score tables are lists up to 980 px, because the column "What was done" would be narrower than 180 px.
 - **Where the surrogate comes from**: `origin()` in js/panels/first.js reads it from model.json. The sentence on the runs that train the surrogate appears only for the project's own dataset; until then the page calls it a stand-in.
 - **Which surrogate runs**: the one that surrogate/m6/RULES.md selects. The neural field runs as a compressed copy (`src/m6sur/export_field.py`), because its networks are too slow for a moving slider and would need another library in the browser.
