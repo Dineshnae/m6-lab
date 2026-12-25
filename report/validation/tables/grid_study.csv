@@ -1,0 +1,6 @@
+quantity,"values, finest grid first",estimate at zero cell size,U95 finest grid,"U95 finest grid, %",rule and safety factor,order,"Celik order, finest three grids","Celik GCI, %"
+CL,"0.27085, 0.26996, 0.26636, 0.25939",0.27371,0.00802,2.9608020182456,"fixed second order, factor 3",none reliable,4.34,0.14469007880841728
+CD,"0.017352, 0.018001, 0.019429, 0.022083",0.016390,0.002867,16.521930609895072,"fixed second order, factor 3",none reliable,2.42,4.181794935774067
+CDp,"0.012405, 0.013213, 0.014901, 0.017863",0.011324,0.003227,26.010868267545113,"fixed second order, factor 3",none reliable,2.25,8.051857958060973
+CDv,"0.004947, 0.004788, 0.004528, 0.004220",0.005335,0.000493,9.962816759165904,"power law with fitted order, factor 1.25",1.16,1.47,6.977606438610833
+CMy,"-0.19203, -0.19186, -0.18947, -0.18415",-0.19431,0.00622,3.236676836986969,"fixed second order, factor 3",none reliable,8.16,0.009927150844985072

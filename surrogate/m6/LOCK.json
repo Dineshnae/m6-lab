@@ -1,0 +1,39 @@
+{
+ "about": "Written before a test set is read. Every opening of a test set is listed; see RULES.md section 7.",
+ "mode": "real",
+ "models": [
+  {
+   "utc": "2026-12-24T11:08:13+00:00",
+   "selected": "nfield",
+   "selection_final": true,
+   "model_sha256": "ac4947d96524c79c63b0f994f1c577b1861b9944f16281171c6e57073b646814",
+   "code_sha256": "27bd7ecd607d5c8ac5e2adfb3d9fecc086fec41d77d58b8708efb9f4a805468d",
+   "training_data_sha256": "a493b001de47b79d8fac5ac7cee1bfd382b7ea0e2283f52cff0c78b65a523989",
+   "n_training_runs": 40
+  }
+ ],
+ "openings": [
+  {
+   "set": "hidden",
+   "utc": "2026-12-24T12:43:16+00:00",
+   "reason": "first opening",
+   "n_runs": 10,
+   "model_sha256": "ac4947d96524c79c63b0f994f1c577b1861b9944f16281171c6e57073b646814",
+   "test_data_sha256": "b6d7178080baa026f88d097c1f3a737fb96c4e41776a0dc681e56685920c1fcf",
+   "code_sha256": "27bd7ecd607d5c8ac5e2adfb3d9fecc086fec41d77d58b8708efb9f4a805468d",
+   "scoring_code_sha256": "a2fc2521bedb2269a8dfd509c15a1bfb908875308e05706ea2d8791e22df213d",
+   "network_code_sha256": "254554c836740465568cc0064ee673b69f285c7945e4426b5578a558869b2be1"
+  },
+  {
+   "set": "tunnel",
+   "utc": "2026-12-25T04:35:20+00:00",
+   "reason": "first opening",
+   "n_runs": 30,
+   "model_sha256": "ac4947d96524c79c63b0f994f1c577b1861b9944f16281171c6e57073b646814",
+   "test_data_sha256": "de345ac83e3f084f5699c415c622ce7b98410a783a69150123424c44fd0f395c",
+   "code_sha256": "27bd7ecd607d5c8ac5e2adfb3d9fecc086fec41d77d58b8708efb9f4a805468d",
+   "scoring_code_sha256": "a2fc2521bedb2269a8dfd509c15a1bfb908875308e05706ea2d8791e22df213d",
+   "network_code_sha256": "254554c836740465568cc0064ee673b69f285c7945e4426b5578a558869b2be1"
+  }
+ ]
+}

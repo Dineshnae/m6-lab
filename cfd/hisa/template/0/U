@@ -1,0 +1,9 @@
+FoamFile { version 2.0; format ascii; class volVectorField; object U; }
+dimensions [0 1 -1 0 0 0 0];
+internalField uniform ( @UX@ 0 @UZ@ );
+boundaryField
+{
+    wing      { type boundaryCorrectedFixedValue; value uniform (0 0 0); }
+    farfield  { type characteristicFarfieldVelocity; p @P_INF@; U ( @UX@ 0 @UZ@ ); T @T_INF@; value uniform ( @UX@ 0 @UZ@ ); }
+    symmetry  { type symmetry; }
+}

@@ -1,0 +1,66 @@
+{
+ "utc": "2026-12-25T04:35:14+00:00",
+ "fingerprint": "fdbfda746c13ecacb32090c7e22f4e3312b2f8f9c3e2c292575b30a47e6d49af",
+ "accepted": {
+  "train": 40,
+  "tunnel": 30,
+  "test": 0
+ },
+ "left_out": {
+  "train": 0,
+  "tunnel": 0,
+  "test": 0
+ },
+ "pending": {
+  "train": 0,
+  "tunnel": 0,
+  "test": 0
+ },
+ "folds": 10,
+ "checks": {
+  "largest_shift_of_a_face_centre_m": 5.531438063144378e-08,
+  "largest_load_difference": {
+   "CL": 2.510989337400904e-06,
+   "CD": 4.947694588475215e-07,
+   "CMy": 1.7267592746228466e-06
+  },
+  "largest_cp_minus_stagnation": -0.21390694379806519
+ },
+ "tolerances": {
+  "face_centre_m": 2e-07,
+  "loads": {
+   "CL": 2e-05,
+   "CD": 2e-06,
+   "CMy": 2e-05
+  },
+  "cp_above_stagnation": 0.02,
+  "mach": 5e-05,
+  "alpha_deg": 0.005,
+  "re_relative": 0.001
+ },
+ "acceptance": {
+  "U_it_absolute": {
+   "CL": 0.00036,
+   "CD": 0.00014,
+   "CMy": 0.00024
+  },
+  "U_it_share": {
+   "CL": 0.00135,
+   "CD": 0.0,
+   "CMy": 0.00125
+  },
+  "low_alpha_deg": 0.5,
+  "low_alpha_range": {
+   "CL": 0.00027,
+   "CMy": 0.00095
+  }
+ },
+ "template_hash": "c7f4fbc2a2637e670aeb87b25f20612f5a5f391904a3e734014bd82bec276409",
+ "code_sha256": "c23ed14edc8b567dd5906d8eb022406fb844b55e75e0d6e92ae0eb2e12683eec",
+ "grid_sha256": "70b3f309bf75741efe3ef68954bafa991157b2e0cad8832abbbbe4a7e9ccb22b",
+ "design_sha256": "678f6c6f389ae91c51abd7f89458574bf923dbcd5efd48489b2925af947eae09",
+ "planned": {
+  "train": 40,
+  "tunnel": 30
+ }
+}

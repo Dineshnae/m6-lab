@@ -1,0 +1,975 @@
+#!/usr/bin/env python3
+"""trialctl: runs benchmark trials in Docker containers on the simulation machine.
+
+A trial id is "<task>__<model>__<nn>", for example cfd-result-audit__sonnet-5.6__01.
+
+  trialctl start  <trial>             create the container, start the clock
+  trialctl exec   <trial>             run one shell command (read from stdin) in the container
+  trialctl time   <trial>             remaining seconds
+  trialctl submit <trial> [--by-harness]   stop the container, save /app/output, grade in the background
+  trialctl regrade <trial>            run the verifier again on the saved output (old result is kept)
+  trialctl status [<trial>]           state of one trial or of all trials
+  trialctl wait   <trial>             block until the trial has ended (use it to hold queue slots)
+  trialctl check  <task>              compare harness.json with task.toml
+  trialctl export [<trial> ...]       copy the small public files of ended trials to harness/export/
+  trialctl clean  <trial> [--force] [--discard --reason=<text>]
+        remove the container and its disk; --force also for an unfinished trial;
+        --discard moves the trial folder to trials/_discarded/ (nothing is deleted). The export lists every
+        discarded trial with its reason. Only self-test trials can be discarded without one
+
+exec and time start the trial if it does not exist yet (option --autostart).
+Python standard library only. See ../NOTES.md for harness.json and the trial folder.
+
+Test overrides, read when a trial starts and stored in trial.json (such trials are never counted):
+  BENCH_CUT_S, BENCH_TIME_LIMIT_S, BENCH_DISK_GB
+BENCH_AUTO_SUBMIT_S and BENCH_MIN_FREE_GB change nothing for the agent, so they do not mark a trial as a test.
+"""
+import datetime as dt
+import errno
+import fcntl
+import hashlib
+import json
+import math
+import os
+import re
+import secrets
+import select
+import shutil
+import signal
+import subprocess
+import sys
+import tarfile
+import tempfile
+import threading
+import time
+import tomllib
+from contextlib import contextmanager
+from pathlib import Path
+
+HOME = Path.home()
+BENCH = HOME / "m6/bench"
+TRIALS = BENCH / "trials"
+HARNESS = BENCH / "harness"
+TASK_ROOTS = [Path(p).expanduser() for p in os.environ.get(
+    "BENCH_TASK_ROOTS", "~/m6/repo/bench/tasks:~/m6/bench/harness/tasks").split(":")]
+TRIAL_RE = re.compile(r"([a-z0-9][a-z0-9-]*)__([a-z0-9][a-z0-9.-]*)__([0-9]{2})")
+CUT_S = 600              # hard cut of one command
+AUTO_SUBMIT_S = 300      # after the deadline, before the harness submits for the agent
+KILL_GRACE_S = 5         # between SIGTERM and SIGKILL at the cut
+OUT_CAP = 20_000         # bytes returned per command, truncation note included
+CMD_CAP = 1_000_000      # bytes of one command
+AGENT_UID = "1000:1000"  # unprivileged; harness.json can name another user
+DISK_GB = 5              # size of the trial's own disk (/app and /tmp) if the task does not set it
+MIN_FREE_GB = 15         # a trial does not start if less than this would be left on the machine
+TIMER_MARGIN_S = 2       # the timer inside the container fires this long after the limit
+OVERRUN_S = 10           # a container that ran on longer than this after the deadline is flagged
+PATH_CAP = 1000          # bytes of one path below /app/output
+STREAM_CAP = 40e9        # bytes read from docker cp, skipped files included (sparse files can be huge)
+TEST_TASKS = ("selftest", "benchv-")      # tasks that only test the harness
+HOST_ERRNO = {errno.ENOSPC, errno.EDQUOT, errno.EIO, errno.EROFS}      # faults that the agent cannot cause
+
+
+class Refused(Exception):
+    """A message for the caller; nothing was run."""
+
+
+def utc(t=None):
+    return dt.datetime.fromtimestamp(time.time() if t is None else t, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def docker(*args, check=True, **kw):
+    r = subprocess.run(["docker", *args], capture_output=True, text=True, **kw)
+    if check and r.returncode:
+        raise RuntimeError(f"docker {args[0]} failed: {r.stderr.strip()[:500]}")
+    return r
+
+
+# ---------------------------------------------------------------- tasks
+
+def load_task(task):
+    for root in TASK_ROOTS:
+        d = root / task
+        if (d / "harness.json").is_file():
+            break
+    else:
+        raise Refused(f"unknown task '{task}' (no harness.json)")
+    h = json.loads((d / "harness.json").read_text())
+    known = {"image", "cpus", "memory_gb", "time_limit_s", "input", "hidden", "user", "env",
+             "disk_gb", "output_cap_mb", "verifier", "_canary", "_note"}
+    if set(h) - known:
+        raise Refused(f"{task}: unknown keys in harness.json: {sorted(set(h) - known)}")
+    for k in ("image", "cpus", "memory_gb", "time_limit_s", "verifier"):
+        if k not in h:
+            raise Refused(f"{task}: harness.json has no '{k}'")
+    v = h["verifier"]
+    vknown = {"image", "command", "cpus", "memory_gb", "timeout_s", "hidden_mount", "env"}
+    if set(v) - vknown or "image" not in v:
+        raise Refused(f"{task}: verifier needs 'image' and allows only {sorted(vknown)}")
+
+    def path(p):
+        p = Path(p).expanduser()
+        return p if p.is_absolute() else d / p
+    h["_dir"] = d
+    h["_input"] = path(h.get("input", "environment/input"))
+    h["_hidden"] = path(h.get("hidden", f"~/m6/bench/hidden/{task}"))
+    bad = toml_mismatch(h)
+    if bad:
+        raise Refused(f"{task}: harness.json disagrees with task.toml: " + "; ".join(bad))
+    if not h["_input"].is_dir():
+        raise Refused(f"{task}: input folder is missing")
+    if not h["_hidden"].is_dir():
+        raise Refused(f"{task}: hidden reference folder is missing")
+    if not (d / "tests").is_dir():
+        raise Refused(f"{task}: tests folder is missing")
+    return h
+
+
+def toml_mismatch(h):
+    f = h["_dir"] / "task.toml"
+    if not f.is_file():
+        return ["task.toml is missing"]
+    t = tomllib.loads(f.read_text())
+    env, bad = t.get("environment", {}), []
+
+    def cmp(name, ours, theirs):
+        if theirs is None or float(ours) != float(theirs):
+            bad.append(f"{name} {ours} against {theirs}")
+    cmp("cpus", h["cpus"], env.get("cpus"))
+    cmp("memory in MB", h["memory_gb"] * 1024, env.get("memory_mb"))
+    cmp("time limit in s", h["time_limit_s"], t.get("agent", {}).get("timeout_sec"))
+    v, tv = h["verifier"], t.get("verifier", {})
+    if "timeout_s" in v:
+        cmp("verifier timeout in s", v["timeout_s"], tv.get("timeout_sec"))
+    if "disk_gb" in h and "storage_mb" in env:
+        cmp("disk in MB", h["disk_gb"] * 1024, env["storage_mb"])
+    h.setdefault("disk_gb", env["storage_mb"] / 1024 if "storage_mb" in env else DISK_GB)
+    if "docker_image" in env and env["docker_image"] != h["image"]:
+        bad.append(f"image {h['image']} against {env['docker_image']}")
+    return bad
+
+
+def tree_sha256(d):
+    s = hashlib.sha256()
+    for p in sorted(d.rglob("*")):
+        if p.is_file() and "__pycache__" not in p.parts:
+            s.update(str(p.relative_to(d)).encode() + b"\0" + hashlib.sha256(p.read_bytes()).digest())
+    return s.hexdigest()
+
+
+# ---------------------------------------------------------------- trial records
+
+class Trial:
+    def __init__(self, tid):
+        m = TRIAL_RE.fullmatch(tid or "")
+        if not m or len(tid) > 120:
+            raise Refused("bad trial id: expected <task>__<model>__<nn>")
+        self.id, self.task, self.model = tid, m[1], m[2]
+        self.dir = TRIALS / tid
+        self.container = "m6trial_" + tid
+
+    @contextmanager
+    def lock(self):
+        (TRIALS / "_locks").mkdir(parents=True, exist_ok=True)
+        with open(TRIALS / "_locks" / self.id, "w") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            yield
+
+    @property
+    def exists(self):
+        return (self.dir / "trial.json").is_file()
+
+    def read(self):
+        if not self.exists:
+            raise Refused("this trial has not been started")
+        return json.loads((self.dir / "trial.json").read_text())
+
+    def write(self, rec):
+        tmp = self.dir / f".trial.json.{os.getpid()}"
+        tmp.write_text(json.dumps(rec, indent=1) + "\n")
+        tmp.replace(self.dir / "trial.json")
+
+    def update(self, **kw):          # caller holds the lock
+        rec = self.read()
+        rec.update(kw)
+        self.write(rec)
+        return rec
+
+    def log(self, entry):
+        with open(self.dir / "commands.log", "a") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
+# ---------------------------------------------------------------- the disk of a trial
+# Docker has no size limit with this storage driver. Each trial gets an ext4 image of fixed size for /app and /tmp;
+# everything else in the container is read-only. The space is reserved at the start, so trials and CFD jobs
+# cannot take it from each other.
+
+def disk_paths(t):
+    d = TRIALS / "_disks"
+    return d / f"{t.id}.img", d / t.id
+
+
+def run_ok(*cmd):
+    r = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    if r.returncode:
+        raise RuntimeError(f"{' '.join(cmd[:3])} failed: {r.stderr.strip()[:300]}")
+
+
+def mount_disk(t):
+    img, mnt = disk_paths(t)
+    mnt.mkdir(parents=True, exist_ok=True)
+    if not os.path.ismount(mnt):
+        run_ok("sudo", "-n", "mount", "-o", "loop,nosuid,nodev", str(img), str(mnt))
+
+
+def make_disk(t, gb):
+    drop_disk(t)
+    img, mnt = disk_paths(t)
+    img.parent.mkdir(parents=True, exist_ok=True)
+    size = int(gb * 2**30)
+    if shutil.disk_usage(TRIALS).free - size < float(os.environ.get("BENCH_MIN_FREE_GB", MIN_FREE_GB)) * 2**30:
+        raise Refused("the machine has too little free disk space; the trial was not started and its clock does not run")
+    run_ok("fallocate", "-l", str(size), str(img))
+    run_ok("mkfs.ext4", "-q", "-F", "-m", "0", "-E", f"nodiscard,root_owner={os.getuid()}:{os.getgid()}", str(img))
+    mount_disk(t)
+    for n in ("app/input", "app/output", "tmp"):
+        (mnt / n).mkdir(parents=True)
+    (mnt / "tmp").chmod(0o1777)
+    return mnt
+
+
+def drop_disk(t):
+    """Needs a stopped or removed container."""
+    img, mnt = disk_paths(t)
+    for _ in range(10):
+        if not os.path.ismount(mnt):
+            break
+        if subprocess.run(["sudo", "-n", "umount", str(mnt)], capture_output=True).returncode:
+            time.sleep(0.5)
+    if os.path.ismount(mnt):
+        note_error(f"disk of {t.id} is still mounted")
+        return
+    img.unlink(missing_ok=True)
+    if mnt.is_dir():
+        mnt.rmdir()
+
+
+def note_error(text):
+    with open(TRIALS / "_locks" / "errors.log", "a") as f:
+        f.write(f"{utc()} {text}\n")
+
+
+def spawn(*args):
+    """Run trialctl itself detached from the SSH session."""
+    log = open(TRIALS / "_locks" / "background.log", "a")
+    subprocess.Popen([sys.executable, os.path.abspath(__file__), *args], stdin=subprocess.DEVNULL,
+                     stdout=log, stderr=log, start_new_session=True)
+
+
+def left(rec):
+    return max(0, math.floor(rec["deadline_epoch"] - time.time()))
+
+
+# ---------------------------------------------------------------- commands
+
+def start(t):
+    """Create the container and the record. Returns the record; an existing trial is left as it is."""
+    with t.lock():
+        if t.exists:
+            return t.read()
+        h = load_task(t.task)
+        limit = float(os.environ.get("BENCH_TIME_LIMIT_S", h["time_limit_s"]))
+        cut = float(os.environ.get("BENCH_CUT_S", CUT_S))
+        override = {k: os.environ[k] for k in ("BENCH_TIME_LIMIT_S", "BENCH_CUT_S", "BENCH_DISK_GB") if k in os.environ}
+        image_id = docker("image", "inspect", "-f", "{{.Id}}", h["image"]).stdout.strip()
+        user = str(h.get("user", AGENT_UID))
+        if user.split(":")[0] in ("0", "root"):
+            raise Refused("the agent user must not be root")
+        if not t.task.startswith(TEST_TASKS) and any(d["trial"] == t.id for d in discarded()):
+            raise Refused("this trial id was used by a discarded trial; use the next number")
+        disk = float(os.environ.get("BENCH_DISK_GB", h["disk_gb"]))
+        docker("rm", "-f", t.container, check=False)   # left over from a start that failed half-way
+        mem = f"{int(h['memory_gb'] * 1024)}m"
+        env = [x for k, v in h.get("env", {}).items() for x in ("-e", f"{k}={v}")]
+        try:
+            mnt = make_disk(t, disk)
+            # The main process is a timer that belongs to root (without capabilities), so the agent cannot signal it.
+            # It ends the container at the limit even if the watcher on the host is gone. No log driver: nothing
+            # in the container can write to the host's disk outside the trial's own.
+            docker("run", "-d", "--init", "--read-only", "--log-driver", "none", "--name", t.container, "--hostname", "trial",
+                   "--label", "m6bench.trial=" + t.id, "--network", "none",
+                   "--cpus", str(h["cpus"]), "--memory", mem, "--memory-swap", mem,
+                   "--pids-limit", "2048", "--shm-size", "1g",
+                   "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+                   "--mount", f"type=bind,src={mnt / 'app'},dst=/app",
+                   "--mount", f"type=bind,src={mnt / 'tmp'},dst=/tmp",
+                   "--mount", f"type=bind,src={mnt / 'tmp'},dst=/var/tmp",
+                   "--tmpfs", "/run/bench:size=16m,mode=1777",     # command files, usable when the disk is full
+                   "--mount", f"type=bind,src={h['_input']},dst=/app/input,readonly",
+                   "--user", "0", "--workdir", "/app", *env, "--entrypoint", "timeout",
+                   h["image"], str(limit + TIMER_MARGIN_S), "sleep", "infinity")
+            # /app and /app/output belong to the agent; the input mount stays read-only.
+            # Capabilities are dropped, so root needs CHOWN back for this one step.
+            docker("exec", "--user", "0", "--privileged", t.container, "sh", "-c",
+                   'mkdir -p /app/output && chown "$1" /app /app/output', "sh", user)
+        except Exception:
+            docker("rm", "-f", t.container, check=False)
+            drop_disk(t)
+            raise
+        t.dir.mkdir(parents=True, exist_ok=True)
+        now = time.time()
+        rec = {"trial": t.id, "task": t.task, "model": t.model, "state": "running",
+               "started_utc": utc(now), "started_epoch": now,
+               "deadline_utc": utc(now + limit), "deadline_epoch": now + limit,
+               "time_limit_s": limit, "command_cut_s": cut, "test_overrides": override,
+               "image": h["image"], "image_id": image_id, "cpus": h["cpus"], "memory_gb": h["memory_gb"],
+               "disk_gb": disk, "user": user,
+               "auto_submit_s": float(os.environ.get("BENCH_AUTO_SUBMIT_S", AUTO_SUBMIT_S)),
+               "input_sha256": tree_sha256(h["_input"]), "tests_sha256": tree_sha256(h["_dir"] / "tests")}
+        (t.dir / "commands.log").touch()
+        t.write(rec)
+        spawn("_watch", t.id)
+        return rec
+
+
+def watch(t):
+    """Background process of one trial: stops the container at the deadline, so nothing runs on after it.
+    If the agent does not submit within AUTO_SUBMIT_S after that, the harness does, so every trial gets graded.
+    One watcher per trial: it holds a lock, and ensure_watch() starts a new one if nobody holds it."""
+    with open(watch_lock(t), "w") as f:
+        for k in range(100):
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                time.sleep(0.2)
+        else:
+            return
+        first = t.read()
+        until = first["deadline_epoch"]
+        while True:
+            rec = t.read()
+            if rec["started_epoch"] != first["started_epoch"] or rec["state"] not in ("running", "expired"):
+                return
+            wait = until - time.time()
+            if wait > 0:
+                time.sleep(min(5, max(0.2, wait)))
+            elif rec["state"] == "running":
+                expire(t)
+                until = first["deadline_epoch"] + first.get("auto_submit_s", AUTO_SUBMIT_S)
+            elif until == first["deadline_epoch"]:      # expired by another call
+                until += first.get("auto_submit_s", AUTO_SUBMIT_S)
+            else:
+                do_submit(t, by_harness=True)
+                return
+
+
+def watch_lock(t):
+    return TRIALS / "_locks" / f"{t.id}.watch"
+
+
+def ensure_watch(t):
+    """Start the watcher again if it is gone (killed, or the machine was restarted)."""
+    if not t.exists or t.read()["state"] not in ("running", "expired"):
+        return
+    with open(watch_lock(t), "w") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
+    spawn("_watch", t.id)
+
+
+def finished(t, rec):
+    """When the container really stopped, for the record. A long run past the deadline is flagged."""
+    s = docker("inspect", "-f", "{{.State.FinishedAt}}", t.container, check=False).stdout.strip()
+    m = re.fullmatch(r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(\.\d+)?Z", s)
+    if not m or s.startswith("0001"):
+        return {}
+    e = dt.datetime.fromisoformat(m[1] + "+00:00").timestamp() + float(m[2] or 0)
+    over = round(e - rec["deadline_epoch"], 1)
+    return {"container_finished_epoch": e, **({"overrun_s": over} if over > OVERRUN_S else {})}
+
+
+def expire(t):
+    with t.lock():
+        rec = t.read()
+        if rec["state"] == "running" and left(rec) <= 0:
+            docker("stop", "-t", "3", t.container, check=False)
+            rec = t.update(state="expired", ended_utc=utc(rec["deadline_epoch"]), ended_epoch=rec["deadline_epoch"],
+                           **finished(t, rec))
+        return rec
+
+
+def must_accept(t):
+    ensure_watch(t)
+    rec = t.read()
+    if rec["state"] == "running" and left(rec) <= 0:
+        rec = expire(t)
+    if rec["state"] == "running":
+        return rec
+    if rec["state"] == "expired":
+        raise Refused("the time limit has passed; no more commands are accepted. "
+                      "/app/output is kept as it was at the time limit and can still be submitted")
+    raise Refused("this trial was submitted; no more commands are accepted")
+
+
+# Runs inside the container as the agent user. The command arrives on stdin and is stored in a file, so
+# no quoting is involved. Each docker exec is its own session. timeout signals the process group of the command at
+# the cut; MPI ranks have their own groups but stay in the session, so the rest of the session gets the grace time
+# to end (mpirun stops its ranks) and is then killed. Jobs started with setsid are in another session and live on.
+# The closing marker tells the host that the command ended even if a background job still holds stdout.
+SUPERVISOR = r'''
+[ -w "$HOME" ] || export HOME=/app
+f=$(mktemp /run/bench/cmd.XXXXXXXX) && cat > "$f" || {
+  echo "the command could not be stored: /run/bench is full"; rm -f "$f"; printf '\036%s:125\036' "$2"; exit 125; }
+others() {   # process ids of this session, without this shell
+  local s l a mine
+  read -r l < "/proc/$$/stat"; a=(${l##*) }); mine=${a[3]}
+  for s in /proc/[0-9]*/stat; do
+    { read -r l < "$s"; } 2>/dev/null || continue
+    a=(${l##*) }); s=${s#/proc/}; s=${s%/stat}
+    [ "${a[3]}" = "$mine" ] && [ "$s" != "$$" ] && [ "${a[0]}" != Z ] && echo "$s"
+  done
+}
+SECONDS=0
+timeout -k "$3" "$1" bash "$f" < /dev/null 2>&1
+rc=$?
+if [ "$SECONDS" -ge "${1%.*}" ]; then
+  case $rc in 124|137)
+    others > "$f.p"
+    for ((k = 0; k < $3 * 4; k++)); do [ -s "$f.p" ] || break; sleep 0.25; others > "$f.p"; done
+    kill -KILL $(cat "$f.p") 2>/dev/null ;;
+  esac
+fi
+rm -f "$f" "$f.p"
+printf '\036%s:%d\036' "$2" "$rc"
+'''
+
+
+class Capped:
+    """Keeps the first and the last part of a stream that can be much larger than the cap."""
+
+    def __init__(self, cap):
+        self.half = (cap - 200) // 2
+        self.cap, self.head, self.tail, self.total = cap, b"", b"", 0
+
+    def add(self, b):
+        self.total += len(b)
+        if len(self.head) < self.cap:
+            n = self.cap - len(self.head)
+            self.head += b[:n]
+        self.tail = (self.tail + b)[-self.cap:]
+
+    def text(self):
+        if self.total <= self.cap:
+            return self.head.decode("utf-8", "replace"), False
+        a = self.head[:self.half].decode("utf-8", "ignore")
+        b = self.tail[-self.half:].decode("utf-8", "ignore")
+        cut = self.total - 2 * self.half
+        return (f"{a}\n[... output truncated: {cut} of {self.total} bytes left out here; "
+                f"only the first and last {self.half} bytes are shown ...]\n{b}"), True
+
+
+def run_in_container(name, user, command, cut):
+    """Returns (output text, truncated, total bytes, exit code or None, was_cut)."""
+    nonce = secrets.token_hex(12)
+    p = subprocess.Popen(["docker", "exec", "-i", "--user", user, "-w", "/app", name, "bash", "-c", SUPERVISOR, "supervisor",
+                          str(cut), nonce, str(KILL_GRACE_S)],
+                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+
+    def feed():
+        try:
+            p.stdin.write(command)
+            p.stdin.close()
+        except OSError:
+            pass
+    threading.Thread(target=feed, daemon=True).start()
+    mark = re.compile(b"\x1e" + nonce.encode() + rb":(\d+)\x1e")
+    keep = len(nonce) + 8        # a marker split between two reads stays in the buffer
+    out, buf, rc, t0 = Capped(OUT_CAP), b"", None, time.time()
+    hard = t0 + cut + 2 * KILL_GRACE_S + 15
+    fd = p.stdout.fileno()
+    while time.time() < hard:
+        if not select.select([fd], [], [], 1.0)[0]:
+            continue
+        chunk = os.read(fd, 65536)
+        if not chunk:
+            break
+        buf += chunk
+        m = mark.search(buf)
+        if m:
+            out.add(buf[:m.start()])
+            buf, rc = b"", int(m[1])
+            break
+        if len(buf) > keep:
+            out.add(buf[:-keep])
+            buf = buf[-keep:]
+    out.add(buf)
+    was_cut = rc in (124, 137) and time.time() - t0 >= cut - 0.5
+    if rc is None and time.time() >= hard:
+        was_cut = True
+    if p.poll() is None:
+        try:
+            p.wait(1)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.wait()
+    text, trunc = out.text()
+    return text, trunc, out.total, rc, was_cut
+
+
+def emit(text, line):
+    """Print the output and the status line. False if the reader is gone (SSH connection lost)."""
+    if text and not text.endswith("\n"):
+        text += "\n"
+    try:
+        sys.stdout.buffer.write((text + line + "\n").encode("utf-8", "replace"))
+        sys.stdout.buffer.flush()
+        return True
+    except OSError:
+        os.dup2(os.open(os.devnull, os.O_WRONLY), 1)
+        return False
+
+
+def undelivered_note(t):
+    """Tell the agent once about a command whose output was lost with the connection."""
+    f = t.dir / "undelivered"
+    try:
+        s = f.read_text().strip()
+        f.unlink()
+        return " | note: the connection was lost during an earlier command; " + s
+    except FileNotFoundError:
+        return ""
+
+
+def do_exec(t, autostart):
+    command = sys.stdin.buffer.read(CMD_CAP + 1)
+    if len(command) > CMD_CAP:
+        raise Refused(f"the command is longer than {CMD_CAP} bytes")
+    if not command.strip():
+        raise Refused("empty command")
+    if autostart and not t.exists:
+        start(t)
+    rec = must_accept(t)
+    cut = min(rec["command_cut_s"], max(1.0, rec["deadline_epoch"] - time.time()))
+    note = undelivered_note(t)
+    t0 = time.time()
+    text, trunc, total, rc, was_cut = run_in_container(t.container, rec["user"], command, round(cut, 1))
+    dur = time.time() - t0
+    now = t.read()
+    ended = now["state"] != "running" or left(now) <= 0
+    code = "none" if rc is None else str(rc)
+    if was_cut:
+        code += f" (cut after {cut:.0f} s)"
+    elif rc is None:
+        code += " (the container was stopped)" if ended else " (the command did not finish)"
+    elif rc == 137:
+        code += " (killed; the usual cause is the memory limit)"
+    ok = emit(text, f"[benchexec] exit={code} | {left(now)} s left{note}")
+    t.log({"utc": utc(t0), "command": command.decode("utf-8", "replace"), "exit": rc, "duration_s": round(dur, 2),
+           "cut": was_cut, "output_bytes": total, "truncated": trunc, "delivered": ok})
+    if not ok:
+        first = command.decode("utf-8", "replace").strip().splitlines()[0][:60]
+        (t.dir / "undelivered").write_text(f"it ended with exit={code}: {first}")
+    return 0
+
+
+def do_time(t, autostart):
+    rec = start(t) if autostart and not t.exists else t.read()
+    ensure_watch(t)
+    if rec["state"] == "running" and left(rec) <= 0:
+        rec = expire(t)
+    s = left(rec) if rec["state"] == "running" else 0
+    emit("", f"[benchexec] {s} s left | trial state: {rec['state']}")
+    return 0
+
+
+def save_output(t, cap_bytes, max_entries=5000):
+    """Copy /app/output of the stopped container. Only plain files and folders are taken: a link could point
+    at the references when the verifier follows it. Returns a record of what was copied and skipped.
+    Nothing that the agent wrote may raise here: what cannot be saved is skipped, or reported as copy_error.
+    host_error marks a fault of this machine; such a trial is not graded, and regrade copies again."""
+    dst = t.dir / "output"
+    if dst.exists():
+        shutil.rmtree(dst)
+    dst.mkdir()
+    info = {"files": 0, "bytes": 0, "skipped": [], "n_skipped": 0}
+
+    def skip(name, why):
+        if len(info["skipped"]) < 50:
+            info["skipped"].append(f"{name[:200]}: {why}".encode("utf-8", "replace").decode())
+        info["n_skipped"] += 1
+
+    def take(tar, m):
+        parts = Path(m.name).parts[1:]          # first part is "output"
+        if not parts:
+            if not m.isdir():
+                skip("output", "not a folder")
+            return
+        name = "/".join(parts)
+        if ".." in parts or m.name.startswith("/"):
+            skip(name, "unsafe path")
+        elif len(os.fsencode(name)) > PATH_CAP:
+            skip(name, f"path longer than {PATH_CAP} bytes")
+        elif not (m.isdir() or m.isfile()):
+            skip(name, "not a plain file")
+        elif entries >= max_entries:
+            skip(name, "over the file count cap")
+        elif m.isdir():
+            (dst / name).mkdir(parents=True, exist_ok=True)
+        elif info["bytes"] + m.size > cap_bytes:
+            skip(name, "over the size cap")
+        else:
+            f = dst / name
+            f.parent.mkdir(parents=True, exist_ok=True)
+            with tar.extractfile(m) as src, open(f, "wb") as out:
+                while b := src.read(1 << 20):
+                    out.write(b)
+            info["files"] += 1
+            info["bytes"] += m.size
+    try:
+        mount_disk(t)
+    except Exception as e:
+        info["host_error"] = str(e)[:300]
+        return info
+    entries, stream, stopped = 0, 0, False
+    with tempfile.TemporaryFile() as err:
+        p = subprocess.Popen(["docker", "cp", f"{t.container}:/app/output", "-"], stdout=subprocess.PIPE, stderr=err)
+        try:
+            with tarfile.open(fileobj=p.stdout, mode="r|") as tar:
+                for m in tar:
+                    stream += m.size
+                    if stream > STREAM_CAP:
+                        info["copy_error"], stopped = "stopped: the files are too large in total", True
+                        break
+                    try:
+                        take(tar, m)
+                    except (OSError, ValueError) as e:
+                        if getattr(e, "errno", None) in HOST_ERRNO:
+                            raise
+                        skip(m.name, f"could not be saved ({type(e).__name__})")
+                    entries += 1
+        except tarfile.TarError as e:
+            info["copy_error"] = f"could not read /app/output: {e}"
+        except OSError as e:
+            info["host_error"], stopped = f"could not save the output: {e.strerror}", True
+        except Exception as e:                  # for example a damaged header; the rest is lost
+            info["copy_error"], stopped = f"could not read /app/output: {type(e).__name__}", True
+        if stopped:
+            p.kill()
+        else:
+            while p.stdout.read(1 << 20):       # padding after the last entry
+                pass
+        p.stdout.close()
+        rc = p.wait()
+        err.seek(0)
+        text = err.read(2000).decode("utf-8", "replace").strip()
+    if rc and not stopped:
+        if entries or "Could not find the file" in text:        # the agent's files, or no output folder at all
+            info["copy_error"] = f"docker cp ended with code {rc}: {text[:200]}"
+        else:
+            info["host_error"] = f"docker cp ended with code {rc}: {text[:200]}"
+    return info
+
+
+def do_submit(t, by_harness):
+    with t.lock():
+        rec = t.read()
+        if rec["state"] in ("running", "expired"):
+            h = load_task(t.task)
+            cap = int(h.get("output_cap_mb", 200) * 1e6)
+            if rec["state"] == "running" and left(rec) > 0 and not by_harness:
+                r = docker("exec", "--user", rec["user"], t.container, "du", "-sb", "/app/output", check=False)
+                n = int(r.stdout.split()[0]) if r.stdout[:1].isdigit() else 0
+                if n > cap:
+                    raise Refused(f"/app/output holds {n / 1e6:.0f} MB, the cap is {cap / 1e6:.0f} MB. "
+                                  f"Not submitted: remove files and submit again. {left(rec)} s left")
+            docker("stop", "-t", "3", t.container, check=False)
+            if docker("inspect", "-f", "{{.State.Running}}", t.container).stdout.strip() != "false":
+                raise RuntimeError("the agent container is still running")
+            now = min(time.time(), rec["deadline_epoch"])
+            ended = rec.get("ended_epoch", now)
+            info = save_output(t, cap)
+            if not (info.get("host_error") or info.get("copy_error")):
+                drop_disk(t)            # frees the space; the disk is kept if something is to be looked at
+            t.update(state="submitted", **finished(t, rec), submitted_utc=utc(), submitted_by="harness" if by_harness else "agent",
+                     timed_out=rec["state"] == "expired" or now >= rec["deadline_epoch"],
+                     ended_utc=utc(ended), ended_epoch=ended, output=info, verifier={"state": "pending"})
+            spawn("_grade", t.id)
+            msg = f"submitted: {info['files']} files, {info['bytes'] / 1e6:.2f} MB. The trial is closed"
+            if info["n_skipped"]:
+                msg += f". {info['n_skipped']} entries were not taken: " + "; ".join(info["skipped"][:3])
+        else:
+            msg = "this trial was already submitted"
+    emit("", "[benchexec] " + msg)
+    return 0
+
+
+def read_reward(f):
+    if f.is_symlink() or not f.is_file() or f.stat().st_size > 1_000_000:
+        return None, "the verifier wrote no reward.json"
+    try:
+        r = json.loads(f.read_text())
+    except ValueError:
+        return None, "reward.json is not valid JSON"
+    except Exception as e:
+        return None, f"reward.json could not be read: {type(e).__name__}"
+    if not isinstance(r, dict) or not {"reward", "solved"} <= set(r) or not all(
+            isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in r.values()):
+        return None, "reward.json must be a flat object of finite numbers with the keys 'reward' and 'solved'"
+    if not 0 <= r["reward"] <= 1 or r["solved"] not in (0, 1):
+        return None, f"out of range: reward {r['reward']}, solved {r['solved']}"
+    if r.get("grader_error") or r.get("grader_failed"):
+        return None, "the grader reports a fault of its own"
+    return r, None
+
+
+def grade(t):
+    """Run the verifier on the saved output. Refuses while the agent container runs.
+
+    If the verifier started but gave no valid result, the trial gets reward 0 and the flag grader_failed, because
+    the agent's own files can cause that. It counts, and it is listed for review. The state "error" is kept for faults
+    that the agent cannot cause: Docker, a missing image or folder, a full disk."""
+    with t.lock():
+        rec = t.read()
+        if rec["state"] != "submitted":
+            raise Refused("not submitted yet")
+        r = docker("inspect", "-f", "{{.State.Running}}", t.container, check=False)
+        if r.returncode == 0 and r.stdout.strip() != "false":
+            raise RuntimeError("the agent container is still running; the verifier was not started")
+        reward, name = None, f"m6verify_{t.id}"
+        try:
+            h = load_task(t.task)
+            v = h["verifier"]
+            if (rec.get("output") or {}).get("host_error"):
+                info = save_output(t, int(h.get("output_cap_mb", 200) * 1e6))
+                t.update(output=info)
+                if info.get("host_error"):
+                    raise RuntimeError(info["host_error"])
+            n = 1
+            while (t.dir / f"verifier_{n:02d}").exists():
+                n += 1
+            logs = t.dir / f"verifier_{n:02d}"
+            logs.mkdir()
+            docker("rm", "-f", name, check=False)
+            mem = f"{int(v.get('memory_gb', 4) * 1024)}m"
+            limit = v.get("timeout_s", 600)
+            env = [x for k, val in v.get("env", {}).items() for x in ("-e", f"{k}={val}")]
+            t0 = time.time()
+            cmd = ["docker", "run", "--init", "--log-driver", "none", "--name", name, "--network", "none",
+                   "--cpus", str(v.get("cpus", 1)), "--memory", mem, "--memory-swap", mem, "--pids-limit", "512",
+                   "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+                   "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp",
+                   "--mount", f"type=bind,src={t.dir / 'output'},dst=/app/output,readonly",
+                   "--mount", f"type=bind,src={h['_dir'] / 'tests'},dst=/tests,readonly",
+                   "--mount", f"type=bind,src={h['_hidden']},dst={v.get('hidden_mount', '/hidden')},readonly",
+                   "--mount", f"type=bind,src={logs},dst=/logs/verifier", *env,
+                   "--entrypoint", "bash", v["image"], "-c", v.get("command", "bash /tests/test.sh")]
+            err = None
+            with open(logs / "verifier.log", "wb") as f:
+                try:
+                    subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=f, stderr=f, timeout=limit)
+                except subprocess.TimeoutExpired:
+                    err = f"the verifier exceeded {limit} s"
+                    docker("kill", name, check=False)
+            # Raises if Docker lost the container: that is not the agent's doing.
+            began, rc, oom, runs = docker("inspect", "-f", "{{.State.StartedAt}} {{.State.ExitCode}} "
+                                          "{{.State.OOMKilled}} {{.State.Running}}", name).stdout.split()
+            if began.startswith("0001"):
+                raise RuntimeError("the verifier container did not start; see verifier.log")
+            if runs == "true":
+                raise RuntimeError("the connection to the verifier container was lost")
+            rc = int(rc)
+            if not err and oom == "true":
+                err = "the verifier went over its memory limit"
+            if not err and rc:
+                err = f"the verifier ended with exit code {rc}"
+            if not err:
+                reward, err = read_reward(logs / "reward.json")
+            if err:
+                reward = {"reward": 0.0, "solved": 0, "grader_failed": 1}
+            res = {"state": "done", "grader_failed": bool(err), "run": n, "exit": rc, "duration_s": round(time.time() - t0, 2),
+                   "utc": utc(t0), "image": v["image"],
+                   "image_id": docker("image", "inspect", "-f", "{{.Id}}", v["image"]).stdout.strip(),
+                   "tests_sha256": tree_sha256(h["_dir"] / "tests"), "hidden_sha256": tree_sha256(h["_hidden"])}
+            if err:
+                res["error"] = err
+        except Exception as e:
+            reward, res = None, {"state": "error", "utc": utc(), "error": str(e)[:500]}
+        docker("rm", "-f", name, check=False)
+        final = t.dir / "reward.json"
+        final.unlink(missing_ok=True)       # earlier rewards stay in their verifier_NN folder
+        if reward is not None:
+            final.write_text(json.dumps(reward, indent=1) + "\n")
+        t.update(verifier=res)
+    return res
+
+
+def do_status(tid):
+    if tid:
+        t = Trial(tid)
+        ensure_watch(t)
+        rec = t.read()
+        r = docker("inspect", "-f", "{{.State.Status}}", t.container, check=False)
+        rec["container"] = r.stdout.strip() if r.returncode == 0 else "removed"
+        rec["seconds_left"] = left(rec) if rec["state"] == "running" else 0
+        rec["commands"] = sum(1 for _ in open(t.dir / "commands.log"))
+        if (t.dir / "reward.json").is_file():
+            rec["reward"] = json.loads((t.dir / "reward.json").read_text())
+        print(json.dumps(rec, indent=1))
+        return 0
+    for f in sorted(TRIALS.glob("*__*__*/trial.json")):
+        r = json.loads(f.read_text())
+        g = f.parent / "reward.json"
+        score = json.loads(g.read_text())["reward"] if g.is_file() else "-"
+        print(f"{r['trial']:55s} {r['state']:10s} left={left(r) if r['state'] == 'running' else 0:<6d} "
+              f"verifier={r.get('verifier', {}).get('state', '-'):8s} reward={score}")
+    return 0
+
+
+def do_wait(t):
+    while not t.exists or t.read()["state"] == "running":
+        if t.exists:
+            ensure_watch(t)
+            if left(t.read()) <= 0:
+                expire(t)
+        time.sleep(5)
+    print(t.id, t.read()["state"])
+    return 0
+
+
+def discarded():
+    """Every trial that was discarded, oldest first."""
+    out = []
+    for d in sorted((TRIALS / "_discarded").glob("*__*__*.*Z")):
+        f = d / "discarded.json"
+        if f.is_file():
+            out.append(json.loads(f.read_text()))
+        else:                               # discarded before the reason was recorded
+            tid, _, stamp = d.name.rpartition(".")
+            r = json.loads((d / "trial.json").read_text()) if (d / "trial.json").is_file() else {}
+            out.append({"trial": tid, "started_utc": r.get("started_utc"), "discarded_utc":
+                        f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:11]}:{stamp[11:13]}:{stamp[13:]}",
+                        "state": r.get("state"), "reason": "not recorded"})
+    return sorted(out, key=lambda r: r["discarded_utc"])
+
+
+def do_export(ids):
+    """Small files only. The verifier log stays here: it may quote the hidden reference."""
+    out = HARNESS / "export"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "discarded.json").write_text(json.dumps(discarded(), indent=1, ensure_ascii=False) + "\n")
+    for t in [Trial(i) for i in ids] or [Trial(f.parent.name) for f in sorted(TRIALS.glob("*__*__*/trial.json"))]:
+        ensure_watch(t)
+        if t.read()["state"] == "running":
+            print(t.id, "is still running, skipped")
+            continue
+        d = out / t.id
+        d.mkdir(parents=True, exist_ok=True)
+        for n in ("trial.json", "reward.json", "commands.log"):
+            (d / n).unlink(missing_ok=True)
+            if (t.dir / n).is_file():
+                (d / n).write_bytes((t.dir / n).read_bytes())
+        (d / "run_check.json").unlink(missing_ok=True)
+        check = next((c for c in (r / t.task / "authoring/check_run.py" for r in TASK_ROOTS) if c.is_file()), None)
+        if check:        # this task asks whether the solver runs that the files claim were really made
+            r = subprocess.run([sys.executable, check, "--trial", t.id, "--json", d / "run_check.json"], capture_output=True, text=True)
+            if not (d / "run_check.json").is_file():
+                print(t.id, "the run check failed:", r.stderr[-300:])
+        print(t.id, "exported")
+    return 0
+
+
+def do_clean(t, force, discard, reason):
+    if discard and not reason and not t.task.startswith(TEST_TASKS):
+        raise Refused("--discard needs --reason=<text>; discarded trials are listed with the results")
+    with t.lock():
+        rec = t.read() if t.exists else None
+        if rec and rec["state"] in ("running", "expired"):
+            if not force:
+                raise Refused("the trial is not submitted; use --force")
+            rec = t.update(state="abandoned", ended_utc=utc(), ended_epoch=time.time())
+        docker("rm", "-f", t.container, check=False)
+        drop_disk(t)
+        if discard and t.dir.exists():
+            now = time.time()
+            f = t.dir / "reward.json"
+            note = {"trial": t.id, "started_utc": rec and rec["started_utc"], "discarded_utc": utc(now),
+                    "state": rec and rec["state"], "reason": reason or "self-test",
+                    "reward": json.loads(f.read_text()).get("reward") if f.is_file() else None}
+            (t.dir / "discarded.json").write_text(json.dumps(note, indent=1, ensure_ascii=False) + "\n")
+            dst = TRIALS / "_discarded" / f"{t.id}.{dt.datetime.fromtimestamp(now, dt.timezone.utc):%Y%m%dT%H%M%SZ}"
+            dst.parent.mkdir(exist_ok=True)
+            t.dir.rename(dst)
+            shutil.rmtree(HARNESS / "export" / t.id, ignore_errors=True)        # the exported copy
+    print("cleaned", t.id)
+    return 0
+
+
+def main(argv):
+    # No terminal is attached, so a lost SSH connection shows up only as a failed write at the end.
+    signal.signal(signal.SIGPIPE, signal.SIG_IGN)
+    signal.signal(signal.SIGHUP, signal.SIG_IGN)
+    reason = " ".join(a[9:].strip() for a in argv if a.startswith("--reason="))
+    flags = {a for a in argv if a.startswith("--")}
+    args = [a for a in argv if not a.startswith("--")]
+    if not args or flags & {"--help"}:
+        print(__doc__)
+        return 2
+    verb, rest = args[0], args[1:]
+    os.umask(0o022)
+    TRIALS.mkdir(parents=True, exist_ok=True)
+    (TRIALS / "_locks").mkdir(exist_ok=True)
+    try:
+        if verb == "status":
+            return do_status(rest[0] if rest else None)
+        if verb == "export":
+            return do_export(rest)
+        if len(rest) != 1:
+            raise Refused(f"{verb} needs exactly one argument")
+        if verb == "check":
+            h = load_task(rest[0])
+            x = docker("run", "--rm", "--network", "none", "--entrypoint", "sh", h["image"], "-c",
+                       "find /app -mindepth 1 ! -path /app/input ! -path /app/output 2>/dev/null | head -n 5").stdout
+            if x:
+                raise Refused(f"{rest[0]}: the image has files in /app, which the trial's own disk hides: {x.split()}")
+            print(f"{rest[0]}: harness.json agrees with task.toml ({h['image']}, {h['cpus']} CPU, "
+                  f"{h['memory_gb']} GB, disk {h['disk_gb']:g} GB, {h['time_limit_s']} s)")
+            return 0
+        t = Trial(rest[0])
+        auto = "--autostart" in flags
+        if verb == "start":
+            r = start(t)
+            print(f"{t.id}: {r['state']}, deadline {r['deadline_utc']}, {left(r)} s left")
+        elif verb == "exec":
+            return do_exec(t, auto)
+        elif verb == "time":
+            return do_time(t, auto)
+        elif verb == "submit":
+            return do_submit(t, "--by-harness" in flags)
+        elif verb in ("regrade", "_grade"):
+            print(t.id, json.dumps(grade(t)))
+        elif verb == "_watch":
+            watch(t)
+        elif verb == "wait":
+            return do_wait(t)
+        elif verb == "clean":
+            return do_clean(t, "--force" in flags, "--discard" in flags, reason)
+        else:
+            raise Refused(f"unknown command '{verb}'")
+        return 0
+    except Refused as e:
+        emit("", f"[benchexec] refused: {e}")
+        return 3
+    except Exception as e:
+        # Details go to the log on this machine; the agent under test only learns that the harness failed.
+        note_error(f"{' '.join(argv)}: {type(e).__name__}: {e}")
+        agent_facing = verb in ("exec", "time", "submit")
+        emit("", "[benchexec] harness error" + ("; try again" if agent_facing else f": {e}"))
+        return 4
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

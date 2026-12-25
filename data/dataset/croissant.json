@@ -1,0 +1,851 @@
+{
+ "@context": {
+  "@language": "en",
+  "@vocab": "https://schema.org/",
+  "sc": "https://schema.org/",
+  "cr": "http://mlcommons.org/croissant/",
+  "rai": "http://mlcommons.org/croissant/RAI/",
+  "dct": "http://purl.org/dc/terms/",
+  "conformsTo": "dct:conformsTo",
+  "citeAs": "cr:citeAs",
+  "column": "cr:column",
+  "dataType": {
+   "@id": "cr:dataType",
+   "@type": "@vocab"
+  },
+  "examples": {
+   "@id": "cr:examples",
+   "@type": "@json"
+  },
+  "data": {
+   "@id": "cr:data",
+   "@type": "@json"
+  },
+  "equivalentProperty": "cr:equivalentProperty",
+  "extract": "cr:extract",
+  "field": "cr:field",
+  "fileProperty": "cr:fileProperty",
+  "fileObject": "cr:fileObject",
+  "fileSet": "cr:fileSet",
+  "format": "cr:format",
+  "includes": "cr:includes",
+  "isLiveDataset": "cr:isLiveDataset",
+  "jsonPath": "cr:jsonPath",
+  "key": "cr:key",
+  "md5": "cr:md5",
+  "parentField": "cr:parentField",
+  "path": "cr:path",
+  "recordSet": "cr:recordSet",
+  "references": "cr:references",
+  "regex": "cr:regex",
+  "repeated": "cr:repeated",
+  "replace": "cr:replace",
+  "samplingRate": "cr:samplingRate",
+  "separator": "cr:separator",
+  "source": "cr:source",
+  "subField": "cr:subField",
+  "transform": "cr:transform"
+ },
+ "@type": "sc:Dataset",
+ "name": "m6lab-onera-m6-rans-sweep",
+ "conformsTo": [
+  "http://mlcommons.org/croissant/1.1",
+  "http://mlcommons.org/croissant/RAI/1.0"
+ ],
+ "description": "Steady RANS runs of the ONERA M6 wing on one structured grid (g2, wing faces: 3840): 40 design points and 30 wind-tunnel conditions, each with surface pressure, wall shear stress and loads. Solver HiSA in OpenFOAM, Spalart-Allmaras model. Computed data, not measurements.",
+ "url": "https://github.com/Dineshnae/m6-lab",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "creator": {
+  "@type": "sc:Person",
+  "name": "Dinesh Natarajan"
+ },
+ "datePublished": "2026-12-25",
+ "version": "1.0.0",
+ "citeAs": "Dinesh Natarajan (2026). M6 Lab: a transonic wing simulated and compared with the wind tunnel, a surrogate model and an agent benchmark. Version 1.0.0. https://github.com/Dineshnae/m6-lab",
+ "isLiveDataset": false,
+ "keywords": [
+  "computational fluid dynamics",
+  "RANS",
+  "transonic",
+  "ONERA M6",
+  "surrogate modelling"
+ ],
+ "distribution": [
+  {
+   "@type": "cr:FileObject",
+   "@id": "cases.csv",
+   "name": "cases.csv",
+   "description": "One row per accepted run: condition, use, convergence, provenance. Row i belongs to row i of the arrays.",
+   "contentUrl": "cases.csv",
+   "encodingFormat": "text/csv",
+   "contentSize": "13926 B",
+   "sha256": "d41901db4fa35a1476da2a5b17ca128f00f233e85f5b1375cce1b058672d8f03"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "loads.csv",
+   "name": "loads.csv",
+   "description": "CL, CD, CMy and the pressure and friction parts of CD, from the solver, at the iteration of the stored fields.",
+   "contentUrl": "loads.csv",
+   "encodingFormat": "text/csv",
+   "contentSize": "6396 B",
+   "sha256": "82c5f61be81d3e0a9d4dae4392370def73fb2a28b1d90f72afe871e79b6fe63f"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "excluded.csv",
+   "name": "excluded.csv",
+   "description": "Runs that were left out or are not finished, with the reason.",
+   "contentUrl": "excluded.csv",
+   "encodingFormat": "text/csv",
+   "contentSize": "261 B",
+   "sha256": "ec39b206f218182ebb14730882328cf79f53b28aad62661b9715ae3b97ed4bcb"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "regimes.csv",
+   "name": "regimes.csv",
+   "description": "Which runs separate behind the leading edge or behind the shock (kind), the shares of reversed flow that decide it, and where the skin friction behind the nose has its minimum.",
+   "contentUrl": "regimes.csv",
+   "encodingFormat": "text/csv",
+   "contentSize": "4641 B",
+   "sha256": "f54f0eed871193a00c10188653cf7c9bfbc54b8183cdcc2880200ecae22a0ace"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "cp.npy",
+   "name": "cp.npy",
+   "description": "Pressure coefficient, float32, runs x faces.",
+   "contentUrl": "cp.npy",
+   "encodingFormat": "application/x-npy",
+   "contentSize": "1075328 B",
+   "sha256": "87c32547ef866ad46a133adbfc619eeaa753c3e87bcc3700f0171e88c72712e8"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "cf.npy",
+   "name": "cf.npy",
+   "description": "Shear force on the wing per area divided by the dynamic pressure, float32, runs x faces x 3 (x, y, z).",
+   "contentUrl": "cf.npy",
+   "encodingFormat": "application/x-npy",
+   "contentSize": "3225728 B",
+   "sha256": "40aea1f27d4921a084c18dff0cb896807241af32b4aaeb4f4d29ed9c087c6ff1"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "surface_mesh.npz",
+   "name": "surface_mesh.npz",
+   "description": "points, faces (triangles padded with -1), centres, outward normals and areas of the wing faces, metres.",
+   "contentUrl": "surface_mesh.npz",
+   "encodingFormat": "application/x-npz",
+   "contentSize": "370170 B",
+   "sha256": "dae96b672aac40ee5a121c5390ef41a09704fc3211fa2454d6a8282ba9185d89"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "build.json",
+   "name": "build.json",
+   "description": "Counts, tolerances and the largest differences found by the checks of the build.",
+   "contentUrl": "build.json",
+   "encodingFormat": "application/json",
+   "contentSize": "1439 B",
+   "sha256": "ceb81e6f7255d085dd793a37f6072bd718cb07d531492d01405863627cf0fa60"
+  }
+ ],
+ "recordSet": [
+  {
+   "@type": "cr:RecordSet",
+   "@id": "cases",
+   "name": "cases",
+   "description": "One row per accepted run: condition, use, convergence, provenance. Row i belongs to row i of the arrays.",
+   "key": {
+    "@id": "cases/case_id"
+   },
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "cases/case_id",
+     "name": "case_id",
+     "description": "name of the run",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "case_id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/split",
+     "name": "split",
+     "description": "train = design point, tunnel = wind-tunnel condition (never used for training or tuning)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "split"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/mach",
+     "name": "mach",
+     "description": "free-stream Mach number",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "mach"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/alpha_deg",
+     "name": "alpha_deg",
+     "description": "angle of attack, degrees",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "alpha_deg"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/re_million",
+     "name": "re_million",
+     "description": "Reynolds number in millions, on the mean aerodynamic chord of the tunnel model",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "re_million"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/design_order",
+     "name": "design_order",
+     "description": "place in the design; any prefix covers the range",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "design_order"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/test",
+     "name": "test",
+     "description": "number of the wind-tunnel test with this condition",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "test"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/fold",
+     "name": "fold",
+     "description": "cross-validation fold, training runs only",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "fold"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/hull_vertex",
+     "name": "hull_vertex",
+     "description": "1 if the run is a corner of the convex hull of the training conditions",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "hull_vertex"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/in_training_hull",
+     "name": "in_training_hull",
+     "description": "1 if a tunnel condition lies inside that hull",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "in_training_hull"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/status",
+     "name": "status",
+     "description": "verdict of the convergence monitor",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "status"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/accepted_by",
+     "name": "accepted_by",
+     "description": "monitor, or absolute ranges (near zero lift, see the rules)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "accepted_by"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/iterations",
+     "name": "iterations",
+     "description": "pseudo-time iterations",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "iterations"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/residual_drop_orders",
+     "name": "residual_drop_orders",
+     "description": "how far the final residual lies below that of a uniform start, orders of magnitude",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "residual_drop_orders"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/range_CL_pct",
+     "name": "range_CL_pct",
+     "description": "range of CL over the last window, percent of its mean",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "range_CL_pct"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/range_CD_counts",
+     "name": "range_CD_counts",
+     "description": "range of CD over the last window, counts",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "range_CD_counts"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/range_CMy_pct",
+     "name": "range_CMy_pct",
+     "description": "range of CMy over the last window, percent of its mean",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "range_CMy_pct"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/U_it_CL",
+     "name": "U_it_CL",
+     "description": "iterative uncertainty of CL",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "U_it_CL"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/U_it_CD",
+     "name": "U_it_CD",
+     "description": "iterative uncertainty of CD",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "U_it_CD"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/U_it_CMy",
+     "name": "U_it_CMy",
+     "description": "iterative uncertainty of CMy",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "U_it_CMy"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/start_type",
+     "name": "start_type",
+     "description": "warm = from a finished run, cold = from the free stream",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "start_type"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/start_from",
+     "name": "start_from",
+     "description": "run that gave the start solution",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "start_from"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/solver_starts",
+     "name": "solver_starts",
+     "description": "how often the solver was started for this run",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "solver_starts"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/cfl_max",
+     "name": "cfl_max",
+     "description": "limit of the pseudo-time CFL number",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "cfl_max"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/y_plus_mean",
+     "name": "y_plus_mean",
+     "description": "mean y+ of the wall cells, cell centre",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "y_plus_mean"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/y_plus_max",
+     "name": "y_plus_max",
+     "description": "largest y+ of the wall cells, cell centre",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "y_plus_max"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/machine",
+     "name": "machine",
+     "description": "machine that computed the run",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "machine"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/template_hash",
+     "name": "template_hash",
+     "description": "hash of the solver settings, the same in all runs",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "cases.csv"
+      },
+      "extract": {
+       "column": "template_hash"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "loads",
+   "name": "loads",
+   "description": "CL, CD, CMy and the pressure and friction parts of CD, from the solver, at the iteration of the stored fields.",
+   "key": {
+    "@id": "loads/case_id"
+   },
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "loads/case_id",
+     "name": "case_id",
+     "description": "name of the run",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "loads.csv"
+      },
+      "extract": {
+       "column": "case_id"
+      }
+     },
+     "references": {
+      "field": {
+       "@id": "cases/case_id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "loads/CL",
+     "name": "CL",
+     "description": "lift coefficient",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "loads.csv"
+      },
+      "extract": {
+       "column": "CL"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "loads/CD",
+     "name": "CD",
+     "description": "drag coefficient",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "loads.csv"
+      },
+      "extract": {
+       "column": "CD"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "loads/CMy",
+     "name": "CMy",
+     "description": "pitching-moment coefficient about the root leading edge, nose up positive",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "loads.csv"
+      },
+      "extract": {
+       "column": "CMy"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "loads/CDp",
+     "name": "CDp",
+     "description": "pressure part of CD",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "loads.csv"
+      },
+      "extract": {
+       "column": "CDp"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "loads/CDv",
+     "name": "CDv",
+     "description": "friction part of CD",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "loads.csv"
+      },
+      "extract": {
+       "column": "CDv"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "regimes",
+   "name": "regimes",
+   "description": "Which runs separate behind the leading edge or behind the shock (kind), the shares of reversed flow that decide it, and where the skin friction behind the nose has its minimum.",
+   "key": {
+    "@id": "regimes/case_id"
+   },
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "regimes/case_id",
+     "name": "case_id",
+     "description": "name of the run",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "regimes.csv"
+      },
+      "extract": {
+       "column": "case_id"
+      }
+     },
+     "references": {
+      "field": {
+       "@id": "cases/case_id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "regimes/mach",
+     "name": "mach",
+     "description": "free-stream Mach number",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "regimes.csv"
+      },
+      "extract": {
+       "column": "mach"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "regimes/alpha_deg",
+     "name": "alpha_deg",
+     "description": "angle of attack, degrees",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "regimes.csv"
+      },
+      "extract": {
+       "column": "alpha_deg"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "regimes/reversed_share",
+     "name": "reversed_share",
+     "description": "share of the upper surface between 2 and 25 % chord and between 0.50 and 0.95 of the semispan where the wall shear points upstream",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "regimes.csv"
+      },
+      "extract": {
+       "column": "reversed_share"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "regimes/separated",
+     "name": "separated",
+     "description": "1 if that share is at least 0.05",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "regimes.csv"
+      },
+      "extract": {
+       "column": "separated"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "regimes/friction_minimum_x_c",
+     "name": "friction_minimum_x_c",
+     "description": "x/c behind the nose where the skin friction stops falling and rises again, in front of 0.1, upper side, same part of the span; empty in separated runs, where the separation covers it",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "regimes.csv"
+      },
+      "extract": {
+       "column": "friction_minimum_x_c"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "regimes/reversed_share_chord",
+     "name": "reversed_share_chord",
+     "description": "share of the upper surface over the whole chord, between 0.50 and 0.95 of the semispan, where the wall shear points upstream",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "regimes.csv"
+      },
+      "extract": {
+       "column": "reversed_share_chord"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "regimes/kind",
+     "name": "kind",
+     "description": "nose: separated = 1; shock: not separated behind the nose, but reversed_share_chord at least 0.1, the flow separates behind the shock; empty: neither",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "regimes.csv"
+      },
+      "extract": {
+       "column": "kind"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "rai:dataCollection": "Numerical simulation. Settings, start solution, convergence and checks of every run are in README.md and cases.csv.",
+ "rai:dataCollectionType": [
+  "Others"
+ ],
+ "rai:dataLimitations": [
+  "One wing, one Reynolds number, one turbulence model, one grid.",
+  "The change of the loads from grid g2 to finer grids is quoted in README.md. In CD it is larger than the mean error of the surrogate.",
+  "In 14 runs the flow separates behind the leading edge (regimes.csv). Whether such a solution depends on the start was tested at one condition only.",
+  "The stations at 0.96 and 0.99 of the semispan are affected by the grid at the wing tip.",
+  "Not for design decisions."
+ ],
+ "rai:dataUseCases": [
+  "Training and testing of surrogate models of surface pressure and loads",
+  "Teaching"
+ ],
+ "rai:dataBiases": [
+  "No finished run was left out."
+ ],
+ "rai:personalSensitiveInformation": [
+  "None"
+ ]
+}

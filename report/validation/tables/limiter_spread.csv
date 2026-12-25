@@ -1,0 +1,3 @@
+grid,limiter used,other limiter,"CL, other minus used, %","CD, other minus used, counts",end of the run with the other limiter,"its range of CD over the window, counts"
+G1,VAN_ALBADA_EDGE,VENKATAKRISHNAN_WANG K=0.05,-2.264816475298248,14.889178917400006,limit cycle,0.40126340000001814
+G2,VAN_ALBADA_EDGE,VENKATAKRISHNAN_WANG K=0.05,-1.4280953393351004,8.23341442580002,limit cycle,0.2322060000000195

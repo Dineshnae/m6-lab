@@ -1,0 +1,53 @@
+{
+  "canary": "M6LAB-BENCH-CANARY 7c1e4b9a-52d3-4f0e-9a6b-3d8f21c5e7a4",
+  "data_origin": "SYNTHETIC test data, not CFD",
+  "wing": "M6-S35",
+  "model": "half wing with symmetry plane at y = 0",
+  "scope": {
+    "part": "part of the wing",
+    "y_m": [
+      0.2575,
+      0.4918
+    ],
+    "x_over_c": [
+      0.0,
+      0.1464
+    ],
+    "side": "both"
+  },
+  "free_stream": {
+    "mach": 0.85,
+    "alpha_deg": 2.2,
+    "reynolds": 12000000.0,
+    "reynolds_length_m": 0.649749,
+    "T_inf_K": 300.0,
+    "p_inf_Pa": 99521.60084306997,
+    "rho_inf_kg_m3": 1.1556825273537707,
+    "U_inf_m_s": 295.1361084313473,
+    "mu_inf_Pa_s": 1.8468229701156028e-05
+  },
+  "gas": {
+    "gamma": 1.4,
+    "R_J_kgK": 287.05
+  },
+  "reference": {
+    "S_ref_m2": 0.757501,
+    "S_ref_is": "planform area of the half wing, used for every part",
+    "c_ref_m": 0.649749,
+    "c_root_m": 0.810491484,
+    "moment_centre_m": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "conventions": {
+    "axes": "x downstream, y along the span, z up, metres",
+    "area_vector": "points out of the wing into the fluid; its length is the face area in m^2",
+    "wall_shear": "force of the fluid on the wing per unit area, Pa",
+    "lift": "L = -Fx sin(alpha) + Fz cos(alpha)",
+    "drag": "D = Fx cos(alpha) + Fz sin(alpha)",
+    "moment": "My about the +y axis through the moment centre, nose-up positive",
+    "history": "solver monitor of the whole wing, correct reference values"
+  }
+}

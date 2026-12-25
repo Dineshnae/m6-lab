@@ -1,0 +1,85 @@
+{
+ "_doc": "Change of the SU2 result when the limiter is changed, from development runs on machine 1. Other limiter minus production limiter.",
+ "made_by": "analysis/validation/evidence/collect.py limiter",
+ "made_utc": "2026-12-24T03:45:21+00:00",
+ "grids": [
+  {
+   "grid": "g1",
+   "production": {
+    "case_id": "su2_g1_m08400_a0306_nasa",
+    "limiter": "VAN_ALBADA_EDGE",
+    "status": "converged",
+    "iterations": 2655,
+    "CL_window_range": 5.8742499999986375e-05,
+    "CD_window_range_counts": 0.09443700000000277,
+    "CM_window_range": 6.0609399999994595e-05,
+    "CL": 0.2608395875,
+    "CD": 0.01899397584,
+    "CDp": 0.013909,
+    "CDv": 0.005085,
+    "CMy": -0.1828940395,
+    "template_hash": "4cd188097dfba6d7f387978626aa12051cd006232e41f95e45d3e75aac9b83f0",
+    "file": "~/m6/runs/dev_su2/cases/su2_g1_m08400_a0306_nasa/case.json",
+    "sha256": "79d453085876d3dd0d3f4c93d0387d34b245b197af71b6287fe09a47c7bf9a46"
+   },
+   "other": {
+    "case_id": "su2_g1_m08400_a0306_sens",
+    "limiter": "VENKATAKRISHNAN_WANG K=0.05",
+    "status": "limit_cycle",
+    "iterations": 10702,
+    "CL_window_range": 6.372719999997445e-05,
+    "CD_window_range_counts": 0.40126340000001814,
+    "CM_window_range": 4.585330000000942e-05,
+    "CL": 0.25493204954820003,
+    "CD": 0.02048289373174,
+    "CDp": 0.015565,
+    "CDv": 0.004912,
+    "CMy": -0.1766680075506,
+    "template_hash": "4cd188097dfba6d7f387978626aa12051cd006232e41f95e45d3e75aac9b83f0",
+    "file": "~/m6/runs/dev_su2/cases/su2_g1_m08400_a0306_sens/case.json",
+    "sha256": "6bd5684a7b94d1f3ecd6837331c0d221bd2f3a722b586dcd97cfb1dd0175d1b4"
+   },
+   "CL_percent": -2.264816475298248,
+   "CD_counts": 14.889178917400006
+  },
+  {
+   "grid": "g2",
+   "production": {
+    "case_id": "su2_g2_m08400_a0306_nasa",
+    "limiter": "VAN_ALBADA_EDGE",
+    "status": "converged",
+    "iterations": 2910,
+    "CL_window_range": 8.882030000001429e-05,
+    "CD_window_range_counts": 0.0774538000000019,
+    "CM_window_range": 9.847870000001535e-05,
+    "CL": 0.266058411,
+    "CD": 0.01776755965,
+    "CDp": 0.012568,
+    "CDv": 0.0052,
+    "CMy": -0.1873726668,
+    "template_hash": "4cd188097dfba6d7f387978626aa12051cd006232e41f95e45d3e75aac9b83f0",
+    "file": "~/m6/runs/dev_su2/cases/su2_g2_m08400_a0306_nasa/case.json",
+    "sha256": "8950c62b70fec051933fd4d012389cee16bf8219801ee2be459a2f0ffe355d94"
+   },
+   "other": {
+    "case_id": "su2_g2_m08400_a0306_sens",
+    "limiter": "VENKATAKRISHNAN_WANG K=0.05",
+    "status": "limit_cycle",
+    "iterations": 6805,
+    "CL_window_range": 3.28292999999813e-05,
+    "CD_window_range_counts": 0.2322060000000195,
+    "CM_window_range": 1.9879000000000424e-05,
+    "CL": 0.26225884323259996,
+    "CD": 0.018590901092580003,
+    "CDp": 0.01353,
+    "CDv": 0.005073,
+    "CMy": -0.1833644914034,
+    "template_hash": "4cd188097dfba6d7f387978626aa12051cd006232e41f95e45d3e75aac9b83f0",
+    "file": "~/m6/runs/dev_su2/cases/su2_g2_m08400_a0306_sens/case.json",
+    "sha256": "a0cc8c5e2b24000e46e26ca3e320f1c880e2e862ce522d2f83cdf8986e6ff997"
+   },
+   "CL_percent": -1.4280953393351004,
+   "CD_counts": 8.23341442580002
+  }
+ ]
+}

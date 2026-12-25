@@ -1,0 +1,9 @@
+{
+ "dataset": "~/m6/runs/sur_nf/reh/g2_40",
+ "out": "~/m6/runs/sur_nf/reh/a",
+ "folds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, -1],
+ "seeds": [0, 1, 2],
+ "eval_every": 10,
+ "net": {"width": 128, "depth": 4, "n_freq": 64, "sigma": 0.5, "beta": 0.0, "points_per_case": 4096, "batch": 1024,
+         "epochs": 64, "lr": 0.003, "mirror": true, "threads": 1}
+}

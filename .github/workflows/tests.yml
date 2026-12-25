@@ -1,0 +1,17 @@
+name: tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12", cache: pip}
+      - uses: actions/setup-node@v7
+        with: {node-version: 26}
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgl1 libxrender1
+      - run: pip install -r requirements.txt && pip install --no-deps -e .
+      - run: bash run_tests.sh

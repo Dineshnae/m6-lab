@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>M6 Lab</title>
+<meta name="claude:search" content="M6 Lab: a CFD simulation of the ONERA M6 wing in transonic flow, compared with wind-tunnel pressures. The first screen states the measured error, where the simulation comes close to the tunnel (3 degrees) and where it fails (6 degrees), with three result tiles beside a live 3D wing: Mach and angle-of-attack controls, sonic surface, surface flow lines, tip vortex. Below: what the author can deliver, validation figures, a benchmark of engineering tasks for AI agents with an overview table, section plots, tests of the surrogate model with a map of its errors, and how to reproduce it. White page, petrol bands.">
+<meta name="description" content="A CFD simulation of the ONERA M6 wing, checked against the wind tunnel, with a surrogate model in the browser and graded engineering tasks for AI agents.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="M6 Lab: a transonic wing, from the grid to graded tasks for AI agents">
+<meta property="og:description" content="A CFD simulation of the ONERA M6 wing, checked against the wind tunnel, with a surrogate model in the browser and graded engineering tasks for AI agents.">
+<meta property="og:url" content="https://dineshnae.github.io/m6-lab/">
+<meta property="og:image" content="https://dineshnae.github.io/m6-lab/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The ONERA M6 wing coloured by surface pressure, with the claim of the project and three results">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 4h13l11 17v7z' fill='%23006270'/%3E%3C/svg%3E">
+<link rel="preload" href="css/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">
+{"imports":{
+  "three":"./js/vendor/three/three.module.min.js",
+  "./js/vendor/three/three.core.js":"./js/vendor/three/three.core.min.js",
+  "three/addons/controls/OrbitControls.js":"./js/vendor/three/OrbitControls.js"
+}}
+</script>
+</head>
+<body>
+<a class="skip" href="#validation">Skip to the validation</a>
+<p id="devbar" hidden>This page is not final. Some results are still being computed.</p>
+<nav class="bar" aria-label="Sections">
+  <a class="brand" href="#first">M6 Lab</a>
+  <div class="links" id="links"><a href="#validation">Validation</a><a href="#benchmark">Benchmark</a><a href="#explorer">Explorer</a><a href="#surrogate">Surrogate</a><a href="#reproduce">Reproduce</a></div>
+  <span class="state" id="state"></span>
+</nav>
+
+<main>
+<section id="first" class="first" aria-labelledby="claim">
+  <h1 id="claim">Steady RANS of the ONERA M6 wing, compared tap by tap with the wind tunnel.</h1>
+
+  <div class="instrument" id="instrument" role="group" aria-label="Interactive wing">
+    <div class="compare" id="compare" role="group" aria-label="Two wind-tunnel tests to compare" hidden></div>
+    <div class="stage" id="stage">
+      <canvas id="canvas" role="img" aria-label="3D view of the wing, coloured by the selected field. The section plots in the Explorer show the same data." aria-describedby="summary"></canvas>
+      <div id="station-labels" aria-hidden="true"></div>
+      <div id="probe" hidden></div>
+      <div class="loading"><p id="stage-message">Loading the wing<span id="bytes"></span></p>
+        <p id="from-disk">Opened from disk? Browsers load such a page only from a web address. Run <code>python3 -m http.server 8765 --directory app</code> and open <a href="http://localhost:8765/">localhost:8765</a>.</p></div>
+      <div class="overlay" id="overlay">
+        <fieldset class="segments">
+          <legend class="sr">Colour of the wing</legend>
+          <label><input type="radio" name="field" id="field-cp" value="cp" checked><span>Pressure</span></label>
+          <label><input type="radio" name="field" id="field-sd" value="sd"><span>Uncertainty</span></label>
+          <label><input type="radio" name="field" id="field-diff" value="diff" disabled><span>Surrogate − CFD</span></label>
+        </fieldset>
+        <div class="legend">
+          <p id="legend-title"></p>
+          <div class="ramp" id="ramp"><i id="legend-star"></i></div>
+          <div class="ramp-ticks" id="ramp-ticks"></div>
+        </div>
+      </div>
+      <div class="corner">
+        <div class="views" id="views" role="group" aria-label="Camera">
+          <button type="button" data-view="oblique" aria-pressed="true">Oblique</button><button type="button" data-view="top" aria-pressed="false">Top</button><button type="button" data-view="bottom" aria-pressed="false">Bottom</button><button type="button" data-view="wake" aria-pressed="false">Wake</button>
+          <span class="zoom"><button type="button" data-zoom="0.8" aria-label="Zoom in">+</button><button type="button" data-zoom="1.25" aria-label="Zoom out">−</button></span>
+          <button type="button" id="interact" aria-pressed="false">Rotate</button>
+        </div>
+        <p class="flag" id="stage-flag" hidden>Extrapolation</p>
+      </div>
+    </div>
+    <form class="controls" id="controls" aria-label="Flight condition and flow layers">
+      <p class="where" data-where></p>
+      <div class="sliders" data-sliders="first"></div>
+      <div class="flow" id="flow" role="group" aria-labelledby="flow-name">
+        <span id="flow-name">Flow</span>
+        <div class="toggles">
+          <button type="button" data-layer="sonic" aria-pressed="false" disabled>Sonic surface</button><button type="button" data-layer="friction" aria-pressed="false" disabled>Surface lines</button><button type="button" data-layer="vortex" aria-pressed="false" disabled>Tip vortex</button>
+        </div>
+        <label class="select" for="flow-case"><span class="sr">CFD case of the flow layers</span><select id="flow-case" disabled></select></label>
+        <button type="button" id="flow-pause" disabled>Pause</button>
+      </div>
+      <div class="flow-caption" id="flow-caption"></div>
+    </form>
+  </div>
+
+  <div class="findings">
+    <p id="lead">A surrogate model on this page fills in the conditions between the runs.</p>
+    <div id="tiles" class="tiles"></div>
+    <p id="tally" class="tally"></p>
+    <p id="byline" class="byline" hidden></p>
+  </div>
+  <p id="summary" class="sr" role="status"></p>
+</section>
+
+<section id="offer" class="offer" aria-labelledby="offer-title" hidden></section>
+
+<section id="validation" class="band" aria-labelledby="validation-title"></section>
+<section id="benchmark" class="band" aria-labelledby="benchmark-title"></section>
+
+<section id="explorer" class="band" aria-labelledby="explorer-title">
+  <header class="head">
+    <h2 id="explorer-title">Explorer</h2>
+    <p>Pressure at the seven tunnel stations for any condition: the surrogate everywhere, the CFD run and the tunnel readings where they are stored. The wing at the top of the page shows the same condition.</p>
+  </header>
+  <p class="empty" id="explorer-error" hidden></p>
+  <div class="desk">
+    <form class="condition" id="condition" aria-label="Flight condition">
+      <p class="where" data-where></p>
+      <div class="sliders" data-sliders="explorer"></div>
+      <button type="button" id="nearest" hidden>Go to the nearest stored CFD run</button>
+      <div class="loads" id="loads-block">
+        <table>
+          <caption><span class="flag" id="loads-flag" hidden>Extrapolation</span><span id="loads-title">Loads of the surrogate</span></caption>
+          <thead><tr><th scope="col">Coefficient</th><th scope="col" class="n">Mean</th><th scope="col" class="n" id="loads-band"></th></tr></thead>
+          <tbody id="loads"></tbody>
+        </table>
+        <p class="note" id="loads-reference"></p>
+      </div>
+    </form>
+    <figure class="map">
+      <figcaption>Conditions of the runs and of the tunnel tests</figcaption>
+      <svg id="map" role="img" aria-label="Map of Mach number against angle of attack with the runs, the wind-tunnel tests and the current condition. The sliders set the same condition."></svg>
+      <p id="map-read" aria-hidden="true"></p>
+      <div class="keys" id="map-keys"></div>
+    </figure>
+    <fieldset class="presets" id="presets"><legend>Wind-tunnel tests, by angle of attack in degrees</legend></fieldset>
+  </div>
+  <p class="condition-line"><span class="flag" id="sections-flag" hidden>Extrapolation</span><span id="condition-line"></span></p>
+  <div class="plots">
+    <div class="focus-block">
+      <figure>
+        <figcaption><b id="focus-title"></b><span id="focus-read"></span></figcaption>
+        <svg id="focus" role="img" aria-labelledby="focus-title"></svg>
+      </figure>
+      <figure id="strip-block">
+        <figcaption id="strip-title"></figcaption>
+        <svg id="strip" role="img" aria-label="Surrogate minus CFD at the enlarged station. The values are in the table of this station."></svg>
+      </figure>
+      <ul class="keys" id="plot-keys"></ul>
+      <p class="note" id="band-note"></p>
+      <details id="curve-source" hidden><summary>Where these curves come from</summary><p class="note"></p></details>
+      <details id="station-table"><summary>Values of this station as a table</summary><div class="scroll tall"></div></details>
+    </div>
+    <div class="smalls" id="smalls" role="group" aria-label="Choose the station to enlarge"></div>
+  </div>
+</section>
+
+<section id="surrogate" class="band" aria-labelledby="surrogate-title"></section>
+<section id="reproduce" class="band" aria-labelledby="reproduce-title"></section>
+</main>
+
+<footer id="footer"></footer>
+<noscript><p class="band">This page needs JavaScript for the wing, the plots and the result tables. The numbers are in data/report.json beside this page.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

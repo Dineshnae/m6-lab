@@ -1,0 +1,7 @@
+a_long 0 -1 epochs=300
+a_long 0 1,2 epochs=300
+a_mid 0 -1 epochs=128
+a 2 -1,9,8,7,6,5,4,3,2,1,0
+a 1 -1,9,8,7,6,5,4,3,2,1,0
+a_mid 1 -1 epochs=128
+a_mid 2 -1 epochs=128

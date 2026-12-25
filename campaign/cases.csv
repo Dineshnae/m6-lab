@@ -1,0 +1,96 @@
+case_id,block,priority,machine,solver,grid,mach,alpha_deg,re,re_length,t_inf,tag,cores,start,start_from,max_iter,max_seconds,make_args,run_args,post_args,visibility,enabled,note
+hisa_g0_m08400_a0306_nasa,A,1010,2,hisa,g0,0.8400,3.06,1.46e+07,root,300,nasa,4,cold,,4000,1500,,,,public,1,
+hisa_g1_m08400_a0306_nasa,A,1020,2,hisa,g1,0.8400,3.06,1.46e+07,root,300,nasa,4,cold,,4000,1500,,,,public,1,
+hisa_g2_m08400_a0306_nasa,A,1030,2,hisa,g2,0.8400,3.06,1.46e+07,root,300,nasa,4,mapped,hisa_g1_m08400_a0306_nasa,5000,4500,,,,public,1,
+hisa_g3_m08400_a0306_nasa,A,1040,2,hisa,g3,0.8400,3.06,1.46e+07,root,300,nasa,4,mapped,hisa_g2_m08400_a0306_nasa,6000,21600,,,,public,1,
+su2_g1_m08400_a0306_nasa,A,1050,2,su2,g1,0.8400,3.06,1.46e+07,root,300,nasa,4,cold,,4000,1500,,,,public,1,second solver; run with cfd/su2 (NOTES.md there)
+su2_g2_m08400_a0306_nasa,A,1060,2,su2,g2,0.8400,3.06,1.46e+07,root,300,nasa,4,cold,,5000,4500,,,,public,1,second solver; run with cfd/su2 (NOTES.md there)
+hisa_g2_m08395_a0306_tun,B,3010,2,hisa,g2,0.8395,3.06,1.172e+07,mac,300,tun,4,warm,hisa_g2_m08400_a0306_nasa,5000,4500,,,,public,1,test 2308
+hisa_g3_m08395_a0306_tun,B,3020,2,hisa,g3,0.8395,3.06,1.172e+07,mac,300,tun,4,warm,hisa_g3_m08400_a0306_nasa,6000,21600,,,,public,1,test 2308
+hisa_g4_m08400_a0306_nasa,I,4010,2,hisa,g4,0.8400,3.06,1.46e+07,root,300,nasa,4,mapped,hisa_g3_m08400_a0306_nasa,6000,43200,,,,public,1,
+hisa_g2_m06950_a0000_swp,C,5010,2,hisa,g2,0.6950,0.00,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 1
+hisa_g2_m09300_a0000_swp,C,5020,2,hisa,g2,0.9300,0.00,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 2
+hisa_g2_m06950_a0610_swp,C,5030,2,hisa,g2,0.6950,6.10,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 3
+hisa_g2_m09300_a0610_swp,C,5040,2,hisa,g2,0.9300,6.10,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 4
+hisa_g2_m08100_a0000_swp,C,5050,2,hisa,g2,0.8100,0.00,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 5
+hisa_g2_m08100_a0610_swp,C,5060,2,hisa,g2,0.8100,6.10,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 6
+hisa_g2_m06950_a0300_swp,C,5070,2,hisa,g2,0.6950,3.00,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 7
+hisa_g2_m09300_a0300_swp,C,5080,2,hisa,g2,0.9300,3.00,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 8
+hisa_g2_m08010_a0444_swp,C,5090,2,hisa,g2,0.8010,4.44,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 9
+hisa_g2_m08857_a0224_swp,C,5100,2,hisa,g2,0.8857,2.24,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 10
+hisa_g2_m08569_a0543_swp,C,5110,2,hisa,g2,0.8569,5.43,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 11
+hisa_g2_m07233_a0012_swp,C,5120,2,hisa,g2,0.7233,0.12,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 12
+hisa_g2_m07308_a0471_swp,C,5130,1,hisa,g2,0.7308,4.71,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 13
+hisa_g2_m08223_a0103_swp,C,5140,1,hisa,g2,0.8223,1.03,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 14
+hisa_g2_m08932_a0346_swp,C,5150,1,hisa,g2,0.8932,3.46,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 15
+hisa_g2_m07664_a0266_swp,C,5160,1,hisa,g2,0.7664,2.66,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 16
+hisa_g2_m07562_a0366_swp,C,5170,1,hisa,g2,0.7562,3.66,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 17
+hisa_g2_m09036_a0284_swp,C,5180,1,hisa,g2,0.9036,2.84,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 18
+hisa_g2_m08121_a0453_swp,C,5190,1,hisa,g2,0.8121,4.53,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 19
+hisa_g2_m07412_a0083_swp,C,5200,1,hisa,g2,0.7412,0.83,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 20
+hisa_g2_m07199_a0562_swp,C,5210,1,hisa,g2,0.7199,5.62,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 21
+hisa_g2_m08605_a0031_swp,C,5220,1,hisa,g2,0.8605,0.31,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 22
+hisa_g2_m08823_a0425_swp,C,5230,1,hisa,g2,0.8823,4.25,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 23
+hisa_g2_m08046_a0206_swp,C,5240,1,hisa,g2,0.8046,2.06,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 24
+hisa_g2_m07825_a0497_swp,C,5250,1,hisa,g2,0.7825,4.97,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 25
+hisa_g2_m08766_a0115_swp,C,5260,1,hisa,g2,0.8766,1.15,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 26
+hisa_g2_m08402_a0322_swp,C,5270,1,hisa,g2,0.8402,3.22,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 27
+hisa_g2_m07126_a0252_swp,C,5280,1,hisa,g2,0.7126,2.52,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 28
+hisa_g2_m07467_a0393_swp,C,5290,1,hisa,g2,0.7467,3.93,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 29
+hisa_g2_m08339_a0163_swp,C,5300,1,hisa,g2,0.8339,1.63,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 30
+hisa_g2_m09108_a0593_swp,C,5310,1,hisa,g2,0.9108,5.93,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 31
+hisa_g2_m07763_a0075_swp,C,5320,1,hisa,g2,0.7763,0.75,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 32
+hisa_g2_m07809_a0400_swp,C,5330,1,hisa,g2,0.7809,4.00,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 33
+hisa_g2_m09093_a0170_swp,C,5340,1,hisa,g2,0.9093,1.70,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 34
+hisa_g2_m08349_a0565_swp,C,5350,1,hisa,g2,0.8349,5.65,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 35
+hisa_g2_m07417_a0042_swp,C,5360,1,hisa,g2,0.7417,0.42,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 36
+hisa_g2_m07071_a0521_swp,C,5370,1,hisa,g2,0.7071,5.21,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 37
+hisa_g2_m08425_a0142_swp,C,5380,1,hisa,g2,0.8425,1.42,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 38
+hisa_g2_m08747_a0311_swp,C,5390,1,hisa,g2,0.8747,3.11,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 39
+hisa_g2_m07884_a0240_swp,C,5400,1,hisa,g2,0.7884,2.40,1.172e+07,mac,300,swp,4,nearest,,5000,4500,,,,public,1,training point 40
+hisa_g2_m08386_a0206_tun,E,6010,1,hisa,g2,0.8386,2.06,1.172e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2307
+hisa_g2_m08359_a0408_tun,E,6020,1,hisa,g2,0.8359,4.08,1.181e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2563
+hisa_g2_m08398_a0107_tun,E,6030,1,hisa,g2,0.8398,1.07,1.171e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2306
+hisa_g2_m08447_a0506_tun,E,6040,1,hisa,g2,0.8447,5.06,1.178e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2564
+hisa_g2_m08372_a0606_tun,E,6050,1,hisa,g2,0.8372,6.06,1.171e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2565
+hisa_g2_m08399_a0004_tun,E,6060,1,hisa,g2,0.8399,0.04,1.172e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2305
+hisa_g2_m08371_a0003_tun,E,6070,1,hisa,g2,0.8371,0.03,1.169e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2396
+hisa_g2_m08809_a0306_tun,E,6080,1,hisa,g2,0.8809,3.06,1.177e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2304
+hisa_g2_m08803_a0205_tun,E,6090,1,hisa,g2,0.8803,2.05,1.178e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2302
+hisa_g2_m08831_a0407_tun,E,6100,1,hisa,g2,0.8831,4.07,1.178e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2591
+hisa_g2_m08833_a0108_tun,E,6110,1,hisa,g2,0.8833,1.08,1.177e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2301
+hisa_g2_m08808_a0507_tun,E,6120,1,hisa,g2,0.8808,5.07,1.178e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2592
+hisa_g2_m08868_a0607_tun,E,6130,1,hisa,g2,0.8868,6.07,1.183e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2593
+hisa_g2_m08840_a0003_tun,E,6140,1,hisa,g2,0.8840,0.03,1.171e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2300
+hisa_g2_m09190_a0307_tun,E,6150,1,hisa,g2,0.9190,3.07,1.177e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2299
+hisa_g2_m09180_a0205_tun,E,6160,1,hisa,g2,0.9180,2.05,1.176e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2298
+hisa_g2_m09262_a0408_tun,E,6170,1,hisa,g2,0.9262,4.08,1.173e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2583
+hisa_g2_m09208_a0107_tun,E,6180,1,hisa,g2,0.9208,1.07,1.179e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2297
+hisa_g2_m09181_a0506_tun,E,6190,1,hisa,g2,0.9181,5.06,1.169e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2584
+hisa_g2_m09298_a0607_tun,E,6200,1,hisa,g2,0.9298,6.07,1.171e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2585
+hisa_g2_m09207_a0003_tun,E,6210,1,hisa,g2,0.9207,0.03,1.178e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2296
+hisa_g2_m06990_a0306_tun,E,6220,1,hisa,g2,0.6990,3.06,1.174e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2312
+hisa_g2_m07001_a0206_tun,E,6230,1,hisa,g2,0.7001,2.06,1.174e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2311
+hisa_g2_m07009_a0408_tun,E,6240,1,hisa,g2,0.7009,4.08,1.177e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2313
+hisa_g2_m07003_a0108_tun,E,6250,1,hisa,g2,0.7003,1.08,1.174e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2310
+hisa_g2_m07019_a0506_tun,E,6260,1,hisa,g2,0.7019,5.06,1.166e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2541
+hisa_g2_m06977_a0006_tun,E,6270,1,hisa,g2,0.6977,0.06,1.167e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2551
+hisa_g2_m06998_a0004_tun,E,6280,1,hisa,g2,0.6998,0.04,1.174e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2309
+hisa_g2_m06971_a0609_tun,E,6290,1,hisa,g2,0.6971,6.09,1.163e+07,mac,300,tun,4,nearest,,5000,4500,,,,public,1,test 2542
+hisa_g2_m08415_a0306_sens,J1,8010,1,hisa,g2,0.8415,3.06,1.172e+07,mac,300,sens,4,warm,hisa_g2_m08395_a0306_tun,5000,4500,,,,public,1,test 2308 with Mach +0.002
+hisa_g2_m08375_a0306_sens,J1,8020,1,hisa,g2,0.8375,3.06,1.172e+07,mac,300,sens,4,warm,hisa_g2_m08395_a0306_tun,5000,4500,,,,public,1,test 2308 with Mach -0.002
+hisa_g2_m08395_a0311_sens,J1,8030,1,hisa,g2,0.8395,3.11,1.172e+07,mac,300,sens,4,warm,hisa_g2_m08395_a0306_tun,5000,4500,,,,public,1,test 2308 with alpha +0.05 deg
+hisa_g2_m08395_a0301_sens,J1,8040,1,hisa,g2,0.8395,3.01,1.172e+07,mac,300,sens,4,warm,hisa_g2_m08395_a0306_tun,5000,4500,,,,public,1,test 2308 with alpha -0.05 deg
+su2_g3_m08400_a0306_nasa,H,10010,1,su2,g3,0.8400,3.06,1.46e+07,root,300,nasa,4,cold,,6000,21600,,,,public,1,second solver; run with cfd/su2 (NOTES.md there)
+hisa_g1_m06950_a0000_swp,J2,11010,1,hisa,g1,0.6950,0.00,1.172e+07,mac,300,swp,4,cold,,4000,1500,,,,public,1,"grid ladder, corner 1"
+hisa_g3_m06950_a0000_swp,J2,11020,1,hisa,g3,0.6950,0.00,1.172e+07,mac,300,swp,4,mapped,hisa_g2_m06950_a0000_swp,6000,21600,,,,public,1,"grid ladder, corner 1"
+hisa_g1_m08800_a0400_swp,J2,11030,1,hisa,g1,0.8800,4.00,1.172e+07,mac,300,swp,4,cold,,4000,1500,,,,public,1,"grid ladder, corner 2"
+hisa_g2_m08800_a0400_swp,J2,11040,1,hisa,g2,0.8800,4.00,1.172e+07,mac,300,swp,4,mapped,hisa_g1_m08800_a0400_swp,5000,4500,,,,public,1,"grid ladder, corner 2"
+hisa_g3_m08800_a0400_swp,J2,11050,1,hisa,g3,0.8800,4.00,1.172e+07,mac,300,swp,4,mapped,hisa_g2_m08800_a0400_swp,6000,21600,,,,public,1,"grid ladder, corner 2"
+hisa_g2_m08372_a0606_scn_gl,S,12010,2,hisa,g2,0.8372,6.06,1.171e+07,mac,300,scn_gl,4,warm,hisa_g2_m08359_a0408_tun,5000,4500,"--grad-u ""Gauss linear""",,,public,1,"scenario: test 2565, plain velocity gradient, attached start"
+hisa_g2_m08372_a0606_scn_st,S,12020,2,hisa,g2,0.8372,6.06,1.171e+07,mac,300,scn_st,4,warm,hisa_g2_m08359_a0408_tun,5000,4500,,,,public,1,"scenario: test 2565, frozen settings, attached start"
+hisa_g2_m08447_a0506_scn_gl,S,12030,2,hisa,g2,0.8447,5.06,1.178e+07,mac,300,scn_gl,4,warm,hisa_g2_m08359_a0408_tun,5000,4500,"--grad-u ""Gauss linear""",,,public,1,"scenario: test 2564, plain velocity gradient, attached start"
+hisa_g2_m08395_a0306_scn_gl,S,12040,2,hisa,g2,0.8395,3.06,1.172e+07,mac,300,scn_gl,4,warm,hisa_g2_m08395_a0306_tun,5000,4500,"--grad-u ""Gauss linear""",,,public,1,"scenario: test 2308, plain velocity gradient"
+hisa_g3_m08372_a0606_scn,S,12050,2,hisa,g3,0.8372,6.06,1.171e+07,mac,300,scn,4,mapped,hisa_g2_m08372_a0606_tun,6000,21600,,,,public,1,"scenario: test 2565, frozen settings, finer grid"
+hisa_g2_m08395_a0336_scn_ap,S,12060,1,hisa,g2,0.8395,3.36,1.172e+07,mac,300,scn_ap,4,warm,hisa_g2_m08395_a0306_tun,5000,4500,,,,public,1,"scenario: test 2308, angle of attack 0.3 degrees higher"
+hisa_g2_m08395_a0276_scn_am,S,12070,1,hisa,g2,0.8395,2.76,1.172e+07,mac,300,scn_am,4,warm,hisa_g2_m08395_a0306_tun,5000,4500,,,,public,1,"scenario: test 2308, angle of attack 0.3 degrees lower"

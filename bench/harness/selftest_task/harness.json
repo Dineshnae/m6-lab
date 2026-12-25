@@ -1,0 +1,13 @@
+{
+  "_canary": "M6LAB-BENCH-CANARY 7c1e4b9a-52d3-4f0e-9a6b-3d8f21c5e7a4",
+  "_note": "Trivial task that tests the trial runner. It is not part of the benchmark.",
+  "image": "python:3.12-slim",
+  "cpus": 1,
+  "memory_gb": 0.5,
+  "time_limit_s": 1800,
+  "input": "input",
+  "hidden": "expected",
+  "disk_gb": 0.25,
+  "output_cap_mb": 1,
+  "verifier": {"image": "python:3.12-slim", "command": "bash /tests/test.sh", "cpus": 1, "memory_gb": 0.5, "timeout_s": 60, "hidden_mount": "/hidden"}
+}

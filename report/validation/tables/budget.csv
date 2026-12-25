@@ -1,0 +1,7 @@
+"part, as a standard uncertainty of Cp",where it comes from,how it is read,in u_val,"RMS over the taps, G3","median, G3","RMS over the taps, G2","median, G2"
+"grid, u_h","grid study at the NASA case, U95 / 1.15",95 % value,True,0.14142594407810416,0.028382063375742034,0.1846014455111283,0.04591261666492484
+"iterative, u_it",no iteration history of Cp at the taps is stored,,False,,,,
+"Mach number, ±0.001",runs with a changed value on G2,uniform bound,True,0.003355117521137089,0.0006473539893288703,0.003355117521137089,0.0006473539893288703
+"angle of attack, ±0.03 deg",runs with a changed value on G2,uniform bound,True,0.002021756045789998,0.0009599025575546799,0.002021756045789998,0.0009599025575546799
+"tunnel reading, ±0.02",accuracy stated in AR-138,95 % value,True,0.01,0.01,0.01,0.01
+"together, u_val",root of the sum of the squares,independent parts,,0.14183314834506203,0.030839203101202854,0.1849135960276783,0.04700088263892322

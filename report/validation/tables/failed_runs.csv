@@ -1,0 +1,2 @@
+case,how it ended,iterations,"wall time, h","end, UTC",note of the run script,afterwards
+hisa_g2_m09180_a0205_tun,failed,525.0,0.25144444444444447,2026-12-24T21:32:11Z,"killed from outside: a helper script of ours used up all processes of the machine. The solver had not failed, and the run was started again",repeated; the record of the new run says converged

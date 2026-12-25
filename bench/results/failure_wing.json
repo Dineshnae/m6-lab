@@ -1,0 +1,23 @@
+{
+  "canary": "M6LAB-BENCH-CANARY 7c1e4b9a-52d3-4f0e-9a6b-3d8f21c5e7a4",
+  "source": "Texts: the transcripts of the four trials of 24 December 2026, read by the AI assistant that built the task. Figure: our own runs on the grids of the task, authoring/variants.py w11_example_settings and the reference solution; no number of a trial and no number of the hidden reference.",
+  "friction_only": ["haiku-5.5", "fable-5.2"],
+  "shown": {
+    "task": "transonic-wing-cfd",
+    "model": "Claude Haiku 5.5",
+    "title": "It had the right friction and gave it up",
+    "what_happened": "Haiku worked out the wall friction itself, from the velocity in the first cell, and got about twice the solver’s number on the coarsest grid. It noted that the solver’s number looked like the outlier. Then it saw that two outputs of the solver agree with each other exactly, and took the solver’s number. Both outputs use the same gradient formula, and with the settings of the solver’s own example this formula is wrong at the wall. The report that Haiku handed in does not mention the doubt. Lift, total drag, pressure and shocks are inside every limit; the friction part of the drag is a quarter too low on the finest grid. Fable 5.2 handed in the same error. It saw friction rise by about 20 % between the two finest grids and put that down to coarse grids. Opus 5.6 and Sonnet 5.6 made the same comparison with the first cell, saw a factor of two or more, and changed the formula. Each of them also wrote a flow solver of its own, which helped it to choose its final values.",
+    "engineer_note": "Two outputs of one routine are one piece of evidence, not two. The first cell is the independent check, because the grid is fine enough there. When such a check is off by a factor of two, the work stops until it is clear which number is wrong. The error also shrinks on finer grids, so it looks like an ordinary grid error.",
+    "transcript_url": null,
+    "figure": {
+      "title": "Friction drag that the solver writes, against the first cell",
+      "x_label": "cells of the grid, in thousands",
+      "y_label": "% of the friction from the first cell",
+      "series": [
+        { "name": "reference solution", "role": "reference", "x": [46.08, 155.52, 368.64], "y": [100, 100, 100], "line": true },
+        { "name": "settings of the solver’s own example", "role": "agent", "x": [46.08, 155.52, 368.64], "y": [46.9, 62.3, 71.7], "line": true }
+      ],
+      "note": "Our own runs on the three grids of the task. From the first cell: viscosity at the wall × velocity along the wall ÷ distance of the cell from the wall."
+    }
+  }
+}

@@ -1,0 +1,34 @@
+&input_parameters
+          target_reynolds_number = 14.6e6
+                   target_y_plus = 1.066429
+                      igrid_type = 5
+                    airfoil_type = 0
+               airfoil_data_file = "om6_wing_section_sharp.dat"
+                              tr = 0.5625159852668158
+                            beta = 29.9990
+                         R_outer = 100
+           nnodes_cylinder_input = 33
+                               b = 1.476017976219800
+                           nr_gs = 22
+                             nre = 132
+                       wing_side = 2
+                       root_le_x = 0.0
+    stretching_tanh_towards_lete = 1.0
+          stretching_towards_tip = 3.2
+          lifting_factor_node_te = 2.0
+               stretching_2nd_te = 8.0
+                bl_height_factor = 2.919
+  stretching_factor_radial_outer = 13.128830
+             generate_ugrid_file = F
+          generate_p3d_ufmt_file = F
+           generate_su2grid_file = T
+                 generate_k_file = F
+           generate_line_file_nc = F
+           generate_line_file_cc = F
+             generate_tec_file_b = F
+             generate_tec_file_v = F
+          check_negative_elm_vol = T
+             check_non_planarity = T
+/
+
+! Written by cfd/mesh/design_inputs.py. Do not edit by hand.

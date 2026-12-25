@@ -1,0 +1,58 @@
+{
+ "_doc": "Set-up of the frozen solver copies: case made with their own case maker and default options. `not_compared` changes only the path to the steady state.",
+ "made_by": "analysis/validation/evidence/collect.py frozen",
+ "made_utc": "2026-12-24T03:45:20+00:00",
+ "solvers": {
+  "hisa": {
+   "folder": "~/m6/frozen/hisa_v1",
+   "fingerprint": "9e4533aef5041bac33dd696efcf278704d64a3ebc93ae0bcf59a5cc6c26b6003",
+   "template_hash": "c7f4fbc2a2637e670aeb87b25f20612f5a5f391904a3e734014bd82bec276409",
+   "model": {
+    "turbulence": "SpalartAllmaras",
+    "variant": "ft2 on, Stilda clipped at 0.3 Omega, no negative branch",
+    "wall_treatment": "boundaryCorrectedNutLowReWallFunction"
+   },
+   "numerics": {
+    "flux": "AUSMPlusUp",
+    "limiter": "wVanLeer",
+    "limiter_U": "wVanLeer",
+    "grad_limiter_input": "faceLeastSquares linear",
+    "grad_default": "faceLeastSquares linear",
+    "grad_U": "cellLimited faceLeastSquares linear 0.6",
+    "grad_nuTilda": "cellLimited Gauss linear 0.1",
+    "turb_convection": "upwind phi",
+    "nonorth": "corrected"
+   },
+   "not_compared": {
+    "relax_nuTilda": 0.5,
+    "cfl_init": 0.1,
+    "cfl_max": 20
+   },
+   "files": {
+    "system/fvSchemes": "9cdbe8079ab08c677a254d833d83c907da698fd959caba39e29dc11207dda121",
+    "constant/turbulenceProperties": "7c50a8e0748e5654beb2ba6ecc6cb75cf85fb72d10d33b67c230ae0e13674c78"
+   }
+  },
+  "su2": {
+   "folder": "~/m6/frozen/su2_v1",
+   "fingerprint": "19af32c7db8ee44394aaf22e38c3adc5d22a70caa2f143f9ed62652352b46e2a",
+   "template_hash": "4cd188097dfba6d7f387978626aa12051cd006232e41f95e45d3e75aac9b83f0",
+   "model": {
+    "turbulence": "SA",
+    "variant": "SU2 SA_OPTIONS NEGATIVE,WITHFT2; free-stream nuTilda = 3 nu; Pr 0.72, Prt 0.9",
+    "wall_treatment": "wall-resolved, adiabatic no-slip"
+   },
+   "numerics": {
+    "flux": "Roe, MUSCL",
+    "limiter": "VAN_ALBADA_EDGE",
+    "gradient": "Green-Gauss",
+    "turbulence_advection": "first order"
+   },
+   "not_compared": {
+    "cfl_max": 20.0,
+    "linear_solver": "FGMRES+ILU(0), error 0.01, max 10"
+   },
+   "files": {}
+  }
+ }
+}

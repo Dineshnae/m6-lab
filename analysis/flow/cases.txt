@@ -1,0 +1,8 @@
+# Cases of the flow layers on the web page, at most 8. The page lists them in this order; the first one is shown first.
+# machine (1 or 2) | folder below ~/m6/runs/campaign | label in the page's list
+# A case that has not finished yet is left out; run analysis/flow/make_all.sh again later and it is added.
+2 | hisa_g3_m08395_a0306_tun | Test 2308: Mach 0.84, 3.1°
+2 | hisa_g2_m08372_a0606_tun | Test 2565: Mach 0.84, 6.1°
+1 | hisa_g2_m06950_a0300_swp | Mach 0.70, 3.0°: thin pocket
+2 | hisa_g2_m09300_a0300_swp | Mach 0.93, 3.0°: shock far aft
+1 | hisa_g2_m09108_a0593_swp | Mach 0.91, 5.9°: separated

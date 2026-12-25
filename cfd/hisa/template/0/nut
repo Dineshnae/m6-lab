@@ -1,0 +1,9 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object nut; }
+dimensions [0 2 -1 0 0 0 0];
+internalField uniform @NUT_INF@;       // fv1(3) * 3 nu_inf
+boundaryField
+{
+    wing      { type @NUT_WALL@; value uniform 0; }
+    farfield  { type calculated; value uniform @NUT_INF@; }
+    symmetry  { type symmetry; }
+}

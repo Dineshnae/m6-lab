@@ -1,0 +1,4 @@
+long_s1_b0 0 sigma=1.0 beta=0.0 batch=2048 epochs=480
+long_s1_b2 0 sigma=1.0 beta=2.0 batch=2048 epochs=480
+long_s2_b0 0 sigma=2.0 beta=0.0 batch=2048 epochs=480
+w256_s1_b0 0 width=256 sigma=1.0 beta=0.0 batch=2048 epochs=160

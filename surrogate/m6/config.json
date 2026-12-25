@@ -1,0 +1,28 @@
+{
+ "mode": "real",
+ "label": "M6 Lab sweep: ONERA M6, HiSA (OpenFOAM), Spalart-Allmaras, grid g2, Re 11.72 million",
+ "work": "~/m6/runs/sur_m6/real",
+ "out": "surrogate/m6",
+ "dataset": "~/m6/data/dataset",
+ "hidden": "~/m6/bench/hidden/dataset",
+ "app": "app/data_m6",
+ "tunnel_table": "~/m6/runs/sur_m6/inputs/agard_ar138_m6.csv",
+ "design_hull": "~/m6/runs/sur_m6/inputs/design_train.csv",
+ "grid_study": "~/m6/runs/sur_m6/from_m2/_grid",
+ "grid_record": "~/m6/data/grids/g2/grid.json",
+ "models": ["nearest", "linear", "idw", "tps", "podgp", "nfield"],
+ "curve": [10, 20, 30],
+ "nf": "surrogate/ext_immordino_nf/project_g2.json",
+ "build": {
+  "runs": ["~/m6/runs/campaign", "~/m6/runs/sur_m6/from_m2"],
+  "design": "~/m6/runs/sur_m6/inputs/design_train.csv",
+  "design_sha256": "678f6c6f389ae91c51abd7f89458574bf923dbcd5efd48489b2925af947eae09",
+  "cases": "~/m6/runs/sur_m6/inputs/cases.csv",
+  "tunnel": "~/m6/runs/sur_m6/inputs/agard_ar138_m6.csv",
+  "grid": "~/m6/data/grids/g2/surface.npz",
+  "given_up": {},
+  "hidden_runs": ["~/m6/bench/hidden/runs", "~/m6/bench/hidden/from_m2"],
+  "hidden_table": "~/m6/bench/hidden/cases_hidden.csv",
+  "given_up_hidden": {}
+ }
+}

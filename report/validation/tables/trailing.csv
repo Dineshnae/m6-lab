@@ -1,0 +1,5 @@
+nominal Mach number,tests,"tunnel: below the free stream from, deg","simulation: below the free stream from, deg","simulation earlier by, deg"
+0.70,8,not up to 6.1,not up to 6.1,n/a
+0.84,8,not up to 6.1,4.4,more than 1.6
+0.88,7,4.7,3.7,1.0
+0.92,7,3.5,2.6,0.9

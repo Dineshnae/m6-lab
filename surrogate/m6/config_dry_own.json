@@ -1,0 +1,16 @@
+{
+ "mode": "DRY RUN",
+ "label": "DRY RUN: the training runs that were finished on 24 December 2026, two of them as tunnel stand-ins",
+ "work": "~/m6/runs/sur_m6/dry_own/work",
+ "out": "~/m6/runs/sur_m6/dry_own/out",
+ "dataset": "~/m6/runs/sur_m6/dry_own/dataset",
+ "hidden": "~/m6/runs/sur_m6/dry_ext/hidden",
+ "app": "~/m6/runs/sur_m6/dry_own/app_data",
+ "tunnel_table": "~/m6/runs/sur_m6/inputs/agard_ar138_m6.csv",
+ "design_hull": "~/m6/runs/sur_m6/inputs/design_train.csv",
+ "grid_study": "~/m6/runs/sur_m6/from_m2/_grid",
+ "grid_record": "~/m6/data/grids/g2/grid.json",
+ "models": ["nearest", "linear", "idw", "tps", "podgp", "nfield"],
+ "curve": [10, 20],
+ "nf": "surrogate/ext_immordino_nf/project_g2.json"
+}

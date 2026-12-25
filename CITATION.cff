@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "M6 Lab: a transonic wing simulated and compared with the wind tunnel, a surrogate model and an agent benchmark"
+message: "If you use this work, please cite it as below."
+type: software
+authors:
+  - family-names: "Natarajan"
+    given-names: "Dinesh"
+date-released: 2026-12-25
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Dineshnae/m6-lab"
+url: "https://dineshnae.github.io/m6-lab/"
+references:
+  - type: report
+    title: "Pressure Distributions on the ONERA-M6-Wing at Transonic Mach Numbers"
+    authors:
+      - family-names: Schmitt
+        given-names: V.
+      - family-names: Charpin
+        given-names: F.
+    year: 1979
+    notes: "Experimental Data Base for Computer Program Assessment, AGARD AR-138, chapter B1"

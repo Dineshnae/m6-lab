@@ -1,0 +1,129 @@
+#!/usr/bin/env bash
+# M6 Lab: development/solver toolchain for Ubuntu 24.04 x86_64 (WSL2 laptop or AWS).
+# Idempotent and non-interactive. Finished steps are detected and skipped.
+#
+#   bash setup_ubuntu.sh                          # user with passwordless sudo (AWS): everything
+#   STAGES=apt bash setup_ubuntu.sh               # as root (WSL): system packages only
+#   STAGES="python node hisa" bash setup_ubuntu.sh  # as normal user, no sudo needed
+#
+# Environment variables (defaults in brackets):
+#   STAGES      any of: apt python node hisa      [all four]
+#   JOBS        parallel compile jobs             [min(cores, RAM_GiB/1.5), at least 1]
+#   M6_PREFIX   parent of m6env/ and m6work/      [$HOME]
+#   LOCAL_PREFIX  where uv and node are installed [$HOME/.local]
+#   HISA_TIMEOUT  limit for the HiSA compile      [40m]
+set -euo pipefail
+
+STAGES="${STAGES:-apt python node hisa}"
+OF_VER=2606
+OF_PKG_VER='2606.0~rc2-1'
+HISA_REF=validated-v2606
+HISA_COMMIT=f6171c155412d43b57260fe52811579e618d3d05
+UV_VER="${UV_VER:-0.14.0}"          # used only if uv is missing
+NODE_VER="${NODE_VER:-v26.15.1}"    # LTS
+PY_VER=3.12
+
+M6_PREFIX="${M6_PREFIX:-$HOME}"
+LOCAL_PREFIX="${LOCAL_PREFIX:-$HOME/.local}"
+HISA_TIMEOUT="${HISA_TIMEOUT:-40m}"
+VENV="$M6_PREFIX/m6env"
+WORK="$M6_PREFIX/m6work"
+FOAM_USER="$WORK/OpenFOAM/user-v$OF_VER"
+FOAM_BASHRC="/usr/lib/openfoam/openfoam$OF_VER/etc/bashrc"
+if [ -z "${JOBS:-}" ]; then
+  mem_gib=$(awk '/MemTotal/{printf "%d", $2/1048576/1.5}' /proc/meminfo)
+  JOBS=$(( mem_gib < $(nproc) ? mem_gib : $(nproc) )); [ "$JOBS" -ge 1 ] || JOBS=1
+fi
+
+SUDO=(); [ "$(id -u)" = 0 ] || SUDO=(sudo -n)
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+say() { printf '\n=== %s ===\n' "$*"; }
+want() { case " $STAGES " in *" $1 "*) return 0;; *) return 1;; esac; }
+
+[ "$(uname -m)" = x86_64 ] || { echo "x86_64 only" >&2; exit 1; }
+. /etc/os-release; [ "${VERSION_ID:-}" = 24.04 ] || echo "WARNING: tested on Ubuntu 24.04 only" >&2
+
+if want apt; then
+  say "apt: OpenFOAM v$OF_VER and build tools"
+  export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a
+  APT=("${SUDO[@]}" env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get -y -q -o DPkg::Lock::Timeout=900)
+  # Equivalent of https://dl.openfoam.com/add-debian-repo.sh, with the key limited to this repository.
+  command -v curl >/dev/null && command -v gpg >/dev/null || { "${APT[@]}" update; "${APT[@]}" install curl gnupg ca-certificates; }
+  KEYRING=/etc/apt/keyrings/openfoam.gpg; LIST=/etc/apt/sources.list.d/openfoam.list
+  if [ ! -s "$KEYRING" ]; then
+    curl -fsSL https://dl.openfoam.com/pubkey.gpg | gpg --dearmor > "$TMP/openfoam.gpg"
+    "${SUDO[@]}" install -D -m 644 "$TMP/openfoam.gpg" "$KEYRING"
+  fi
+  echo "deb [arch=amd64 signed-by=$KEYRING] https://dl.openfoam.com/repos/deb noble main" > "$TMP/openfoam.list"
+  cmp -s "$TMP/openfoam.list" "$LIST" || "${SUDO[@]}" install -m 644 "$TMP/openfoam.list" "$LIST"
+  "${APT[@]}" update
+  "${APT[@]}" install build-essential cmake git flex bison ca-certificates curl xz-utils time bc \
+    libgl1 libxrender1 \
+    "openfoam$OF_VER=$OF_PKG_VER" "openfoam$OF_VER-dev=$OF_PKG_VER" "openfoam$OF_VER-tutorials=$OF_PKG_VER"
+fi
+
+if want python || want node || want hisa; then
+  [ "$(id -u)" != 0 ] || { echo "run the python, node and hisa stages as a normal user, not root" >&2; exit 1; }
+  mkdir -p "$WORK" "$LOCAL_PREFIX/bin"
+fi
+
+if want python; then
+  say "python: uv and $VENV"
+  UV="$LOCAL_PREFIX/bin/uv"
+  if [ ! -x "$UV" ]; then          # an existing uv is kept as it is
+    U=uv-x86_64-unknown-linux-gnu.tar.gz
+    for f in "$U" "$U.sha256"; do
+      curl -fsSL -o "$TMP/$f" "https://github.com/astral-sh/uv/releases/download/$UV_VER/$f"
+    done
+    ( cd "$TMP" && sha256sum -c "$U.sha256" && tar -xzf "$U" )
+    install -m 755 "$TMP"/uv-x86_64-unknown-linux-gnu/{uv,uvx} "$LOCAL_PREFIX/bin/"
+  fi
+  [ -x "$VENV/bin/python" ] || "$UV" venv --python "$PY_VER" "$VENV"
+  "$UV" pip install --python "$VENV/bin/python" --index-url https://download.pytorch.org/whl/cpu torch
+  "$UV" pip install --python "$VENV/bin/python" \
+    numpy scipy pandas matplotlib scikit-learn pyvista meshio pytest
+  "$UV" pip freeze --python "$VENV/bin/python" > "$VENV/requirements.lock.txt"
+fi
+
+if want node; then
+  say "node: $NODE_VER in $LOCAL_PREFIX"
+  if [ "$("$LOCAL_PREFIX/bin/node" --version 2>/dev/null || true)" != "$NODE_VER" ]; then
+    N="node-$NODE_VER-linux-x64"
+    curl -fsSL -o "$TMP/$N.tar.xz" "https://nodejs.org/dist/$NODE_VER/$N.tar.xz"
+    curl -fsSL -o "$TMP/SHASUMS256.txt" "https://nodejs.org/dist/$NODE_VER/SHASUMS256.txt"
+    ( cd "$TMP" && grep " $N.tar.xz\$" SHASUMS256.txt | sha256sum -c - )
+    tar -xJf "$TMP/$N.tar.xz" -C "$LOCAL_PREFIX" --strip-components=1 \
+      --exclude="$N/*.md" --exclude="$N/LICENSE"
+  fi
+fi
+
+# One file that puts every tool on PATH:  source $WORK/activate.sh
+if want hisa || want python || want node; then
+  cat > "$WORK/activate.sh" <<ACT
+# source this file. Generated by setup_ubuntu.sh
+export M6_WORK="$WORK"
+export PATH="$LOCAL_PREFIX/bin:\$PATH"
+[ -f "$FOAM_BASHRC" ] && . "$FOAM_BASHRC" WM_PROJECT_USER_DIR="$FOAM_USER"
+[ -f "$VENV/bin/activate" ] && . "$VENV/bin/activate"
+ACT
+fi
+
+if want hisa; then
+  say "hisa: $HISA_REF with $JOBS job(s)"
+  [ -f "$FOAM_BASHRC" ] || { echo "OpenFOAM v$OF_VER missing: run the apt stage first" >&2; exit 1; }
+  [ -d "$WORK/hisa/.git" ] || git clone -q https://gitlab.com/hisa/hisa.git "$WORK/hisa"
+  set +eu; . "$FOAM_BASHRC" WM_PROJECT_USER_DIR="$FOAM_USER"; set -eu   # bashrc is not 'set -eu' safe
+  if [ -x "$FOAM_USER_APPBIN/hisa" ] && [ "$(cat "$FOAM_USER_APPBIN/.hisa_commit" 2>/dev/null)" = "$HISA_COMMIT" ]; then
+    echo "already built: $FOAM_USER_APPBIN/hisa"
+  else
+    git -C "$WORK/hisa" cat-file -e "$HISA_COMMIT^{commit}" 2>/dev/null || git -C "$WORK/hisa" fetch -q --tags
+    git -C "$WORK/hisa" -c advice.detachedHead=false checkout -q "$HISA_COMMIT"
+    ( cd "$WORK/hisa" && WM_NCOMPPROCS="$JOBS" /usr/bin/time -v -o "$WORK/hisa_build.time" \
+        timeout "$HISA_TIMEOUT" ./Allwmake > "$WORK/hisa_build.log" 2>&1 ) \
+      || { tail -n 30 "$WORK/hisa_build.log" >&2; echo "HiSA build failed: $WORK/hisa_build.log" >&2; exit 1; }
+    [ -x "$FOAM_USER_APPBIN/hisa" ] || { echo "no hisa binary, see $WORK/hisa_build.log" >&2; exit 1; }
+    echo "$HISA_COMMIT" > "$FOAM_USER_APPBIN/.hisa_commit"
+  fi
+fi
+
+say "done: $STAGES"

@@ -1,0 +1,10 @@
+{
+ "_doc": "Texts written after looking at the single case, not filled in by a script. Like the other texts of this project they come from an AI agent. worst_case: explanation on the web page, key = case id; a text of another case is not shown. hidden_left_out: why hidden runs are missing, one sentence or more for each of them, for the model card; shown only if their number agrees with results.json. No name and no value of such a run.",
+ "hidden_left_out": [
+  "One ended as a limit cycle.",
+  "The other was called converged, but its iterative uncertainty was still above the limit. Other runs in this state had been given another pass. This one had not: the test started by itself as soon as no run was waiting, and a set that has been opened is not changed any more."
+ ],
+ "worst_case": {
+  "hisa_g2_m09300_a0610_swp": "This run is a corner of the training range, so without it the model has to extrapolate. On the lower side of this section the CFD shock stands at 0.95 chord. In the two nearest of the other runs it stands further forward, at 0.70 (Mach 0.911, 5.9°) and at 0.84 (Mach 0.930, 3.0°), and the model puts it at 0.75. Its 90 % band does not show the error: over the last 40 % of the lower side, 13 of 17 points lie outside it. The band knows how far the networks disagree, not that all of them are wrong together. That is why the page warns outside the range of the runs."
+ }
+}

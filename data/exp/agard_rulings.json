@@ -1,0 +1,12 @@
+{
+  "what": "Rulings on the five values (of 8,130) where the two independent blind readings of the AGARD AR-138 scans differ.",
+  "how": "The disputed digit was enlarged about ten times and compared with digits of known value printed on the same page (the x/L and z/L columns repeat on every page and are known from NASA's digital files). No smoothing or comparison with simulation was used.",
+  "date": "2026-12-23",
+  "rulings": [
+    {"page": 340, "index": 118, "value": -1.887, "confidence": "medium", "reason": "first decimal has the narrow upper loop and the foot of an 8, not the wide loop and pointed tail of a 9"},
+    {"page": 342, "index": 248, "value": -0.553, "confidence": "high", "reason": "last digit has the flat top of a 3"},
+    {"page": 351, "index": 117, "value": -0.883, "confidence": "medium", "reason": "last digit is open on the upper left like the 3 in .94937, the two 8s before it are closed there"},
+    {"page": 360, "index": 232, "value": -0.495, "confidence": "medium", "reason": "last digit has the left upright of a 5"},
+    {"page": 363, "index": 137, "value": -0.088, "confidence": "medium", "reason": "second decimal has the narrow upper loop and the foot of an 8, not the wide loop of a 9"}
+  ]
+}

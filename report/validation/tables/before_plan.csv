@@ -1,0 +1,9 @@
+run,Mach,"alpha, deg",cells,iterations,"end, UTC","end, against the recorded hash of the plan",CL,CD
+"SU2 tutorial, inviscid",0.8395,3.06,582752,145,2026-12-23 06:55:44,26 min before,0.284858,0.011967
+"HiSA example, timing test, processes: 8",0.8395,3.06,294912,60,2026-12-23 07:08:25,13 min before,not computed,not computed
+"HiSA example, timing test, processes: 4",0.8395,3.06,294912,60,2026-12-23 07:09:17,12 min before,not computed,not computed
+"HiSA example, timing test, processes: 1",0.8395,3.06,294912,60,2026-12-23 07:11:19,10 min before,not computed,not computed
+"HiSA example, timing test on the refined grid, processes: 8",0.8395,3.06,2359296,12,2026-12-23 07:13:16,8 min before,not computed,not computed
+"HiSA example, timing test on the refined grid, processes: 4",0.8395,3.06,2359296,12,2026-12-23 07:15:46,5 min before,not computed,not computed
+"HiSA example, timing test on the refined grid, processes: 1",0.8395,3.06,2359296,12,2026-12-23 07:21:50,35 s after,not computed,not computed
+"HiSA example, run to its end",0.8395,3.06,294912,2000,2026-12-23 08:37:31,76 min after,0.2627517,0.01662956

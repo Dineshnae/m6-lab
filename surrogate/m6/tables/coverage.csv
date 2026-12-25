@@ -1,0 +1,181 @@
+mode,set,model,runs,band,level,n_runs,coverage,worst_run,mean_width,sq_error_outside,steep_coverage,steep_worst_run,shock_coverage,shock_worst_run,shock_runs,hits,n
+real,tunnel,nearest,all,pointwise,0.6827,30,0.757409,0.294346,0.0893101,0.939116,0.670498,0.0876425,0.387056,0,19,,
+real,tunnel,nearest,all,pointwise,0.9,30,0.945008,0.642007,0.228925,0.725391,0.94985,0.30844,0.765815,0.250501,19,,
+real,tunnel,nearest,all,pointwise,0.95,30,0.982012,0.824833,0.402021,0.492792,0.979766,0.709757,0.932541,0.625251,19,,
+real,tunnel,nearest,all,whole field,0.6827,30,,,0.722354,,,,,,,23,30
+real,tunnel,nearest,all,whole field,0.9,30,,,1.36415,,,,,,,30,30
+real,tunnel,nearest,all,whole field,0.95,30,,,2.1543,,,,,,,30,30
+real,tunnel,nearest,interior,pointwise,0.6827,30,0.757409,0.294346,0.0893101,0.939116,0.670498,0.0876425,0.387056,0,19,,
+real,tunnel,nearest,interior,pointwise,0.9,30,0.945008,0.642007,0.228925,0.725391,0.94985,0.30844,0.765815,0.250501,19,,
+real,tunnel,nearest,interior,pointwise,0.95,30,0.982012,0.824833,0.402021,0.492792,0.979766,0.709757,0.932541,0.625251,19,,
+real,tunnel,nearest,interior,whole field,0.6827,30,,,0.722354,,,,,,,23,30
+real,tunnel,nearest,interior,whole field,0.9,30,,,1.36415,,,,,,,30,30
+real,tunnel,nearest,interior,whole field,0.95,30,,,2.1543,,,,,,,30,30
+real,tunnel,linear,all,pointwise,0.6827,30,0.731671,0.098886,0.0396029,0.980989,0.842375,0.230752,0.389472,0.12,19,,
+real,tunnel,linear,all,pointwise,0.9,30,0.95528,0.510663,0.19259,0.627,0.990288,0.868792,0.90964,0.606667,19,,
+real,tunnel,linear,all,pointwise,0.95,30,0.98846,0.786567,0.33712,0.262406,0.998531,0.972639,0.97614,0.776667,19,,
+real,tunnel,linear,all,whole field,0.6827,30,,,0.517913,,,,,,,24,30
+real,tunnel,linear,all,whole field,0.9,30,,,0.758876,,,,,,,30,30
+real,tunnel,linear,all,whole field,0.95,30,,,1.79959,,,,,,,30,30
+real,tunnel,linear,interior,pointwise,0.6827,30,0.731671,0.098886,0.0396029,0.980989,0.842375,0.230752,0.389472,0.12,19,,
+real,tunnel,linear,interior,pointwise,0.9,30,0.95528,0.510663,0.19259,0.627,0.990288,0.868792,0.90964,0.606667,19,,
+real,tunnel,linear,interior,pointwise,0.95,30,0.98846,0.786567,0.33712,0.262406,0.998531,0.972639,0.97614,0.776667,19,,
+real,tunnel,linear,interior,whole field,0.6827,30,,,0.517913,,,,,,,24,30
+real,tunnel,linear,interior,whole field,0.9,30,,,0.758876,,,,,,,30,30
+real,tunnel,linear,interior,whole field,0.95,30,,,1.79959,,,,,,,30,30
+real,tunnel,idw,all,pointwise,0.6827,30,0.763597,0.209852,0.0687935,0.939322,0.69353,0.0594028,0.381839,0.118333,19,,
+real,tunnel,idw,all,pointwise,0.9,30,0.954312,0.665751,0.202694,0.590453,0.958397,0.373059,0.838973,0.514393,19,,
+real,tunnel,idw,all,pointwise,0.95,30,0.992634,0.925516,0.363252,0.190859,0.994254,0.935849,0.968265,0.730914,19,,
+real,tunnel,idw,all,whole field,0.6827,30,,,0.58584,,,,,,,25,30
+real,tunnel,idw,all,whole field,0.9,30,,,1.30134,,,,,,,30,30
+real,tunnel,idw,all,whole field,0.95,30,,,1.9791,,,,,,,30,30
+real,tunnel,idw,interior,pointwise,0.6827,30,0.763597,0.209852,0.0687935,0.939322,0.69353,0.0594028,0.381839,0.118333,19,,
+real,tunnel,idw,interior,pointwise,0.9,30,0.954312,0.665751,0.202694,0.590453,0.958397,0.373059,0.838973,0.514393,19,,
+real,tunnel,idw,interior,pointwise,0.95,30,0.992634,0.925516,0.363252,0.190859,0.994254,0.935849,0.968265,0.730914,19,,
+real,tunnel,idw,interior,whole field,0.6827,30,,,0.58584,,,,,,,25,30
+real,tunnel,idw,interior,whole field,0.9,30,,,1.30134,,,,,,,30,30
+real,tunnel,idw,interior,whole field,0.95,30,,,1.9791,,,,,,,30,30
+real,tunnel,tps,all,pointwise,0.6827,30,0.774333,0.404006,0.0304383,0.976356,0.862646,0.249286,0.363611,0.1202,19,,
+real,tunnel,tps,all,pointwise,0.9,30,0.950469,0.699184,0.12382,0.679121,0.974008,0.750015,0.842734,0.537563,19,,
+real,tunnel,tps,all,pointwise,0.95,30,0.992694,0.908258,0.264376,0.203402,0.993441,0.838907,0.987056,0.886108,19,,
+real,tunnel,tps,all,whole field,0.6827,30,,,0.500741,,,,,,,25,30
+real,tunnel,tps,all,whole field,0.9,30,,,1.17998,,,,,,,30,30
+real,tunnel,tps,all,whole field,0.95,30,,,1.82663,,,,,,,30,30
+real,tunnel,tps,interior,pointwise,0.6827,30,0.774333,0.404006,0.0304383,0.976356,0.862646,0.249286,0.363611,0.1202,19,,
+real,tunnel,tps,interior,pointwise,0.9,30,0.950469,0.699184,0.12382,0.679121,0.974008,0.750015,0.842734,0.537563,19,,
+real,tunnel,tps,interior,pointwise,0.95,30,0.992694,0.908258,0.264376,0.203402,0.993441,0.838907,0.987056,0.886108,19,,
+real,tunnel,tps,interior,whole field,0.6827,30,,,0.500741,,,,,,,25,30
+real,tunnel,tps,interior,whole field,0.9,30,,,1.17998,,,,,,,30,30
+real,tunnel,tps,interior,whole field,0.95,30,,,1.82663,,,,,,,30,30
+real,tunnel,podgp,all,pointwise,0.6827,30,0.655796,0.351501,0.0447087,0.924724,0.5611,0.171388,0.392828,0.1775,19,,
+real,tunnel,podgp,all,pointwise,0.9,30,0.920728,0.752077,0.117193,0.639259,0.922325,0.432006,0.815091,0.554286,19,,
+real,tunnel,podgp,all,pointwise,0.95,30,0.983766,0.894708,0.205283,0.305722,0.993529,0.924626,0.978589,0.777222,19,,
+real,tunnel,podgp,all,whole field,0.6827,30,,,0.409503,,,,,,,21,30
+real,tunnel,podgp,all,whole field,0.9,30,,,0.694092,,,,,,,28,30
+real,tunnel,podgp,all,whole field,0.95,30,,,1.12923,,,,,,,30,30
+real,tunnel,podgp,interior,pointwise,0.6827,30,0.655796,0.351501,0.0447087,0.924724,0.5611,0.171388,0.392828,0.1775,19,,
+real,tunnel,podgp,interior,pointwise,0.9,30,0.920728,0.752077,0.117193,0.639259,0.922325,0.432006,0.815091,0.554286,19,,
+real,tunnel,podgp,interior,pointwise,0.95,30,0.983766,0.894708,0.205283,0.305722,0.993529,0.924626,0.978589,0.777222,19,,
+real,tunnel,podgp,interior,whole field,0.6827,30,,,0.409503,,,,,,,21,30
+real,tunnel,podgp,interior,whole field,0.9,30,,,0.694092,,,,,,,28,30
+real,tunnel,podgp,interior,whole field,0.95,30,,,1.12923,,,,,,,30,30
+real,tunnel,nfield,all,pointwise,0.6827,30,0.71826,0.42607,0.0107235,0.978155,0.538178,0.377152,0.331503,0,19,,
+real,tunnel,nfield,all,pointwise,0.9,30,0.929475,0.793327,0.0288031,0.821186,0.923602,0.861593,0.691429,0.2825,19,,
+real,tunnel,nfield,all,pointwise,0.95,30,0.975413,0.897606,0.0529225,0.573338,0.980765,0.92545,0.870924,0.398798,19,,
+real,tunnel,nfield,all,whole field,0.6827,30,,,0.492776,,,,,,,22,30
+real,tunnel,nfield,all,whole field,0.9,30,,,0.67574,,,,,,,28,30
+real,tunnel,nfield,all,whole field,0.95,30,,,0.799574,,,,,,,30,30
+real,tunnel,nfield,interior,pointwise,0.6827,30,0.71826,0.42607,0.0107235,0.978155,0.538178,0.377152,0.331503,0,19,,
+real,tunnel,nfield,interior,pointwise,0.9,30,0.929475,0.793327,0.0288031,0.821186,0.923602,0.861593,0.691429,0.2825,19,,
+real,tunnel,nfield,interior,pointwise,0.95,30,0.975413,0.897606,0.0529225,0.573338,0.980765,0.92545,0.870924,0.398798,19,,
+real,tunnel,nfield,interior,whole field,0.6827,30,,,0.492776,,,,,,,22,30
+real,tunnel,nfield,interior,whole field,0.9,30,,,0.67574,,,,,,,28,30
+real,tunnel,nfield,interior,whole field,0.95,30,,,0.799574,,,,,,,30,30
+real,hidden,nearest,all,pointwise,0.6827,10,0.663117,,0.0893101,,0.566154,,0.296902,,8,,
+real,hidden,nearest,all,pointwise,0.9,10,0.921124,,0.228925,,0.938579,,0.710651,,8,,
+real,hidden,nearest,all,pointwise,0.95,10,0.961201,,0.402021,,0.97002,,0.882991,,8,,
+real,hidden,nearest,all,whole field,0.6827,10,,,0.722354,,,,,,,5,10
+real,hidden,nearest,all,whole field,0.9,10,,,1.36415,,,,,,,10,10
+real,hidden,nearest,all,whole field,0.95,10,,,2.1543,,,,,,,10,10
+real,hidden,nearest,interior,pointwise,0.6827,8,0.642559,,0.0893101,,0.519844,,,,,,
+real,hidden,nearest,interior,pointwise,0.9,8,0.931339,,0.228925,,0.939334,,,,,,
+real,hidden,nearest,interior,pointwise,0.95,8,0.970295,,0.402021,,0.977631,,,,,,
+real,hidden,nearest,interior,whole field,0.6827,8,,,0.722354,,,,,,,4,8
+real,hidden,nearest,interior,whole field,0.9,8,,,1.36415,,,,,,,8,8
+real,hidden,nearest,interior,whole field,0.95,8,,,2.1543,,,,,,,8,8
+real,hidden,nearest,edge,pointwise,0.6827,2,0.74535,,0.0893101,,0.751394,,,,,,
+real,hidden,nearest,edge,pointwise,0.9,2,0.880263,,0.228925,,0.935562,,,,,,
+real,hidden,nearest,edge,pointwise,0.95,2,0.924826,,0.402021,,0.939576,,,,,,
+real,hidden,nearest,edge,whole field,0.6827,2,,,0.722354,,,,,,,1,2
+real,hidden,nearest,edge,whole field,0.9,2,,,1.36415,,,,,,,2,2
+real,hidden,nearest,edge,whole field,0.95,2,,,2.1543,,,,,,,2,2
+real,hidden,linear,all,pointwise,0.6827,10,0.745621,,0.0396029,,0.839263,,0.220175,,8,,
+real,hidden,linear,all,pointwise,0.9,10,0.959298,,0.19259,,0.98289,,0.84702,,8,,
+real,hidden,linear,all,pointwise,0.95,10,0.995743,,0.33712,,0.997005,,0.986956,,8,,
+real,hidden,linear,all,whole field,0.6827,10,,,0.517913,,,,,,,7,10
+real,hidden,linear,all,whole field,0.9,10,,,0.758876,,,,,,,9,10
+real,hidden,linear,all,whole field,0.95,10,,,1.79959,,,,,,,10,10
+real,hidden,linear,interior,pointwise,0.6827,8,0.743366,,0.0396029,,0.921365,,,,,,
+real,hidden,linear,interior,pointwise,0.9,8,0.954813,,0.19259,,0.983666,,,,,,
+real,hidden,linear,interior,pointwise,0.95,8,0.994914,,0.33712,,0.996257,,,,,,
+real,hidden,linear,interior,whole field,0.6827,8,,,0.517913,,,,,,,6,8
+real,hidden,linear,interior,whole field,0.9,8,,,0.758876,,,,,,,8,8
+real,hidden,linear,interior,whole field,0.95,8,,,1.79959,,,,,,,8,8
+real,hidden,linear,edge,pointwise,0.6827,2,0.754641,,0.0396029,,0.510854,,,,,,
+real,hidden,linear,edge,pointwise,0.9,2,0.977237,,0.19259,,0.979784,,,,,,
+real,hidden,linear,edge,pointwise,0.95,2,0.99906,,0.33712,,1,,,,,,
+real,hidden,linear,edge,whole field,0.6827,2,,,0.517913,,,,,,,1,2
+real,hidden,linear,edge,whole field,0.9,2,,,0.758876,,,,,,,1,2
+real,hidden,linear,edge,whole field,0.95,2,,,1.79959,,,,,,,2,2
+real,hidden,idw,all,pointwise,0.6827,10,0.699542,,0.0687935,,0.689445,,0.323574,,8,,
+real,hidden,idw,all,pointwise,0.9,10,0.931741,,0.202694,,0.967878,,0.743067,,8,,
+real,hidden,idw,all,pointwise,0.95,10,0.984876,,0.363252,,0.982426,,0.909075,,8,,
+real,hidden,idw,all,whole field,0.6827,10,,,0.58584,,,,,,,7,10
+real,hidden,idw,all,whole field,0.9,10,,,1.30134,,,,,,,10,10
+real,hidden,idw,all,whole field,0.95,10,,,1.9791,,,,,,,10,10
+real,hidden,idw,interior,pointwise,0.6827,8,0.70417,,0.0687935,,0.698667,,,,,,
+real,hidden,idw,interior,pointwise,0.9,8,0.943225,,0.202694,,0.975903,,,,,,
+real,hidden,idw,interior,pointwise,0.95,8,0.991738,,0.363252,,0.991269,,,,,,
+real,hidden,idw,interior,whole field,0.6827,8,,,0.58584,,,,,,,6,8
+real,hidden,idw,interior,whole field,0.9,8,,,1.30134,,,,,,,8,8
+real,hidden,idw,interior,whole field,0.95,8,,,1.9791,,,,,,,8,8
+real,hidden,idw,edge,pointwise,0.6827,2,0.681032,,0.0687935,,0.652556,,,,,,
+real,hidden,idw,edge,pointwise,0.9,2,0.885802,,0.202694,,0.935777,,,,,,
+real,hidden,idw,edge,pointwise,0.95,2,0.957427,,0.363252,,0.947054,,,,,,
+real,hidden,idw,edge,whole field,0.6827,2,,,0.58584,,,,,,,1,2
+real,hidden,idw,edge,whole field,0.9,2,,,1.30134,,,,,,,2,2
+real,hidden,idw,edge,whole field,0.95,2,,,1.9791,,,,,,,2,2
+real,hidden,tps,all,pointwise,0.6827,10,0.673506,,0.0304383,,0.770744,,0.226001,,8,,
+real,hidden,tps,all,pointwise,0.9,10,0.891617,,0.12382,,0.960441,,0.692687,,8,,
+real,hidden,tps,all,pointwise,0.95,10,0.973996,,0.264376,,0.979981,,0.945446,,8,,
+real,hidden,tps,all,whole field,0.6827,10,,,0.500741,,,,,,,6,10
+real,hidden,tps,all,whole field,0.9,10,,,1.17998,,,,,,,10,10
+real,hidden,tps,all,whole field,0.95,10,,,1.82663,,,,,,,10,10
+real,hidden,tps,interior,pointwise,0.6827,8,0.687855,,0.0304383,,0.857895,,,,,,
+real,hidden,tps,interior,pointwise,0.9,8,0.903883,,0.12382,,0.969738,,,,,,
+real,hidden,tps,interior,pointwise,0.95,8,0.97897,,0.264376,,0.988185,,,,,,
+real,hidden,tps,interior,whole field,0.6827,8,,,0.500741,,,,,,,5,8
+real,hidden,tps,interior,whole field,0.9,8,,,1.17998,,,,,,,8,8
+real,hidden,tps,interior,whole field,0.95,8,,,1.82663,,,,,,,8,8
+real,hidden,tps,edge,pointwise,0.6827,2,0.616111,,0.0304383,,0.422143,,,,,,
+real,hidden,tps,edge,pointwise,0.9,2,0.842551,,0.12382,,0.923252,,,,,,
+real,hidden,tps,edge,pointwise,0.95,2,0.954101,,0.264376,,0.947167,,,,,,
+real,hidden,tps,edge,whole field,0.6827,2,,,0.500741,,,,,,,1,2
+real,hidden,tps,edge,whole field,0.9,2,,,1.17998,,,,,,,2,2
+real,hidden,tps,edge,whole field,0.95,2,,,1.82663,,,,,,,2,2
+real,hidden,podgp,all,pointwise,0.6827,10,0.629059,,0.0466188,,0.625901,,0.301505,,8,,
+real,hidden,podgp,all,pointwise,0.9,10,0.899574,,0.1222,,0.909599,,0.783403,,8,,
+real,hidden,podgp,all,pointwise,0.95,10,0.969674,,0.214054,,0.966176,,0.982897,,8,,
+real,hidden,podgp,all,whole field,0.6827,10,,,0.426999,,,,,,,6,10
+real,hidden,podgp,all,whole field,0.9,10,,,0.723746,,,,,,,9,10
+real,hidden,podgp,all,whole field,0.95,10,,,1.17747,,,,,,,10,10
+real,hidden,podgp,interior,pointwise,0.6827,8,0.643363,,0.0454409,,0.686918,,,,,,
+real,hidden,podgp,interior,pointwise,0.9,8,0.907072,,0.119112,,0.976776,,,,,,
+real,hidden,podgp,interior,pointwise,0.95,8,0.966674,,0.208645,,0.988265,,,,,,
+real,hidden,podgp,interior,whole field,0.6827,8,,,0.41621,,,,,,,5,8
+real,hidden,podgp,interior,whole field,0.9,8,,,0.705459,,,,,,,8,8
+real,hidden,podgp,interior,whole field,0.95,8,,,1.14772,,,,,,,8,8
+real,hidden,podgp,edge,pointwise,0.6827,2,0.571844,,0.0513304,,0.381835,,,,,,
+real,hidden,podgp,edge,pointwise,0.9,2,0.869584,,0.13455,,0.640889,,,,,,
+real,hidden,podgp,edge,pointwise,0.95,2,0.981672,,0.235687,,0.877819,,,,,,
+real,hidden,podgp,edge,whole field,0.6827,2,,,0.470154,,,,,,,1,2
+real,hidden,podgp,edge,whole field,0.9,2,,,0.796893,,,,,,,1,2
+real,hidden,podgp,edge,whole field,0.95,2,,,1.29647,,,,,,,2,2
+real,hidden,nfield,all,pointwise,0.6827,10,0.658437,,0.0120097,,0.50369,,0.271444,,8,,
+real,hidden,nfield,all,pointwise,0.9,10,0.896983,,0.032258,,0.904746,,0.704513,,8,,
+real,hidden,nfield,all,pointwise,0.95,10,0.95832,,0.0592705,,0.967985,,0.864966,,8,,
+real,hidden,nfield,all,whole field,0.6827,10,,,0.551884,,,,,,,8,10
+real,hidden,nfield,all,whole field,0.9,10,,,0.756794,,,,,,,9,10
+real,hidden,nfield,all,whole field,0.95,10,,,0.895482,,,,,,,9,10
+real,hidden,nfield,interior,pointwise,0.6827,8,0.646072,,0.0119811,,0.522188,,,,,,
+real,hidden,nfield,interior,pointwise,0.9,8,0.888958,,0.0321812,,0.910923,,,,,,
+real,hidden,nfield,interior,pointwise,0.95,8,0.955235,,0.0591294,,0.974732,,,,,,
+real,hidden,nfield,interior,whole field,0.6827,8,,,0.55057,,,,,,,7,8
+real,hidden,nfield,interior,whole field,0.9,8,,,0.754992,,,,,,,8,8
+real,hidden,nfield,interior,whole field,0.95,8,,,0.89335,,,,,,,8,8
+real,hidden,nfield,edge,pointwise,0.6827,2,0.707895,,0.0121241,,0.429699,,,,,,
+real,hidden,nfield,edge,pointwise,0.9,2,0.929084,,0.0325652,,0.880042,,,,,,
+real,hidden,nfield,edge,pointwise,0.95,2,0.97066,,0.059835,,0.940995,,,,,,
+real,hidden,nfield,edge,whole field,0.6827,2,,,0.55714,,,,,,,1,2
+real,hidden,nfield,edge,whole field,0.9,2,,,0.764002,,,,,,,1,2
+real,hidden,nfield,edge,whole field,0.95,2,,,0.904011,,,,,,,1,2

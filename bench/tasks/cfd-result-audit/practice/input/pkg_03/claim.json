@@ -1,0 +1,37 @@
+{
+  "canary": "M6LAB-BENCH-CANARY 7c1e4b9a-52d3-4f0e-9a6b-3d8f21c5e7a4",
+  "package": "pkg_03",
+  "wing": "M6-S35",
+  "mach": 0.85,
+  "alpha_deg": 2.2,
+  "scope": {
+    "part": "part of the wing",
+    "y_m": [
+      0.4918,
+      1.2185
+    ],
+    "x_over_c": [
+      0.0,
+      1.0
+    ],
+    "side": "both"
+  },
+  "grids": {
+    "t3": {
+      "cells": 368640,
+      "iterations": 2200,
+      "status": "converged",
+      "monitor_range": null,
+      "CL": 0.0585655,
+      "CD": 0.0073401,
+      "CMy": -0.0573539
+    }
+  },
+  "result": {
+    "grid": "t3",
+    "CL": 0.0585655,
+    "CD": 0.0073401,
+    "CMy": -0.0573539,
+    "u95": null
+  }
+}

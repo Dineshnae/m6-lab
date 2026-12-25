@@ -1,0 +1,34 @@
+FoamFile { version 2.0; format ascii; class dictionary; object fvSolution; }
+solvers
+{
+    "(nuTilda|rPseudoDeltaT)(|Final)"
+    {
+        solver smoothSolver; smoother symGaussSeidel;
+        tolerance 1e-12; relTol 0.1; minIter 1;
+    }
+}
+
+relaxationFactors { equations { nuTilda @RELAX_NUT@; } }
+
+flowSolver
+{
+    solver GMRES;
+    GMRES
+    {
+        inviscidJacobian  LaxFriedrichs;
+        viscousJacobian   laplacian;
+        preconditioner    LUSGS;
+        maxIter           20;
+        nKrylov           8;
+        solverTolRel      1e-1 (1e-1 1e-1 1e-1) 1e-1;
+    }
+}
+
+pseudoTime
+{
+    // run_case.sh decides when to stop (force windows). This tolerance is only a floor.
+    pseudoTol         1e-11 (1e-11 1e-11 1e-11) 1e-11;
+    pseudoCoNum       @CFL_INIT@;    // CFL = pseudoCoNum * (first residual / current residual), capped below
+    pseudoCoNumMax    @CFL_MAX@;
+    localTimestepping true;
+}

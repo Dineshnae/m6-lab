@@ -1,0 +1,15 @@
+# Line endings stay as they are in the checksums of MANIFEST.sha256, also on Windows.
+* text=auto eol=lf
+*.bin binary
+*.gif binary
+*.gz binary
+*.jpg binary
+*.npy binary
+*.npz binary
+*.onnx binary
+*.png binary
+*.woff2 binary
+# Not counted in the language statistics of the repository.
+app/js/vendor/** linguist-vendored
+app/data/** linguist-generated
+report/** linguist-generated

@@ -1,0 +1,235 @@
+mode,set,model,kind,runs,load,n_runs,mae,max_abs,bias,worst_case,hits_68.27,hits_90,hits_95
+real,cross-validation,nearest,direct,all,CL,40,0.0317599,0.126611,0.0129341,hisa_g2_m09300_a0000_swp,28,37,39
+real,cross-validation,nearest,direct,all,CD,40,0.00366041,0.0139859,-0.000413148,hisa_g2_m09300_a0300_swp,28,37,39
+real,cross-validation,nearest,direct,all,CMy,40,0.0256732,0.0933856,-0.0106667,hisa_g2_m09300_a0000_swp,28,37,39
+real,cross-validation,nearest,direct,interior,CL,36,0.0301144,0.0853438,0.0103416,hisa_g2_m08100_a0000_swp,25,34,36
+real,cross-validation,nearest,direct,interior,CD,36,0.00345465,0.0139859,0.000153424,hisa_g2_m09300_a0300_swp,27,34,35
+real,cross-validation,nearest,direct,interior,CMy,36,0.0242007,0.0720101,-0.00839165,hisa_g2_m09300_a0300_swp,26,34,36
+real,cross-validation,nearest,direct,edge,CL,4,0.0465699,0.126611,0.0362675,hisa_g2_m09300_a0000_swp,3,3,3
+real,cross-validation,nearest,direct,edge,CD,4,0.0055123,0.00917419,-0.0055123,hisa_g2_m09300_a0000_swp,1,3,4
+real,cross-validation,nearest,direct,edge,CMy,4,0.0389265,0.0933856,-0.0311417,hisa_g2_m09300_a0000_swp,2,3,3
+real,cross-validation,nearest,pressure part from field,all,CL,40,0.0318658,0.127322,0.0129558,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,nearest,pressure part from field,all,CD,40,0.0028099,0.0132485,-0.000583778,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,nearest,pressure part from field,all,CMy,40,0.0256597,0.0933099,-0.0106604,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,nearest,pressure part from field,interior,CL,36,0.030212,0.0854835,0.0103593,hisa_g2_m08100_a0000_swp,,,
+real,cross-validation,nearest,pressure part from field,interior,CD,36,0.00253737,0.0132485,-6.38951e-05,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,nearest,pressure part from field,interior,CMy,36,0.0241883,0.0720127,-0.00838668,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,nearest,pressure part from field,edge,CL,4,0.0467506,0.127322,0.0363246,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,nearest,pressure part from field,edge,CD,4,0.00526272,0.0128163,-0.00526272,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,nearest,pressure part from field,edge,CMy,4,0.038902,0.0933099,-0.0311238,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,linear,direct,all,CL,40,0.00917975,0.0798225,-0.000297391,hisa_g2_m09300_a0000_swp,28,37,39
+real,cross-validation,linear,direct,all,CD,40,0.00282859,0.0174026,0.00130135,hisa_g2_m09300_a0000_swp,28,37,39
+real,cross-validation,linear,direct,all,CMy,40,0.00897374,0.0588335,-0.000162878,hisa_g2_m09300_a0000_swp,28,37,39
+real,cross-validation,linear,direct,interior,CL,36,0.00614003,0.0266737,-0.00313209,hisa_g2_m09108_a0593_swp,28,34,36
+real,cross-validation,linear,direct,interior,CD,36,0.0022918,0.0137622,0.0022918,hisa_g2_m09300_a0300_swp,27,34,36
+real,cross-validation,linear,direct,interior,CMy,36,0.00647767,0.0435512,0.00237372,hisa_g2_m09300_a0300_swp,28,34,36
+real,cross-validation,linear,direct,edge,CL,4,0.0365372,0.0798225,0.0252149,hisa_g2_m09300_a0000_swp,0,3,3
+real,cross-validation,linear,direct,edge,CD,4,0.00765969,0.0174026,-0.00761275,hisa_g2_m09300_a0000_swp,1,3,3
+real,cross-validation,linear,direct,edge,CMy,4,0.0314384,0.0588335,-0.0229922,hisa_g2_m09300_a0000_swp,0,3,3
+real,cross-validation,linear,pressure part from field,all,CL,40,0.00918568,0.0802168,-0.000242409,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,linear,pressure part from field,all,CD,40,0.00212529,0.0194937,0.00043508,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,linear,pressure part from field,all,CMy,40,0.00897111,0.0587877,-0.000163404,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,linear,pressure part from field,interior,CL,36,0.00613484,0.0273134,-0.00306847,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,linear,pressure part from field,interior,CD,36,0.00158341,0.0134337,0.00126144,hisa_g2_m08100_a0000_swp,,,
+real,cross-validation,linear,pressure part from field,interior,CMy,36,0.0064767,0.043584,0.00237194,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,linear,pressure part from field,edge,CL,4,0.0366432,0.0802168,0.0251921,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,linear,pressure part from field,edge,CD,4,0.0070022,0.0194937,-0.0070022,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,linear,pressure part from field,edge,CMy,4,0.0314208,0.0587877,-0.0229815,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,idw,direct,all,CL,40,0.0259198,0.110579,0.00536141,hisa_g2_m09300_a0000_swp,28,37,39
+real,cross-validation,idw,direct,all,CD,40,0.00334651,0.017973,-0.000944692,hisa_g2_m09300_a0000_swp,27,37,39
+real,cross-validation,idw,direct,all,CMy,40,0.0209229,0.082508,-0.00450342,hisa_g2_m09300_a0300_swp,28,37,39
+real,cross-validation,idw,direct,interior,CL,36,0.0234024,0.0739136,0.00254296,hisa_g2_m08100_a0000_swp,26,34,36
+real,cross-validation,idw,direct,interior,CD,36,0.00271986,0.0148454,-5.48685e-05,hisa_g2_m09300_a0300_swp,26,35,36
+real,cross-validation,idw,direct,interior,CMy,36,0.0188317,0.082508,-0.00199922,hisa_g2_m09300_a0300_swp,27,34,35
+real,cross-validation,idw,direct,edge,CL,4,0.0485762,0.110579,0.0307275,hisa_g2_m09300_a0000_swp,2,3,3
+real,cross-validation,idw,direct,edge,CD,4,0.00898636,0.017973,-0.0089531,hisa_g2_m09300_a0000_swp,1,2,3
+real,cross-validation,idw,direct,edge,CMy,4,0.0397434,0.0819461,-0.0270413,hisa_g2_m09300_a0000_swp,1,3,4
+real,cross-validation,idw,pressure part from field,all,CL,40,0.024672,0.105333,0.00479877,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,idw,pressure part from field,all,CD,40,0.00262226,0.0215819,-0.00119606,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,idw,pressure part from field,all,CMy,40,0.0197807,0.0792226,-0.00392368,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,idw,pressure part from field,interior,CL,36,0.0220029,0.0761145,0.00210934,hisa_g2_m08100_a0000_swp,,,
+real,cross-validation,idw,pressure part from field,interior,CD,36,0.00199778,0.0147664,-0.000413113,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,idw,pressure part from field,interior,CMy,36,0.0175319,0.0708531,-0.00144619,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,idw,pressure part from field,edge,CL,4,0.0486936,0.105333,0.0290036,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,idw,pressure part from field,edge,CD,4,0.00824263,0.0215819,-0.00824263,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,idw,pressure part from field,edge,CMy,4,0.0400198,0.0792226,-0.0262211,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,tps,direct,all,CL,40,0.00623911,0.0411127,-2.26086e-05,hisa_g2_m09300_a0000_swp,28,37,39
+real,cross-validation,tps,direct,all,CD,40,0.000930714,0.0121055,-0.000393907,hisa_g2_m09300_a0000_swp,28,37,39
+real,cross-validation,tps,direct,all,CMy,40,0.00705894,0.0582501,-0.000258493,hisa_g2_m09300_a0300_swp,28,36,39
+real,cross-validation,tps,direct,interior,CL,36,0.00498324,0.0392691,0.00030981,hisa_g2_m09300_a0300_swp,26,35,36
+real,cross-validation,tps,direct,interior,CD,36,0.000580739,0.00299856,1.5713e-05,hisa_g2_m08100_a0610_swp,28,34,36
+real,cross-validation,tps,direct,interior,CMy,36,0.00550964,0.0582501,-0.00043743,hisa_g2_m09300_a0300_swp,26,34,35
+real,cross-validation,tps,direct,edge,CL,4,0.017542,0.0411127,-0.00301437,hisa_g2_m09300_a0000_swp,2,2,3
+real,cross-validation,tps,direct,edge,CD,4,0.00408049,0.0121055,-0.00408049,hisa_g2_m09300_a0000_swp,0,3,3
+real,cross-validation,tps,direct,edge,CMy,4,0.0210027,0.0447092,0.00135195,hisa_g2_m09300_a0000_swp,2,2,4
+real,cross-validation,tps,pressure part from field,all,CL,40,0.00620586,0.0405754,-1.52767e-05,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,tps,pressure part from field,all,CD,40,0.000771725,0.00719965,-0.000253655,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,tps,pressure part from field,all,CMy,40,0.00705804,0.0582526,-0.000258269,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,tps,pressure part from field,interior,CL,36,0.00497089,0.0393857,0.000312705,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,tps,pressure part from field,interior,CD,36,0.000589152,0.0029545,-1.35181e-05,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,tps,pressure part from field,interior,CMy,36,0.00550871,0.0582526,-0.0004376,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,tps,pressure part from field,edge,CL,4,0.0173206,0.0405754,-0.00296712,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,tps,pressure part from field,edge,CD,4,0.00241488,0.00719965,-0.00241488,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,tps,pressure part from field,edge,CMy,4,0.0210021,0.0447156,0.0013557,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,podgp,direct,all,CL,40,0.00513293,0.0326833,-0.000913479,hisa_g2_m09300_a0000_swp,28,37,39
+real,cross-validation,podgp,direct,all,CD,40,0.000537686,0.00456529,-0.000192221,hisa_g2_m09300_a0000_swp,28,37,39
+real,cross-validation,podgp,direct,all,CMy,40,0.0049262,0.0523538,0.00045757,hisa_g2_m09300_a0000_swp,28,37,39
+real,cross-validation,podgp,direct,interior,CL,36,0.00417486,0.0216608,-0.000399206,hisa_g2_m08100_a0610_swp,25,33,35
+real,cross-validation,podgp,direct,interior,CD,36,0.000359982,0.00225126,2.0324e-05,hisa_g2_m08100_a0610_swp,27,33,35
+real,cross-validation,podgp,direct,interior,CMy,36,0.0034524,0.0311435,-0.000713092,hisa_g2_m09300_a0300_swp,25,33,35
+real,cross-validation,podgp,direct,edge,CL,4,0.0137555,0.0326833,-0.00554194,hisa_g2_m09300_a0000_swp,3,4,4
+real,cross-validation,podgp,direct,edge,CD,4,0.00213701,0.00456529,-0.00210513,hisa_g2_m09300_a0000_swp,1,4,4
+real,cross-validation,podgp,direct,edge,CMy,4,0.0181904,0.0523538,0.0109935,hisa_g2_m09300_a0000_swp,3,4,4
+real,cross-validation,podgp,pressure part from field,all,CL,40,0.00831406,0.0448742,6.0794e-05,hisa_g2_m08100_a0610_swp,,,
+real,cross-validation,podgp,pressure part from field,all,CD,40,0.00155747,0.00871227,-0.000416722,hisa_g2_m08100_a0610_swp,,,
+real,cross-validation,podgp,pressure part from field,all,CMy,40,0.00797081,0.0575822,-0.000472621,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,podgp,pressure part from field,interior,CL,36,0.00836496,0.0448742,-0.000667826,hisa_g2_m08100_a0610_swp,,,
+real,cross-validation,podgp,pressure part from field,interior,CD,36,0.00134373,0.00871227,-0.000246236,hisa_g2_m08100_a0610_swp,,,
+real,cross-validation,podgp,pressure part from field,interior,CMy,36,0.00824341,0.0575822,8.79017e-05,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,podgp,pressure part from field,edge,CL,4,0.00785595,0.0236719,0.00661837,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,podgp,pressure part from field,edge,CD,4,0.00348106,0.00614035,-0.0019511,hisa_g2_m09300_a0610_swp,,,
+real,cross-validation,podgp,pressure part from field,edge,CMy,4,0.00551733,0.0138921,-0.00551733,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,nfield,direct,all,CL,40,0.00513293,0.0326833,-0.000913479,hisa_g2_m09300_a0000_swp,28,37,39
+real,cross-validation,nfield,direct,all,CD,40,0.000537686,0.00456529,-0.000192221,hisa_g2_m09300_a0000_swp,28,37,39
+real,cross-validation,nfield,direct,all,CMy,40,0.0049262,0.0523538,0.00045757,hisa_g2_m09300_a0000_swp,28,37,39
+real,cross-validation,nfield,direct,interior,CL,36,0.00417486,0.0216608,-0.000399206,hisa_g2_m08100_a0610_swp,25,33,35
+real,cross-validation,nfield,direct,interior,CD,36,0.000359982,0.00225126,2.0324e-05,hisa_g2_m08100_a0610_swp,27,33,35
+real,cross-validation,nfield,direct,interior,CMy,36,0.0034524,0.0311435,-0.000713092,hisa_g2_m09300_a0300_swp,25,33,35
+real,cross-validation,nfield,direct,edge,CL,4,0.0137555,0.0326833,-0.00554194,hisa_g2_m09300_a0000_swp,3,4,4
+real,cross-validation,nfield,direct,edge,CD,4,0.00213701,0.00456529,-0.00210513,hisa_g2_m09300_a0000_swp,1,4,4
+real,cross-validation,nfield,direct,edge,CMy,4,0.0181904,0.0523538,0.0109935,hisa_g2_m09300_a0000_swp,3,4,4
+real,cross-validation,nfield,pressure part from field,all,CL,40,0.00353783,0.0211883,0.000440159,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,nfield,pressure part from field,all,CD,40,0.000385523,0.00324655,-2.00902e-05,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,nfield,pressure part from field,all,CMy,40,0.00410839,0.0290667,-0.000575669,hisa_g2_m09108_a0593_swp,,,
+real,cross-validation,nfield,pressure part from field,interior,CL,36,0.00338669,0.0211883,0.000139959,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,nfield,pressure part from field,interior,CD,36,0.000242528,0.00172907,0.000163508,hisa_g2_m09300_a0300_swp,,,
+real,cross-validation,nfield,pressure part from field,interior,CMy,36,0.0037544,0.0290667,1.01577e-05,hisa_g2_m09108_a0593_swp,,,
+real,cross-validation,nfield,pressure part from field,edge,CL,4,0.00489802,0.0132541,0.00314196,hisa_g2_m09300_a0610_swp,,,
+real,cross-validation,nfield,pressure part from field,edge,CD,4,0.00167247,0.00324655,-0.00167247,hisa_g2_m09300_a0000_swp,,,
+real,cross-validation,nfield,pressure part from field,edge,CMy,4,0.00729435,0.0240319,-0.00584811,hisa_g2_m09300_a0610_swp,,,
+real,tunnel,nearest,direct,all,CL,30,0.0226784,0.0796494,0.00975872,hisa_g2_m09181_a0506_tun,22,28,30
+real,tunnel,nearest,direct,all,CD,30,0.00338371,0.0187142,0.000296456,hisa_g2_m09262_a0408_tun,20,28,28
+real,tunnel,nearest,direct,all,CMy,30,0.0188181,0.0711902,-0.00819424,hisa_g2_m09181_a0506_tun,22,29,30
+real,tunnel,nearest,direct,interior,CL,30,0.0226784,0.0796494,0.00975872,hisa_g2_m09181_a0506_tun,22,28,30
+real,tunnel,nearest,direct,interior,CD,30,0.00338371,0.0187142,0.000296456,hisa_g2_m09262_a0408_tun,20,28,28
+real,tunnel,nearest,direct,interior,CMy,30,0.0188181,0.0711902,-0.00819424,hisa_g2_m09181_a0506_tun,22,29,30
+real,tunnel,nearest,pressure part from field,all,CL,30,0.0227801,0.0807293,0.00981501,hisa_g2_m09181_a0506_tun,,,
+real,tunnel,nearest,pressure part from field,all,CD,30,0.00274723,0.0155367,-0.000288127,hisa_g2_m09262_a0408_tun,,,
+real,tunnel,nearest,pressure part from field,all,CMy,30,0.0188112,0.0711674,-0.00819212,hisa_g2_m09181_a0506_tun,,,
+real,tunnel,nearest,pressure part from field,interior,CL,30,0.0227801,0.0807293,0.00981501,hisa_g2_m09181_a0506_tun,,,
+real,tunnel,nearest,pressure part from field,interior,CD,30,0.00274723,0.0155367,-0.000288127,hisa_g2_m09262_a0408_tun,,,
+real,tunnel,nearest,pressure part from field,interior,CMy,30,0.0188112,0.0711674,-0.00819212,hisa_g2_m09181_a0506_tun,,,
+real,tunnel,linear,direct,all,CL,30,0.00388591,0.0304763,-0.00139574,hisa_g2_m08868_a0607_tun,27,29,29
+real,tunnel,linear,direct,all,CD,30,0.00176797,0.0113301,0.0017364,hisa_g2_m08840_a0003_tun,22,29,30
+real,tunnel,linear,direct,all,CMy,30,0.00426791,0.0332708,0.00138451,hisa_g2_m08868_a0607_tun,26,29,30
+real,tunnel,linear,direct,interior,CL,30,0.00388591,0.0304763,-0.00139574,hisa_g2_m08868_a0607_tun,27,29,29
+real,tunnel,linear,direct,interior,CD,30,0.00176797,0.0113301,0.0017364,hisa_g2_m08840_a0003_tun,22,29,30
+real,tunnel,linear,direct,interior,CMy,30,0.00426791,0.0332708,0.00138451,hisa_g2_m08868_a0607_tun,26,29,30
+real,tunnel,linear,pressure part from field,all,CL,30,0.00387775,0.0304507,-0.00135482,hisa_g2_m08868_a0607_tun,,,
+real,tunnel,linear,pressure part from field,all,CD,30,0.0014145,0.011214,0.00116491,hisa_g2_m08840_a0003_tun,,,
+real,tunnel,linear,pressure part from field,all,CMy,30,0.00426711,0.0332568,0.00138282,hisa_g2_m08868_a0607_tun,,,
+real,tunnel,linear,pressure part from field,interior,CL,30,0.00387775,0.0304507,-0.00135482,hisa_g2_m08868_a0607_tun,,,
+real,tunnel,linear,pressure part from field,interior,CD,30,0.0014145,0.011214,0.00116491,hisa_g2_m08840_a0003_tun,,,
+real,tunnel,linear,pressure part from field,interior,CMy,30,0.00426711,0.0332568,0.00138282,hisa_g2_m08868_a0607_tun,,,
+real,tunnel,idw,direct,all,CL,30,0.0170523,0.055101,0.00570821,hisa_g2_m07003_a0108_tun,24,30,30
+real,tunnel,idw,direct,all,CD,30,0.0023578,0.0127665,-9.25958e-05,hisa_g2_m09262_a0408_tun,24,29,30
+real,tunnel,idw,direct,all,CMy,30,0.0141645,0.0447248,-0.00508876,hisa_g2_m09181_a0506_tun,21,29,30
+real,tunnel,idw,direct,interior,CL,30,0.0170523,0.055101,0.00570821,hisa_g2_m07003_a0108_tun,24,30,30
+real,tunnel,idw,direct,interior,CD,30,0.0023578,0.0127665,-9.25958e-05,hisa_g2_m09262_a0408_tun,24,29,30
+real,tunnel,idw,direct,interior,CMy,30,0.0141645,0.0447248,-0.00508876,hisa_g2_m09181_a0506_tun,21,29,30
+real,tunnel,idw,pressure part from field,all,CL,30,0.0177671,0.0548508,0.00640795,hisa_g2_m09181_a0506_tun,,,
+real,tunnel,idw,pressure part from field,all,CD,30,0.00163237,0.0118894,-0.000591596,hisa_g2_m09262_a0408_tun,,,
+real,tunnel,idw,pressure part from field,all,CMy,30,0.014566,0.0469988,-0.00552734,hisa_g2_m09208_a0107_tun,,,
+real,tunnel,idw,pressure part from field,interior,CL,30,0.0177671,0.0548508,0.00640795,hisa_g2_m09181_a0506_tun,,,
+real,tunnel,idw,pressure part from field,interior,CD,30,0.00163237,0.0118894,-0.000591596,hisa_g2_m09262_a0408_tun,,,
+real,tunnel,idw,pressure part from field,interior,CMy,30,0.014566,0.0469988,-0.00552734,hisa_g2_m09208_a0107_tun,,,
+real,tunnel,tps,direct,all,CL,30,0.00353287,0.0211722,0.00249251,hisa_g2_m09262_a0408_tun,24,30,30
+real,tunnel,tps,direct,all,CD,30,0.000595897,0.00333665,0.0003572,hisa_g2_m08840_a0003_tun,24,29,29
+real,tunnel,tps,direct,all,CMy,30,0.00399968,0.0242142,-0.00297074,hisa_g2_m09262_a0408_tun,22,30,30
+real,tunnel,tps,direct,interior,CL,30,0.00353287,0.0211722,0.00249251,hisa_g2_m09262_a0408_tun,24,30,30
+real,tunnel,tps,direct,interior,CD,30,0.000595897,0.00333665,0.0003572,hisa_g2_m08840_a0003_tun,24,29,29
+real,tunnel,tps,direct,interior,CMy,30,0.00399968,0.0242142,-0.00297074,hisa_g2_m09262_a0408_tun,22,30,30
+real,tunnel,tps,pressure part from field,all,CL,30,0.0035274,0.0212502,0.0024918,hisa_g2_m09262_a0408_tun,,,
+real,tunnel,tps,pressure part from field,all,CD,30,0.000556186,0.00341191,0.00023883,hisa_g2_m08840_a0003_tun,,,
+real,tunnel,tps,pressure part from field,all,CMy,30,0.00399936,0.0242068,-0.00297064,hisa_g2_m09262_a0408_tun,,,
+real,tunnel,tps,pressure part from field,interior,CL,30,0.0035274,0.0212502,0.0024918,hisa_g2_m09262_a0408_tun,,,
+real,tunnel,tps,pressure part from field,interior,CD,30,0.000556186,0.00341191,0.00023883,hisa_g2_m08840_a0003_tun,,,
+real,tunnel,tps,pressure part from field,interior,CMy,30,0.00399936,0.0242068,-0.00297064,hisa_g2_m09262_a0408_tun,,,
+real,tunnel,podgp,direct,all,CL,30,0.00314847,0.00991241,0.00111589,hisa_g2_m09181_a0506_tun,19,29,30
+real,tunnel,podgp,direct,all,CD,30,0.000435142,0.00214007,0.000224482,hisa_g2_m09181_a0506_tun,21,23,24
+real,tunnel,podgp,direct,all,CMy,30,0.00368435,0.0211043,-0.0015581,hisa_g2_m08868_a0607_tun,19,27,29
+real,tunnel,podgp,direct,interior,CL,30,0.00314847,0.00991241,0.00111589,hisa_g2_m09181_a0506_tun,19,29,30
+real,tunnel,podgp,direct,interior,CD,30,0.000435142,0.00214007,0.000224482,hisa_g2_m09181_a0506_tun,21,23,24
+real,tunnel,podgp,direct,interior,CMy,30,0.00368435,0.0211043,-0.0015581,hisa_g2_m08868_a0607_tun,19,27,29
+real,tunnel,podgp,pressure part from field,all,CL,30,0.0073958,0.0233733,0.00233418,hisa_g2_m09262_a0408_tun,,,
+real,tunnel,podgp,pressure part from field,all,CD,30,0.00105357,0.00420891,0.000497945,hisa_g2_m09181_a0506_tun,,,
+real,tunnel,podgp,pressure part from field,all,CMy,30,0.00800983,0.0228456,-0.00279219,hisa_g2_m08840_a0003_tun,,,
+real,tunnel,podgp,pressure part from field,interior,CL,30,0.0073958,0.0233733,0.00233418,hisa_g2_m09262_a0408_tun,,,
+real,tunnel,podgp,pressure part from field,interior,CD,30,0.00105357,0.00420891,0.000497945,hisa_g2_m09181_a0506_tun,,,
+real,tunnel,podgp,pressure part from field,interior,CMy,30,0.00800983,0.0228456,-0.00279219,hisa_g2_m08840_a0003_tun,,,
+real,tunnel,nfield,direct,all,CL,30,0.00314847,0.00991241,0.00111589,hisa_g2_m09181_a0506_tun,19,29,30
+real,tunnel,nfield,direct,all,CD,30,0.000435142,0.00214007,0.000224482,hisa_g2_m09181_a0506_tun,21,23,24
+real,tunnel,nfield,direct,all,CMy,30,0.00368435,0.0211043,-0.0015581,hisa_g2_m08868_a0607_tun,19,27,29
+real,tunnel,nfield,direct,interior,CL,30,0.00314847,0.00991241,0.00111589,hisa_g2_m09181_a0506_tun,19,29,30
+real,tunnel,nfield,direct,interior,CD,30,0.000435142,0.00214007,0.000224482,hisa_g2_m09181_a0506_tun,21,23,24
+real,tunnel,nfield,direct,interior,CMy,30,0.00368435,0.0211043,-0.0015581,hisa_g2_m08868_a0607_tun,19,27,29
+real,tunnel,nfield,pressure part from field,all,CL,30,0.00228195,0.0114716,0.000355108,hisa_g2_m09181_a0506_tun,,,
+real,tunnel,nfield,pressure part from field,all,CD,30,0.000358345,0.00209898,0.000177993,hisa_g2_m09181_a0506_tun,,,
+real,tunnel,nfield,pressure part from field,all,CMy,30,0.00230233,0.0110904,-0.00033901,hisa_g2_m09181_a0506_tun,,,
+real,tunnel,nfield,pressure part from field,interior,CL,30,0.00228195,0.0114716,0.000355108,hisa_g2_m09181_a0506_tun,,,
+real,tunnel,nfield,pressure part from field,interior,CD,30,0.000358345,0.00209898,0.000177993,hisa_g2_m09181_a0506_tun,,,
+real,tunnel,nfield,pressure part from field,interior,CMy,30,0.00230233,0.0110904,-0.00033901,hisa_g2_m09181_a0506_tun,,,
+real,hidden,nearest,direct,all,CL,10,0.0294872,,,,6,10,10
+real,hidden,nearest,direct,all,CD,10,0.00543717,,,,5,7,7
+real,hidden,nearest,direct,all,CMy,10,0.0260374,,,,6,9,10
+real,hidden,nearest,direct,interior,CL,8,0.0292043,,,,5,8,8
+real,hidden,nearest,direct,interior,CD,8,0.00495499,,,,4,6,6
+real,hidden,nearest,direct,interior,CMy,8,0.0237213,,,,5,8,8
+real,hidden,nearest,direct,edge,CL,2,0.0306186,,,,1,2,2
+real,hidden,nearest,direct,edge,CD,2,0.00736586,,,,1,1,1
+real,hidden,nearest,direct,edge,CMy,2,0.0353019,,,,1,1,2
+real,hidden,linear,direct,all,CL,10,0.00446465,,,,8,10,10
+real,hidden,linear,direct,all,CD,10,0.00121279,,,,8,10,10
+real,hidden,linear,direct,all,CMy,10,0.00544888,,,,8,10,10
+real,hidden,linear,direct,interior,CL,8,0.00296528,,,,7,8,8
+real,hidden,linear,direct,interior,CD,8,0.00143679,,,,6,8,8
+real,hidden,linear,direct,interior,CMy,8,0.00329637,,,,7,8,8
+real,hidden,linear,direct,edge,CL,2,0.0104621,,,,1,2,2
+real,hidden,linear,direct,edge,CD,2,0.000316774,,,,2,2,2
+real,hidden,linear,direct,edge,CMy,2,0.0140589,,,,1,2,2
+real,hidden,idw,direct,all,CL,10,0.0163263,,,,8,10,10
+real,hidden,idw,direct,all,CD,10,0.00345078,,,,7,9,10
+real,hidden,idw,direct,all,CMy,10,0.0159443,,,,9,9,10
+real,hidden,idw,direct,interior,CL,8,0.0138562,,,,7,8,8
+real,hidden,idw,direct,interior,CD,8,0.00253492,,,,6,8,8
+real,hidden,idw,direct,interior,CMy,8,0.0117013,,,,8,8,8
+real,hidden,idw,direct,edge,CL,2,0.0262068,,,,1,2,2
+real,hidden,idw,direct,edge,CD,2,0.00711424,,,,1,1,2
+real,hidden,idw,direct,edge,CMy,2,0.0329161,,,,1,1,2
+real,hidden,tps,direct,all,CL,10,0.00564745,,,,6,10,10
+real,hidden,tps,direct,all,CD,10,0.00108097,,,,6,9,9
+real,hidden,tps,direct,all,CMy,10,0.00576333,,,,6,10,10
+real,hidden,tps,direct,interior,CL,8,0.0053283,,,,5,8,8
+real,hidden,tps,direct,interior,CD,8,0.000904117,,,,5,8,8
+real,hidden,tps,direct,interior,CMy,8,0.00427098,,,,5,8,8
+real,hidden,tps,direct,edge,CL,2,0.00692404,,,,1,2,2
+real,hidden,tps,direct,edge,CD,2,0.00178837,,,,1,1,1
+real,hidden,tps,direct,edge,CMy,2,0.0117327,,,,1,2,2
+real,hidden,podgp,direct,all,CL,10,0.00493842,,,,6,9,10
+real,hidden,podgp,direct,all,CD,10,0.000654288,,,,7,8,8
+real,hidden,podgp,direct,all,CMy,10,0.00399928,,,,5,9,9
+real,hidden,podgp,direct,interior,CL,8,0.0060224,,,,4,7,8
+real,hidden,podgp,direct,interior,CD,8,0.000687831,,,,6,6,6
+real,hidden,podgp,direct,interior,CMy,8,0.00479679,,,,3,7,7
+real,hidden,podgp,direct,edge,CL,2,0.000602501,,,,2,2,2
+real,hidden,podgp,direct,edge,CD,2,0.000520115,,,,1,2,2
+real,hidden,podgp,direct,edge,CMy,2,0.000809217,,,,2,2,2
+real,hidden,nfield,direct,all,CL,10,0.00493842,,,,6,9,10
+real,hidden,nfield,direct,all,CD,10,0.000654288,,,,7,8,8
+real,hidden,nfield,direct,all,CMy,10,0.00399928,,,,5,9,9
+real,hidden,nfield,direct,interior,CL,8,0.0060224,,,,4,7,8
+real,hidden,nfield,direct,interior,CD,8,0.000687831,,,,6,6,6
+real,hidden,nfield,direct,interior,CMy,8,0.00479679,,,,3,7,7
+real,hidden,nfield,direct,edge,CL,2,0.000602501,,,,2,2,2
+real,hidden,nfield,direct,edge,CD,2,0.000520115,,,,1,2,2
+real,hidden,nfield,direct,edge,CMy,2,0.000809217,,,,2,2,2

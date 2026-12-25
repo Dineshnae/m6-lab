@@ -1,0 +1,17 @@
+{
+  "canary": "M6LAB-BENCH-CANARY 7c1e4b9a-52d3-4f0e-9a6b-3d8f21c5e7a4",
+  "version": "1.0.1",
+  "files": {
+    "__init__.py": "700968fa168acd410119f4cc8a1b7142fdc562035ab4b17a93f01b6e44d37cce",
+    "cuts.py": "7b8ae2d471d8c05d8ca397187b7442aa4f93799f9e1771873f6d75404db79c0a",
+    "forces.py": "21cd917cf37304faf3d6224e0b22bb9e7d51d1e760ee20a2a197e218c9aac9d0",
+    "gridconv.py": "04963d71c3bf6352f93d201084300b50922264626a4c301ccf501e59190e852a",
+    "history.py": "345b85990141f66e1c469f71ffc6bd777b3176c0036131579a8abe919df93978",
+    "match.py": "69f6902737800406a77e0a136ec20057360cdc2461d70355d4195e59cd74f2fb",
+    "readers.py": "0aa7df118c41c04b504be60dd3d8bcfe502fa550c8915622fe8b5a623905fcbe",
+    "reward.py": "f1a6241d4d88103a89c67a4f7451cea3454899fbf1be86bddd457967ac34ef41",
+    "scoring.py": "c943bda1aac23c1bf7f65fc0ee7d7eab711fe7c2ae1809375766fe98daec0996",
+    "shock.py": "f168c4d260cdf42b1f83d3952f0d306651dd3af05fe1cca5b96379054fde4395"
+  },
+  "sha256": "3577b3aab9f15db2136efc15c5319efdbde0aadeb3855497abbb7d559bf6b9af"
+}

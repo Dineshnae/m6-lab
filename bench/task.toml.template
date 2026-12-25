@@ -1,0 +1,43 @@
+# M6LAB-BENCH-CANARY 7c1e4b9a-52d3-4f0e-9a6b-3d8f21c5e7a4
+# Template for bench/tasks/<task>/task.toml. Replace the values marked EDIT. Checked with Harbor 0.31.0; the facts
+# behind each comment are in bench/HARBOR_NOTES.md. The task card must carry the two warnings of its section 8:
+# stock Harbor's no-network enforcement is untested here, and scores from the Inspect route can be forged.
+schema_version = "1.4"
+# Top level, before any [section]. The verifier container receives this folder at the same path, and /logs/artifacts.
+artifacts = ["/app/output"]
+
+[task]
+name = "m6lab/task-name"                                      # EDIT: org/name, lower case
+description = "One sentence that says what the agent must do." # EDIT
+authors = [{ name = "Author name" }]                          # EDIT
+keywords = ["cfd", "openfoam", "verification-validation"]     # EDIT
+
+[metadata]                                                    # free-form
+domain = "engineering-sciences"
+field = "mechanical-engineering"
+subfield = "computational aerodynamics"
+
+[agent]
+# transonic-wing-cfd 14400.0, cfd-result-audit 2700.0, surrogate-uq 3600.0
+timeout_sec = 14400.0                                         # EDIT
+user = "agent"                                                # without this the agent is root
+
+[environment]                                                 # the agent's container, built from environment/Dockerfile
+build_timeout_sec = 1800.0
+# CPU quota and memory limit. nproc still shows all host cores: state the number of CPUs in instruction.md.
+cpus = 4                                                      # EDIT: 4, 2, 2
+memory_mb = 16384                                             # EDIT: 16384, 4096, 8192
+storage_mb = 20480                                            # recorded only: Docker does not enforce it
+network_mode = "no-network"
+workdir = "/app"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 600.0                                           # EDIT
+
+[verifier.environment]                                        # the grader's container, built from tests/Dockerfile
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "no-network"

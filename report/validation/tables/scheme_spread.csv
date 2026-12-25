@@ -1,0 +1,5 @@
+grid,changed scheme,end of the run,iterations,"CL, change in %","CD, change in counts","CD, change in %","pressure part, counts","friction part, counts"
+G1,limiter wMUSCL,not converged,750.0,1.18904,-18.5581,-8.40387,-19.2234,0.66525
+G1,flux HLLC,converged,700.0,-0.383014,-12.6494,-5.72817,-13.2393,0.589832
+G2,limiter wMUSCL,not converged,350.0,0.692012,-9.6991,-4.99199,-9.97026,0.271116
+G2,flux HLLC,not converged,350.0,-0.297092,-7.25859,-3.7359,-7.58988,0.331252

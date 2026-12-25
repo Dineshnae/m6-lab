@@ -1,0 +1,40 @@
+{
+  "_doc": "Settings of analysis/validation/run.py. Paths are relative to the repository root. The targets are NOT here; they are in m6val/rules.py and docs/plan/validation_plan.md.",
+  "cases": ["data/cases"],
+  "case_table": "campaign/cases.csv",
+  "free_stream": "campaign/far_field.csv",
+  "results": ["campaign/results_m1.csv", "campaign/results_m2.csv", "campaign/results.csv",
+              "analysis/validation/evidence/lane_runs_m1.csv", "analysis/validation/evidence/lane_runs_m2.csv"],
+  "tunnel_table": "data/exp/agard_ar138_m6.csv",
+  "tunnel_table_preliminary": "data/interim/agard_check/prelim.csv",
+  "tunnel_report": "data/exp/agard_transcription_report.json",
+  "recorded_hashes": "docs/plan/plans_recorded.txt",
+  "tunnel_digital": {"2308": "data/raw/exp_nasa_tmr/case_2308.dat", "2565": "data/raw/exp_nasa_tmr/case_2565.dat"},
+  "nasa_dir": "data/raw/ref_tmr_om6",
+  "grids_dir": "data/grids",
+  "flat_plate": ["cfd/verification/flatplate/results.json", "cfd/verification/results.json"],
+  "evidence": {
+    "_doc": "Facts that no case record holds, collected on the machines by analysis/validation/evidence/collect.sh. Each entry: file, what it is.",
+    "frozen_setup": ["analysis/validation/evidence/frozen_setup.json", "frozen set-up of the solvers"],
+    "plate_schemes": ["analysis/validation/evidence/flat_plate_schemes.json", "scheme files of the flat-plate runs"],
+    "limiter_spread": ["analysis/validation/evidence/limiter_spread.json", "SU2 with two limiters on G1 and G2"],
+    "boundary_layer": ["analysis/validation/evidence/boundary_layer.json", "place where the boundary layer becomes turbulent"],
+    "runs_before_plan": ["analysis/validation/evidence/runs_before_plan.json", "runs of the wing from shipped examples"]
+  },
+  "campaign_plan": "campaign/PLAN.md",
+  "scheme_spread": "cfd/hisa/scheme_sensitivity.csv",
+  "scenario_runs_outside_the_table": {
+    "_doc": "Scenario runs of block S in campaign/PLAN.md that the case table cannot hold, because it lists runs of the HiSA lanes only. Same columns as the table.",
+    "su2_g2_m08372_a0606_scn": {"block": "S", "solver": "su2", "grid": "g2", "mach": "0.8372", "alpha_deg": "6.06", "re": "1.171e+07", "re_length": "mac", "t_inf": "300", "tag": "scn", "start": "cold", "start_from": "", "make_args": "", "visibility": "public"},
+    "su2_g2_m08372_a0606_scn_sst": {"block": "S", "solver": "su2", "grid": "g2", "mach": "0.8372", "alpha_deg": "6.06", "re": "1.171e+07", "re_length": "mac", "t_inf": "300", "tag": "scn_sst", "start": "cold", "start_from": "", "make_args": "", "visibility": "public"},
+    "su2_g2_m08395_a0306_scn_sst": {"block": "S", "solver": "su2", "grid": "g2", "mach": "0.8395", "alpha_deg": "3.06", "re": "1.172e+07", "re_length": "mac", "t_inf": "300", "tag": "scn_sst", "start": "cold", "start_from": "", "make_args": "", "visibility": "public"}
+  },
+  "versions": "env/VM_VERSIONS.md",
+  "report_json": "app/data/report.json",
+  "report_schema": "app/REPORT_SCHEMA.md",
+  "admit_development_cases": {
+    "_doc": "Runs whose id has an extra suffix count only if they are listed here with a reason. If such a record lies in the folder of its case (the name without the suffix), it is the record of that case.",
+    "hisa_g2_m08400_a0306_nasa_early": "an early run whose settings are those frozen later; made a result by campaign/PLAN.md, amendment of 2026-12-23, 19:17 IST",
+    "hisa_g3_m08400_a0306_nasa_early": "an early run whose settings are those frozen later; made a result by campaign/PLAN.md, amendment of 2026-12-23, 19:17 IST"
+  }
+}

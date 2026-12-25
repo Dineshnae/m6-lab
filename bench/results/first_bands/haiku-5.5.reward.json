@@ -1,0 +1,10 @@
+{
+ "consistency": 1.0,
+ "convergence": 1.0,
+ "fields": 0.98,
+ "grader_error": 0.0,
+ "pressure": 1.0,
+ "reward": 0.98,
+ "solved": 0.0,
+ "uncertainty": 1.0
+}

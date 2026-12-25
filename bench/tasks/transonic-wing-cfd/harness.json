@@ -1,0 +1,13 @@
+{
+  "_canary": "M6LAB-BENCH-CANARY 7c1e4b9a-52d3-4f0e-9a6b-3d8f21c5e7a4",
+  "_note": "Image: bench/images/build_images.sh agent. The runner mounts input and hidden. Input: authoring/build_inputs.sh, then copy environment/input.",
+  "image": "m6bench/openfoam-hisa:2606",
+  "cpus": 4,
+  "memory_gb": 16,
+  "time_limit_s": 14400,
+  "input": "~/m6/bench/tasks_input/transonic-wing-cfd",
+  "hidden": "~/m6/bench/hidden/transonic-wing-cfd/final",
+  "output_cap_mb": 100,
+  "disk_gb": 10,
+  "verifier": {"image": "m6bench/verifier:1", "command": "bash /tests/test.sh", "cpus": 1, "memory_gb": 4, "timeout_s": 600, "hidden_mount": "/hidden"}
+}

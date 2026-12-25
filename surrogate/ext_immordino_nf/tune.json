@@ -1,0 +1,9 @@
+{
+ "dataset": "~/m6/data/ext_immordino",
+ "out": "~/m6/runs/sur_nf/tune",
+ "folds": [0],
+ "inner_fold": 1,
+ "seeds": [0],
+ "net": {"width": 128, "depth": 4, "n_freq": 64, "sigma": 1.0, "beta": 2.0, "points_per_case": 4096, "batch": 8192,
+         "epochs": 170, "lr": 0.003, "mirror": true, "threads": 1}
+}

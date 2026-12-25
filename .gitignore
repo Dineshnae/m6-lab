@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+env/vm*.env
+bench/hidden/
+bench/results/trials/
+bench/tasks/*/environment/input/
+bench/tasks/*/tests/hidden/
+data/raw/
+data/interim/
+.built_by_make_release

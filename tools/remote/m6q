@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+# Job queue on the CFD machine (wraps task-spooler, "tsp"). Installed to ~/m6/bin/m6q by tools/vm.
+# The queue has 8 slots, one per core, so the machine is never oversubscribed.
+# A job that asks for N cores is queued as N one-slot entries: N-1 "holders" and then the job itself. Entries start in
+# queue order as soon as one slot is free, so a many-core job collects its cores one by one and small jobs cannot keep
+# overtaking it. The job starts when it holds all N cores; its holders end when it ends.
+#   m6q submit <name> <cores>   job script on stdin; refused while a job of that name is queued or running
+#   m6q state <name>            QUEUED, RUNNING or FINISHED exit=<code>
+#   m6q list [all]              running and queued jobs, then the last finished ones (all: every job)
+#   m6q kill <name>             remove a queued job or stop a running one
+#   m6q first <name>            move a queued job to the front of the queue
+set -euo pipefail
+J="$HOME/m6/jobs"; L="$HOME/m6/logs"; mkdir -p "$J" "$L"
+cmd="${1:-}"; [ $# -gt 0 ] && shift
+
+qstate() {  # state of the newest queue entry labelled $1: queued, running, finished or empty
+  tsp -l | awk -v n="[$1]" 'index($0, n) { s = $2 } END { print s }'
+}
+lock() { exec 9>"$HOME/m6/.m6q.lock"; flock -w 60 9 || { echo "queue is locked" >&2; exit 1; }; }  # one queue change at a time
+holders_of() { [ -f "$L/$1.holders" ] && cat "$L/$1.holders" || true; }
+release_holders() {  # running holders see the release file, queued ones are removed
+  local h
+  touch "$L/$1.release"
+  for h in $(holders_of "$1"); do
+    if [ "$(tsp -s "$h" 2>/dev/null || true)" = queued ]; then tsp -r "$h" 2>/dev/null || true; fi
+  done
+}
+to_front() {  # job $1 with its queued holders in front of it, keeping their order
+  local h
+  tsp -u "$(cat "$L/$1.tsp")" 9>&-
+  for h in $(holders_of "$1" | tac); do
+    if [ "$(tsp -s "$h" 2>/dev/null || true)" = queued ]; then tsp -u "$h" 9>&-; fi
+  done
+}
+
+case "$cmd" in
+  submit)
+    name="$1"; n="$2"
+    case "$n" in ''|*[!0-9]*) echo "cores must be a whole number" >&2; exit 2;; esac
+    { [ "$n" -ge 1 ] && [ "$n" -le 8 ]; } || { echo "cores must be 1 to 8" >&2; exit 2; }
+    body="$(cat)"
+    lock
+    case "$(qstate "$name")" in queued|running) echo "a job named $name is still queued or running" >&2; exit 1;; esac
+    printf '%s\n' "$body" > "$J/$name.sh"; chmod +x "$J/$name.sh"
+    rm -f "$L/$name.done" "$L/$name.pid" "$L/$name.log" "$L/$name.tsp" "$L/$name.release" "$L/$name.holders"
+    : > "$L/$name.holders"
+    i=1
+    while [ "$i" -lt "$n" ]; do
+      # (no -n here: with it tsp does not print the entry id.) A holder keeps one slot until its job has ended (release file) or is no longer queued or running.
+      hid=$(tsp -N 1 -L "$name.h$i" bash -c "t=0; while [ ! -f '$L/$name.release' ]; do sleep 2; t=\$((t+2)); if [ -s '$L/$name.tsp' ]; then s=\$(tsp -s \$(cat '$L/$name.tsp') 2>/dev/null || echo gone); case \$s in queued|running) ;; *) break;; esac; elif [ \$t -gt 60 ]; then break; fi; done" 9>&-)
+      [ -n "$hid" ] || { echo "no id from tsp for a holder of $name" >&2; exit 1; }
+      echo "$hid" >> "$L/$name.holders"
+      i=$((i+1))
+    done
+    id=$(tsp -N 1 -L "$name" setsid --wait bash -lc "echo \$\$ > '$L/$name.pid'; bash '$J/$name.sh' > '$L/$name.log' 2>&1; rc=\$?; echo \"[job $name exit \$rc]\" >> '$L/$name.log'; echo \$rc > '$L/$name.done'; touch '$L/$name.release'" 9>&-)
+    echo "$id" > "$L/$name.tsp"
+    echo "queued $name (queue id $id, $n cores)"
+    ;;
+  state)
+    name="$1"
+    if [ -f "$L/$name.done" ]; then echo "FINISHED exit=$(cat "$L/$name.done")"
+    else
+      s="$(qstate "$name")"
+      if [ "$s" = queued ] || [ "$s" = running ]; then echo "$s" | tr '[:lower:]' '[:upper:]'
+      elif [ -f "$L/$name.pid" ] && kill -0 "$(cat "$L/$name.pid")" 2>/dev/null; then echo RUNNING
+      else echo "NOT RUNNING (no exit record)"; fi
+    fi
+    ;;
+  list)
+    all="${1:-}"
+    tsp -l | awk -v all="$all" 'NR==1{print "queue " $NF; next} { if (match($0,/\[[^]]+\]/)) nm=substr($0,RSTART+1,RLENGTH-2); else nm="?"; st=$2; if (match(nm,/\.h[0-9]+$/)) { if (st=="running") held[substr(nm,1,RSTART-1)]++; next } if (st=="finished") fin[++nf]=sprintf("%-4s %-9s exit=%-3s %s", $1, st, $4, nm); else { ord[++no]=nm; txt[nm]=sprintf("%-4s %-9s %s", $1, st, nm); sta[nm]=st } } END { for (i=1;i<=no;i++) { k=ord[i]; c=held[k]+0; printf "%s%s\n", txt[k], (sta[k]=="queued" && c>0) ? "  (holds " c " cores, waiting for more)" : ((sta[k]=="running") ? "  (" c+1 " cores)" : "") } s=(all=="all")?1:(nf>8?nf-7:1); if (s>1) printf "(%d earlier finished jobs hidden: m6q list all)\n", s-1; for (i=s;i<=nf;i++) print fin[i] }'
+    ;;
+  kill)
+    name="$1"; lock
+    s="$(qstate "$name")"
+    if [ "$s" = queued ]; then tsp -r "$(cat "$L/$name.tsp")"; echo "removed queued job $name"
+    elif [ ! -f "$L/$name.done" ] && [ -f "$L/$name.pid" ] && kill -0 "$(cat "$L/$name.pid")" 2>/dev/null; then
+      pkill -TERM -s "$(cat "$L/$name.pid")" 2>/dev/null || kill "$(cat "$L/$name.pid")" 2>/dev/null || true; echo "killed $name"
+    else echo "no such job"; fi
+    release_holders "$name"
+    ;;
+  first)
+    name="$1"; lock
+    [ "$(qstate "$name")" = queued ] || { echo "$name is not queued"; exit 1; }
+    to_front "$name"
+    # A job that already holds some cores must get the rest before anybody else, or both would wait for ever.
+    for f in "$L"/*.holders; do
+      o="$(basename "$f" .holders)"; [ "$o" != "$name" ] || continue
+      [ -s "$f" ] && [ "$(qstate "$o")" = queued ] || continue
+      for h in $(cat "$f"); do
+        if [ "$(tsp -s "$h" 2>/dev/null || true)" = running ]; then to_front "$o"; break; fi
+      done
+    done
+    echo "moved $name to the front"
+    ;;
+  *) sed -n '2,12p' "${BASH_SOURCE[0]}"; exit 2 ;;
+esac

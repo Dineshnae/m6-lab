@@ -1,0 +1,301 @@
+{
+ "grid_id": "g3",
+ "family": "NASA TMR hcf_wing v5p0, igrid_type 5",
+ "units": "metres unless a key says otherwise",
+ "c_root_m": 0.810491484086,
+ "cells": 958320,
+ "points": 965713,
+ "internal_faces": 2850276,
+ "wing_faces": 7260,
+ "patches": {
+  "wing": {
+   "type": "wall",
+   "n": 7260,
+   "start": 2850276
+  },
+  "symmetry": {
+   "type": "symmetry",
+   "n": 17424,
+   "start": 2857536
+  },
+  "farfield": {
+   "type": "patch",
+   "n": 7260,
+   "start": 2874960
+  }
+ },
+ "first_cell_height_m": 1.686923391561667e-06,
+ "first_node_height_root_chords": 2.0813585641359684e-06,
+ "y_plus_estimate_nasa_condition": {
+  "first_node": 1.0664290000001735,
+  "cell_centre": 0.5332145000000867,
+  "basis": "flat-plate skin friction 0.026/Re^(1/7), Re 14.6e6, as in the generator"
+ },
+ "wall_normal_growth": {
+  "median": 1.125584187740731,
+  "p99": 1.136992659717342,
+  "max": 1.1475412394615543,
+  "min": 1.0172470429250622
+ },
+ "lines_root_chord_units": {
+  "cells": 958320,
+  "points": 965713,
+  "prisms": 17424,
+  "hexes": 940896,
+  "wing_faces": 7260,
+  "wing_points": 7261,
+  "faces_around_section": 132,
+  "faces_along_span_incl_tip": 55,
+  "nre": 132,
+  "cell_count_formula_ok": true,
+  "first_height": {
+   "min": 2.0813585629921266e-06,
+   "median": 2.0813585641359684e-06,
+   "max": 2.0813585651109482e-06
+  },
+  "first_node_y_plus_flat_plate": 1.0664290000001735,
+  "lines_with_lifted_first_node": 34,
+  "lifted_first_height_max": 4.162717128997073e-06,
+  "growth_in_bl": {
+   "median": 1.125584187740731,
+   "p99": 1.136992659717342,
+   "max": 1.1475412394615543,
+   "min": 1.0172470429250622
+  },
+  "growth_outside_bl": {
+   "median": 1.1256003933042673,
+   "max": 1.1289989807351093
+  },
+  "growth_first_two_cells_lifted_lines": 0.5626458159172442,
+  "cells_in_bl_at_x1": 57.0,
+  "farfield_distance": {
+   "min": 99.99999999999996,
+   "max": 100.00000000000004
+  },
+  "section_upper": {
+   "points": 67,
+   "first_at_le": 0.003864311161139243,
+   "last_at_te": 0.00048599210189045693,
+   "near_x25": 0.021512671365099933,
+   "near_x50": 0.02576002863346997,
+   "near_x75": 0.021587269434841096,
+   "max": 0.02576454336441381,
+   "x": [
+    -4.440892098500626e-16,
+    0.0004820269113727793,
+    0.001928526011719278,
+    0.004340731054099434,
+    0.007720627146061421,
+    0.01207084405950748,
+    0.01739450698205042,
+    0.0236950449550386,
+    0.030975957492967,
+    0.03924054025768253,
+    0.04849157119040048,
+    0.05873095920152382,
+    0.06995935839189399,
+    0.08217575182942333,
+    0.0953770101205631,
+    0.1095574313715361,
+    0.1247082705888423,
+    0.1408172680644506,
+    0.1578681877533253,
+    0.1758403779884273,
+    0.1947083679866614,
+    0.2144415143656681,
+    0.2350037122015945,
+    0.25635318490515,
+    0.2784423662883421,
+    0.3012178865770622,
+    0.3246206717746082,
+    0.3485861627261962,
+    0.3730446565569189,
+    0.3979217689936122,
+    0.4231390116245682,
+    0.4486144736318193,
+    0.4742635932071425,
+    0.4999999999999998,
+    0.5257364067928572,
+    0.5513855263681807,
+    0.5768609883754314,
+    0.6020782310063875,
+    0.6269553434430812,
+    0.6514138372738034,
+    0.6753793282253914,
+    0.6987821134229378,
+    0.7215576337116576,
+    0.7436468150948496,
+    0.7649962877984056,
+    0.785558485634332,
+    0.8052916320133383,
+    0.8241596220115722,
+    0.8421318122466743,
+    0.8591827319355492,
+    0.8752917294111571,
+    0.8904425686284636,
+    0.9046229898794366,
+    0.9178242481705763,
+    0.9300406416081057,
+    0.9412690407984756,
+    0.951508428809599,
+    0.960759459742317,
+    0.9690240425070324,
+    0.976304955044961,
+    0.9826054930179491,
+    0.9879291559404921,
+    0.9922793728539382,
+    0.9956592689459002,
+    0.9980714739882803,
+    0.9995179730886267,
+    0.9999999999999998
+   ]
+  },
+  "span": {
+   "root_dy": 0.142204992,
+   "tip_dy": 0.006386838000000061,
+   "max_dy": 0.142204992,
+   "y": [
+    -0.0,
+    0.142204992,
+    0.271267898,
+    0.388403262,
+    0.494713387,
+    0.591198704,
+    0.678767186,
+    0.758242896,
+    0.830373739,
+    0.895838503,
+    0.955253244,
+    1.009177082,
+    1.058117469,
+    1.102534957,
+    1.142847536,
+    1.179434568,
+    1.212640355,
+    1.24277738,
+    1.270129246,
+    1.294953349,
+    1.317483296,
+    1.337931104,
+    1.356489197,
+    1.373332216,
+    1.388618663,
+    1.40249239,
+    1.415083955,
+    1.426511853,
+    1.436883624,
+    1.446296872,
+    1.454840181,
+    1.462593948,
+    1.469631138,
+    1.476017976
+   ],
+   "tip_y": 1.502678078407785
+  }
+ },
+ "surface_checks": {
+  "projected_area_upper_m2": 0.757500689022746,
+  "projected_area_lower_m2": 0.757500689022746,
+  "projected_area_upper_incl_tip_m2": 0.7643816076611735,
+  "projected_area_lower_incl_tip_m2": 0.7643816076611735,
+  "reference_area_m2": 0.7575006890227487,
+  "vector_area_m2": [
+   2.168404344971009e-19,
+   0.044906444566112765,
+   -1.6601845766184287e-18
+  ],
+  "root_section_area_m2": 0.04490644456611269,
+  "wetted_area_m2": 1.5664385128264717,
+  "wall_cells_on_fluid_side": 7260,
+  "wing_faces": 7260,
+  "wall_distance_of_cell_centre_m": {
+   "min": 3.743560563538768e-07,
+   "median": 8.429509824388464e-07,
+   "max": 8.434597707797394e-07
+  },
+  "root_le_x": -3.5993052275795635e-16,
+  "root_te_x": 0.8104914840859998,
+  "tip_y": 1.2179077858722243
+ },
+ "checkmesh": {
+  "max_non_orthogonality_deg": 83.11406531474422,
+  "mean_non_orthogonality_deg": 31.94230394940092,
+  "faces_over_70_deg": 193096,
+  "max_skewness": 3.500786498488552,
+  "highly_skew_faces": 0,
+  "max_aspect_ratio": 2299.399431762939,
+  "min_volume_m3": 2.560383763047031e-14,
+  "negative_volumes": false,
+  "wrongly_oriented_faces": false,
+  "checks_failed": 5,
+  "flagged": [
+   "***High aspect ratio cells found, Max aspect ratio: 2299.399431762939, number of cells 278",
+   "*Number of severely non-orthogonal (> 70 degrees) faces: 193096.",
+   "***Error in face tets: 9370 faces with low quality or negative volume decomposition tets.",
+   "*Edges too small, min/max edge length = 1.686923390462506e-06 9.036942316269577, number too small: 320588",
+   "***Cells with small determinant (< 0.001) found, number of cells: 360352",
+   "***Concave cells (using face planes) found, number of cells: 18",
+   "***Faces with small interpolation weight (< 0.05) found, number of faces: 278"
+  ],
+  "acceptable": true
+ },
+ "generator_inputs": {
+  "target_reynolds_number": "14.6e6",
+  "target_y_plus": "1.066429",
+  "igrid_type": "5",
+  "airfoil_type": "0",
+  "airfoil_data_file": "\"om6_wing_section_sharp.dat\"",
+  "tr": "0.5625159852668158",
+  "beta": "29.9990",
+  "R_outer": "100",
+  "nnodes_cylinder_input": "33",
+  "b": "1.476017976219800",
+  "nr_gs": "22",
+  "nre": "132",
+  "wing_side": "2",
+  "root_le_x": "0.0",
+  "stretching_tanh_towards_lete": "1.0",
+  "stretching_towards_tip": "3.2",
+  "lifting_factor_node_te": "2.0",
+  "stretching_2nd_te": "8.0",
+  "bl_height_factor": "2.919",
+  "stretching_factor_radial_outer": "13.128830",
+  "generate_ugrid_file": "F",
+  "generate_p3d_ufmt_file": "F",
+  "generate_su2grid_file": "T",
+  "generate_k_file": "F",
+  "generate_line_file_nc": "F",
+  "generate_line_file_cc": "F",
+  "generate_tec_file_b": "F",
+  "generate_tec_file_v": "F",
+  "check_negative_elm_vol": "T",
+  "check_non_planarity": "T"
+ },
+ "sha256": {
+  "polyMesh_points": "58a594865660954b4eaf077e1bd551381395ab0f99e4f69e165efdec7b052b1e",
+  "polyMesh_faces": "7b3e395ddb35ebb8c764b4a336029c4aa67c8173a45f24bd0aff1d36f33e0e6f",
+  "polyMesh_owner": "5d52525c7c06c4f7ddf9333efd3eab20fe0e7a9e8025699739165a6c9321cf6f"
+ },
+ "build": {
+  "generate": {
+   "wall_s": 1.48,
+   "peak_rss_mb": 164.1
+  },
+  "measure": {
+   "wall_s": 1.75,
+   "peak_rss_mb": 586.2
+  },
+  "convert": {
+   "wall_s": 7.19,
+   "peak_rss_mb": 3207.9
+  },
+  "renumber": {
+   "wall_s": 1.28,
+   "peak_rss_mb": 484.5
+  },
+  "checkmesh": {
+   "wall_s": 10.69,
+   "peak_rss_mb": 1258.6
+  }
+ }
+}

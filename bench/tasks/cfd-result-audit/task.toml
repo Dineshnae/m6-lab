@@ -1,0 +1,38 @@
+# M6LAB-BENCH-CANARY 7c1e4b9a-52d3-4f0e-9a6b-3d8f21c5e7a4
+# Fields follow bench/task.toml.template. Storage is small on purpose: our runner reserves it for every trial, and the input has 4 MB.
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "m6lab/cfd-result-audit"
+description = "Audit nine finished CFD analyses of a transonic wing: find the unusable ones, name the fault, correct the coefficients."
+authors = [{ name = "Dinesh Natarajan", email = "dn2066671@gmail.com" }]
+keywords = ["cfd", "aerodynamics", "verification-validation", "audit"]
+
+[metadata]
+domain = "engineering-sciences"
+field = "mechanical-engineering"
+subfield = "computational aerodynamics"
+
+[agent]
+timeout_sec = 2700.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 2048
+network_mode = "no-network"
+workdir = "/app"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 120.0
+
+[verifier.environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 1024
+storage_mb = 2048
+network_mode = "no-network"

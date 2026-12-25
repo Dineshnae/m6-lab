@@ -1,0 +1,1 @@
+case_id,split,mach,alpha_deg,re_million,design_order,test,status,iterations,residual_drop_orders,range_CL_pct,range_CD_counts,range_CMy_pct,U_it_CL,U_it_CD,U_it_CMy,start_type,start_from,solver_starts,cfl_max,y_plus_mean,y_plus_max,machine,template_hash,reason

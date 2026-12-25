@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 890" width="1600" height="890" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect width="1600" height="890" fill="#101416"/>
+<text x="60.0" y="70.0" font-size="40" font-weight="700" fill="#eef2f2" text-anchor="start">Where the errors sit</text>
+<text x="60.0" y="134.0" font-size="28" font-weight="700" fill="#eef2f2" text-anchor="start">Simulation against the wind tunnel</text>
+<text x="60.0" y="168.0" font-size="21" font-weight="400" fill="#a3aeb0" text-anchor="start">30 of the 30 tests of AR-138, on the grid of the data set</text>
+<line x1="110" x2="770" y1="671.8" y2="671.8" stroke="#333c3f"/>
+<text x="96.0" y="678.8" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="end">0°</text>
+<line x1="110" x2="770" y1="606.1" y2="606.1" stroke="#333c3f"/>
+<text x="96.0" y="613.1" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="end">1°</text>
+<line x1="110" x2="770" y1="540.3" y2="540.3" stroke="#333c3f"/>
+<text x="96.0" y="547.3" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="end">2°</text>
+<line x1="110" x2="770" y1="474.6" y2="474.6" stroke="#333c3f"/>
+<text x="96.0" y="481.6" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="end">3°</text>
+<line x1="110" x2="770" y1="408.8" y2="408.8" stroke="#333c3f"/>
+<text x="96.0" y="415.8" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="end">4°</text>
+<line x1="110" x2="770" y1="343.1" y2="343.1" stroke="#333c3f"/>
+<text x="96.0" y="350.1" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="end">5°</text>
+<line x1="110" x2="770" y1="277.3" y2="277.3" stroke="#333c3f"/>
+<text x="96.0" y="284.3" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="end">6°</text>
+<line x1="159.8" x2="159.8" y1="228" y2="708" stroke="#333c3f"/>
+<text x="159.8" y="736.0" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="middle">0.70</text>
+<line x1="284.3" x2="284.3" y1="228" y2="708" stroke="#333c3f"/>
+<text x="284.3" y="736.0" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="middle">0.75</text>
+<line x1="408.9" x2="408.9" y1="228" y2="708" stroke="#333c3f"/>
+<text x="408.9" y="736.0" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="middle">0.80</text>
+<line x1="533.4" x2="533.4" y1="228" y2="708" stroke="#333c3f"/>
+<text x="533.4" y="736.0" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="middle">0.85</text>
+<line x1="657.9" x2="657.9" y1="228" y2="708" stroke="#333c3f"/>
+<text x="657.9" y="736.0" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="middle">0.90</text>
+<text x="440.0" y="766.0" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="middle">Mach number</text>
+<text x="60.0" y="214.0" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="start">Angle of attack</text>
+<circle cx="709.5" cy="669.9" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="709.5" cy="669.9" r="13" fill="#f0a164"><title>2296: Mach 0.9207, 0.03°, RMS 0.065</title></circle>
+<circle cx="709.7" cy="601.5" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="709.7" cy="601.5" r="13" fill="#f0a164"><title>2297: Mach 0.9208, 1.07°, RMS 0.079</title></circle>
+<circle cx="702.8" cy="537.0" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="702.8" cy="537.0" r="13" fill="#f0a164"><title>2298: Mach 0.918, 2.05°, RMS 0.086</title></circle>
+<circle cx="705.2" cy="470.0" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="705.2" cy="470.0" r="13" fill="#fbd3b0"><title>2299: Mach 0.919, 3.07°, RMS 0.113</title></circle>
+<text x="729.2" y="477.0" font-size="20" font-weight="600" fill="#eef2f2" text-anchor="start">0.11</text>
+<circle cx="618.1" cy="669.9" r="13" fill="#f0a164"><title>2300: Mach 0.884, 0.03°, RMS 0.070</title></circle>
+<circle cx="616.3" cy="600.8" r="13" fill="#f0a164"><title>2301: Mach 0.8833, 1.08°, RMS 0.073</title></circle>
+<circle cx="608.9" cy="537.0" r="13" fill="#f0a164"><title>2302: Mach 0.8803, 2.05°, RMS 0.070</title></circle>
+<circle cx="610.4" cy="470.6" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="610.4" cy="470.6" r="13" fill="#f0a164"><title>2304: Mach 0.8809, 3.06°, RMS 0.072</title></circle>
+<circle cx="520.3" cy="669.2" r="13" fill="#d4742f"><title>2305: Mach 0.8399, 0.04°, RMS 0.058</title></circle>
+<circle cx="508.0" cy="601.5" r="13" fill="#f0a164"><title>2306: Mach 0.8398, 1.07°, RMS 0.068</title></circle>
+<circle cx="505.0" cy="536.4" r="13" fill="#f0a164"><title>2307: Mach 0.8386, 2.06°, RMS 0.064</title></circle>
+<circle cx="507.2" cy="470.6" r="13" fill="#f0a164"><title>2308: Mach 0.8395, 3.06°, RMS 0.068</title></circle>
+<circle cx="172.2" cy="669.2" r="13" fill="#d4742f"><title>2309: Mach 0.6998, 0.04°, RMS 0.054</title></circle>
+<circle cx="160.6" cy="600.8" r="13" fill="#d4742f"><title>2310: Mach 0.7003, 1.08°, RMS 0.060</title></circle>
+<circle cx="160.1" cy="536.4" r="13" fill="#f0a164"><title>2311: Mach 0.7001, 2.06°, RMS 0.070</title></circle>
+<circle cx="157.3" cy="470.6" r="13" fill="#f0a164"><title>2312: Mach 0.699, 3.06°, RMS 0.080</title></circle>
+<circle cx="162.1" cy="403.6" r="13" fill="#f0a164"><title>2313: Mach 0.7009, 4.08°, RMS 0.075</title></circle>
+<circle cx="489.3" cy="669.9" r="13" fill="#f0a164"><title>2396: Mach 0.8371, 0.03°, RMS 0.063</title></circle>
+<circle cx="164.5" cy="339.1" r="13" fill="#f0a164"><title>2541: Mach 0.7019, 5.06°, RMS 0.081</title></circle>
+<circle cx="152.6" cy="271.4" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="152.6" cy="271.4" r="13" fill="#fbd3b0"><title>2542: Mach 0.6971, 6.09°, RMS 0.142</title></circle>
+<text x="176.6" y="278.4" font-size="20" font-weight="600" fill="#eef2f2" text-anchor="start">0.14</text>
+<circle cx="141.2" cy="667.9" r="13" fill="#d4742f"><title>2551: Mach 0.6977, 0.06°, RMS 0.054</title></circle>
+<circle cx="498.3" cy="403.6" r="13" fill="#f0a164"><title>2563: Mach 0.8359, 4.08°, RMS 0.075</title></circle>
+<circle cx="520.2" cy="339.1" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="520.2" cy="339.1" r="13" fill="#fbd3b0"><title>2564: Mach 0.8447, 5.06°, RMS 0.244</title></circle>
+<text x="496.2" y="346.1" font-size="20" font-weight="600" fill="#eef2f2" text-anchor="end">0.24</text>
+<circle cx="501.5" cy="273.4" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="501.5" cy="273.4" r="13" fill="#fbd3b0"><title>2565: Mach 0.8372, 6.06°, RMS 0.286</title></circle>
+<text x="525.5" y="280.4" font-size="20" font-weight="600" fill="#eef2f2" text-anchor="start">0.29</text>
+<circle cx="723.2" cy="403.6" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="723.2" cy="403.6" r="13" fill="#f0a164"><title>2583: Mach 0.9262, 4.08°, RMS 0.090</title></circle>
+<circle cx="703.0" cy="339.1" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="703.0" cy="339.1" r="13" fill="#f0a164"><title>2584: Mach 0.9181, 5.06°, RMS 0.093</title></circle>
+<circle cx="732.1" cy="272.7" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="732.1" cy="272.7" r="13" fill="#fbd3b0"><title>2585: Mach 0.9298, 6.07°, RMS 0.111</title></circle>
+<text x="756.1" y="279.7" font-size="20" font-weight="600" fill="#eef2f2" text-anchor="start">0.11</text>
+<circle cx="615.8" cy="404.2" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="615.8" cy="404.2" r="13" fill="#fbd3b0"><title>2591: Mach 0.8831, 4.07°, RMS 0.133</title></circle>
+<text x="639.8" y="411.2" font-size="20" font-weight="600" fill="#eef2f2" text-anchor="start">0.13</text>
+<circle cx="610.1" cy="338.5" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="610.1" cy="338.5" r="13" fill="#fbd3b0"><title>2592: Mach 0.8808, 5.07°, RMS 0.133</title></circle>
+<text x="634.1" y="345.5" font-size="20" font-weight="600" fill="#eef2f2" text-anchor="start">0.13</text>
+<circle cx="625.0" cy="272.7" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="625.0" cy="272.7" r="13" fill="#fbd3b0"><title>2593: Mach 0.8868, 6.07°, RMS 0.161</title></circle>
+<text x="649.0" y="279.7" font-size="20" font-weight="600" fill="#eef2f2" text-anchor="start">0.16</text>
+<text x="850.0" y="134.0" font-size="28" font-weight="700" fill="#eef2f2" text-anchor="start">Surrogate against the simulation</text>
+<text x="850.0" y="168.0" font-size="21" font-weight="400" fill="#a3aeb0" text-anchor="start">40 training runs, each predicted by a model that had not seen it</text>
+<line x1="900" x2="1560" y1="671.8" y2="671.8" stroke="#333c3f"/>
+<text x="886.0" y="678.8" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="end">0°</text>
+<line x1="900" x2="1560" y1="606.1" y2="606.1" stroke="#333c3f"/>
+<text x="886.0" y="613.1" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="end">1°</text>
+<line x1="900" x2="1560" y1="540.3" y2="540.3" stroke="#333c3f"/>
+<text x="886.0" y="547.3" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="end">2°</text>
+<line x1="900" x2="1560" y1="474.6" y2="474.6" stroke="#333c3f"/>
+<text x="886.0" y="481.6" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="end">3°</text>
+<line x1="900" x2="1560" y1="408.8" y2="408.8" stroke="#333c3f"/>
+<text x="886.0" y="415.8" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="end">4°</text>
+<line x1="900" x2="1560" y1="343.1" y2="343.1" stroke="#333c3f"/>
+<text x="886.0" y="350.1" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="end">5°</text>
+<line x1="900" x2="1560" y1="277.3" y2="277.3" stroke="#333c3f"/>
+<text x="886.0" y="284.3" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="end">6°</text>
+<line x1="949.8" x2="949.8" y1="228" y2="708" stroke="#333c3f"/>
+<text x="949.8" y="736.0" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="middle">0.70</text>
+<line x1="1074.3" x2="1074.3" y1="228" y2="708" stroke="#333c3f"/>
+<text x="1074.3" y="736.0" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="middle">0.75</text>
+<line x1="1198.9" x2="1198.9" y1="228" y2="708" stroke="#333c3f"/>
+<text x="1198.9" y="736.0" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="middle">0.80</text>
+<line x1="1323.4" x2="1323.4" y1="228" y2="708" stroke="#333c3f"/>
+<text x="1323.4" y="736.0" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="middle">0.85</text>
+<line x1="1447.9" x2="1447.9" y1="228" y2="708" stroke="#333c3f"/>
+<text x="1447.9" y="736.0" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="middle">0.90</text>
+<text x="1230.0" y="766.0" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="middle">Mach number</text>
+<text x="850.0" y="214.0" font-size="20" font-weight="400" fill="#a3aeb0" text-anchor="start">Angle of attack</text>
+<circle cx="937.4" cy="671.8" r="13" fill="#7a3a12"><title>hisa_g2_m06950_a0000_swp: Mach 0.695, 0°, RMS 0.005</title></circle>
+<circle cx="1522.6" cy="671.8" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="1522.6" cy="671.8" r="13" fill="#d4742f"><title>hisa_g2_m09300_a0000_swp: Mach 0.93, 0°, RMS 0.046</title></circle>
+<text x="1498.6" y="678.8" font-size="20" font-weight="600" fill="#eef2f2" text-anchor="end">0.046</text>
+<circle cx="937.4" cy="270.7" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="937.4" cy="270.7" r="13" fill="#d4742f"><title>hisa_g2_m06950_a0610_swp: Mach 0.695, 6.1°, RMS 0.033</title></circle>
+<circle cx="1522.6" cy="270.7" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="1522.6" cy="270.7" r="13" fill="#f0a164"><title>hisa_g2_m09300_a0610_swp: Mach 0.93, 6.1°, RMS 0.062</title></circle>
+<text x="1522.6" y="244.7" font-size="20" font-weight="600" fill="#eef2f2" text-anchor="middle">0.062</text>
+<circle cx="1223.8" cy="671.8" r="13" fill="#7a3a12"><title>hisa_g2_m08100_a0000_swp: Mach 0.81, 0°, RMS 0.003</title></circle>
+<circle cx="1223.8" cy="270.7" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="1223.8" cy="270.7" r="13" fill="#d4742f"><title>hisa_g2_m08100_a0610_swp: Mach 0.81, 6.1°, RMS 0.037</title></circle>
+<circle cx="937.4" cy="474.6" r="13" fill="#7a3a12"><title>hisa_g2_m06950_a0300_swp: Mach 0.695, 3°, RMS 0.005</title></circle>
+<circle cx="1522.6" cy="474.6" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="1522.6" cy="474.6" r="13" fill="#d4742f"><title>hisa_g2_m09300_a0300_swp: Mach 0.93, 3°, RMS 0.050</title></circle>
+<text x="1522.6" y="448.6" font-size="20" font-weight="600" fill="#eef2f2" text-anchor="middle">0.050</text>
+<circle cx="1200.0" cy="379.9" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="1200.0" cy="379.9" r="13" fill="#a8521c"><title>hisa_g2_m08010_a0444_swp: Mach 0.801, 4.44°, RMS 0.010</title></circle>
+<circle cx="1412.3" cy="524.5" r="13" fill="#a8521c"><title>hisa_g2_m08857_a0224_swp: Mach 0.8857, 2.24°, RMS 0.015</title></circle>
+<circle cx="1340.6" cy="314.8" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="1340.6" cy="314.8" r="13" fill="#d4742f"><title>hisa_g2_m08569_a0543_swp: Mach 0.8569, 5.43°, RMS 0.041</title></circle>
+<circle cx="1007.8" cy="663.9" r="13" fill="#7a3a12"><title>hisa_g2_m07233_a0012_swp: Mach 0.7233, 0.12°, RMS 0.003</title></circle>
+<circle cx="1026.5" cy="362.1" r="13" fill="#7a3a12"><title>hisa_g2_m07308_a0471_swp: Mach 0.7308, 4.71°, RMS 0.007</title></circle>
+<circle cx="1254.4" cy="604.1" r="13" fill="#7a3a12"><title>hisa_g2_m08223_a0103_swp: Mach 0.8223, 1.03°, RMS 0.004</title></circle>
+<circle cx="1431.0" cy="444.3" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="1431.0" cy="444.3" r="13" fill="#a8521c"><title>hisa_g2_m08932_a0346_swp: Mach 0.8932, 3.46°, RMS 0.023</title></circle>
+<circle cx="1115.2" cy="496.9" r="13" fill="#7a3a12"><title>hisa_g2_m07664_a0266_swp: Mach 0.7664, 2.66°, RMS 0.005</title></circle>
+<circle cx="1090.7" cy="431.2" r="13" fill="#7a3a12"><title>hisa_g2_m07562_a0366_swp: Mach 0.7562, 3.66°, RMS 0.005</title></circle>
+<circle cx="1456.9" cy="485.1" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="1456.9" cy="485.1" r="13" fill="#a8521c"><title>hisa_g2_m09036_a0284_swp: Mach 0.9036, 2.84°, RMS 0.020</title></circle>
+<circle cx="1230.4" cy="374.0" r="13" fill="#a8521c"><title>hisa_g2_m08121_a0453_swp: Mach 0.8121, 4.53°, RMS 0.024</title></circle>
+<circle cx="1045.4" cy="617.3" r="13" fill="#7a3a12"><title>hisa_g2_m07412_a0083_swp: Mach 0.7412, 0.83°, RMS 0.003</title></circle>
+<circle cx="999.4" cy="302.3" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="999.4" cy="302.3" r="13" fill="#a8521c"><title>hisa_g2_m07199_a0562_swp: Mach 0.7199, 5.62°, RMS 0.017</title></circle>
+<circle cx="1349.5" cy="651.5" r="13" fill="#7a3a12"><title>hisa_g2_m08605_a0031_swp: Mach 0.8605, 0.31°, RMS 0.007</title></circle>
+<circle cx="1403.8" cy="392.4" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="1403.8" cy="392.4" r="13" fill="#a8521c"><title>hisa_g2_m08823_a0425_swp: Mach 0.8823, 4.25°, RMS 0.028</title></circle>
+<circle cx="1210.3" cy="536.4" r="13" fill="#7a3a12"><title>hisa_g2_m08046_a0206_swp: Mach 0.8046, 2.06°, RMS 0.004</title></circle>
+<circle cx="1155.3" cy="345.0" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="1155.3" cy="345.0" r="13" fill="#a8521c"><title>hisa_g2_m07825_a0497_swp: Mach 0.7825, 4.97°, RMS 0.016</title></circle>
+<circle cx="1389.6" cy="596.2" r="13" fill="#a8521c"><title>hisa_g2_m08766_a0115_swp: Mach 0.8766, 1.15°, RMS 0.013</title></circle>
+<circle cx="1299.0" cy="460.1" r="13" fill="#a8521c"><title>hisa_g2_m08402_a0322_swp: Mach 0.8402, 3.22°, RMS 0.016</title></circle>
+<circle cx="981.2" cy="506.1" r="13" fill="#7a3a12"><title>hisa_g2_m07126_a0252_swp: Mach 0.7126, 2.52°, RMS 0.004</title></circle>
+<circle cx="1065.2" cy="413.4" r="13" fill="#7a3a12"><title>hisa_g2_m07467_a0393_swp: Mach 0.7467, 3.93°, RMS 0.005</title></circle>
+<circle cx="1280.1" cy="564.7" r="13" fill="#7a3a12"><title>hisa_g2_m08339_a0163_swp: Mach 0.8339, 1.63°, RMS 0.006</title></circle>
+<circle cx="1474.8" cy="281.9" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="1474.8" cy="281.9" r="13" fill="#d4742f"><title>hisa_g2_m09108_a0593_swp: Mach 0.9108, 5.93°, RMS 0.060</title></circle>
+<text x="1450.8" y="288.9" font-size="20" font-weight="600" fill="#eef2f2" text-anchor="end">0.060</text>
+<circle cx="1139.8" cy="622.5" r="13" fill="#7a3a12"><title>hisa_g2_m07763_a0075_swp: Mach 0.7763, 0.75°, RMS 0.003</title></circle>
+<circle cx="1151.3" cy="408.8" r="13" fill="#a8521c"><title>hisa_g2_m07809_a0400_swp: Mach 0.7809, 4°, RMS 0.012</title></circle>
+<circle cx="1471.1" cy="560.1" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="1471.1" cy="560.1" r="13" fill="#a8521c"><title>hisa_g2_m09093_a0170_swp: Mach 0.9093, 1.7°, RMS 0.024</title></circle>
+<circle cx="1285.8" cy="300.3" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="1285.8" cy="300.3" r="13" fill="#d4742f"><title>hisa_g2_m08349_a0565_swp: Mach 0.8349, 5.65°, RMS 0.033</title></circle>
+<circle cx="1060.7" cy="644.2" r="13" fill="#7a3a12"><title>hisa_g2_m07417_a0042_swp: Mach 0.7417, 0.42°, RMS 0.003</title></circle>
+<circle cx="967.5" cy="329.3" r="17.5" fill="#101416" stroke="#eef2f2" stroke-width="2.5"/>
+<circle cx="967.5" cy="329.3" r="13" fill="#a8521c"><title>hisa_g2_m07071_a0521_swp: Mach 0.7071, 5.21°, RMS 0.014</title></circle>
+<circle cx="1307.9" cy="578.5" r="13" fill="#7a3a12"><title>hisa_g2_m08425_a0142_swp: Mach 0.8425, 1.42°, RMS 0.006</title></circle>
+<circle cx="1384.9" cy="467.3" r="13" fill="#a8521c"><title>hisa_g2_m08747_a0311_swp: Mach 0.8747, 3.11°, RMS 0.028</title></circle>
+<circle cx="1170.0" cy="514.0" r="13" fill="#7a3a12"><title>hisa_g2_m07884_a0240_swp: Mach 0.7884, 2.4°, RMS 0.004</title></circle>
+<text x="60.0" y="818.0" font-size="21" font-weight="400" fill="#a3aeb0" text-anchor="start">RMS error of Cp</text>
+<circle cx="251" cy="811" r="13" fill="#7a3a12"/>
+<text x="274.0" y="818.0" font-size="21" font-weight="400" fill="#eef2f2" text-anchor="start">below 0.01</text>
+<circle cx="421" cy="811" r="13" fill="#a8521c"/>
+<text x="444.0" y="818.0" font-size="21" font-weight="400" fill="#eef2f2" text-anchor="start">to 0.03</text>
+<circle cx="558" cy="811" r="13" fill="#d4742f"/>
+<text x="581.0" y="818.0" font-size="21" font-weight="400" fill="#eef2f2" text-anchor="start">to 0.06</text>
+<circle cx="695" cy="811" r="13" fill="#f0a164"/>
+<text x="718.0" y="818.0" font-size="21" font-weight="400" fill="#eef2f2" text-anchor="start">to 0.10</text>
+<circle cx="832" cy="811" r="13" fill="#fbd3b0"/>
+<text x="855.0" y="818.0" font-size="21" font-weight="400" fill="#eef2f2" text-anchor="start">above 0.10</text>
+<circle cx="73" cy="853" r="13" fill="none" stroke="#eef2f2" stroke-width="2.5"/>
+<text x="98.0" y="860.0" font-size="21" font-weight="400" fill="#eef2f2" text-anchor="start">ring: in the simulation the flow separates on the outer wing</text>
+</svg>

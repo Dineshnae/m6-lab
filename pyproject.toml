@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "m6lab"
+version = "1.0.0"
+description = "Post-processing, verification and validation for the ONERA M6 wing"
+requires-python = ">=3.12"
+dependencies = ["numpy", "scipy", "pandas", "matplotlib", "pyvista"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+m6lab = "m6lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+m6lab = ["*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

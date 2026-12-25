@@ -1,0 +1,60 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+application      hisa;
+libs             ();
+startFrom        latestTime;
+startTime        0;
+stopAt           endTime;
+endTime          @MAX_ITER@;
+deltaT           1;
+writeControl     timeStep;
+writeInterval    @WRITE_INTERVAL@;
+purgeWrite       1;
+writeFormat      binary;
+writePrecision   12;
+writeCompression off;
+timeFormat       general;
+timePrecision    8;
+runTimeModifiable no;
+
+functions
+{
+    // Total coefficients every iteration. Cl, Cd along the wind axes for this alpha; CmPitch about +y, nose up positive.
+    forceCoeffs
+    {
+        type forceCoeffs; libs (forces); patches (wing);
+        executeControl timeStep; executeInterval 1; writeControl timeStep; writeInterval 1;
+        log false;
+        rho rho; rhoInf @RHO_INF@; pRef @P_INF@;
+        magUInf @U_INF@; Aref @S_REF@; lRef @C_REF@;
+        coordinateSystem
+        {
+            origin (0 0 0);
+            rotation { type axes; e1 ( @COSA@ 0 @SINA@ ); e3 ( @MSINA@ 0 @COSA@ ); }   // drag, lift
+        }
+        coefficients (Cd Cl CmPitch);
+    }
+    // Pressure and viscous forces and moments [N, N m] in the grid axes, every iteration.
+    forces
+    {
+        type forces; libs (forces); patches (wing);
+        executeControl timeStep; executeInterval 1; writeControl timeStep; writeInterval 1;
+        log false;
+        rho rho; pRef @P_INF@;
+        CofR (0 0 0);
+    }
+    yPlus
+    {
+        type yPlus; libs (fieldFunctionObjects); patches (wing);
+        executeControl writeTime; writeControl writeTime; log false;
+    }
+    wallShearStress
+    {
+        type wallShearStress; libs (fieldFunctionObjects); patches (wing);
+        executeControl writeTime; writeControl writeTime; log false;
+    }
+    // The monitor in run_case.sh creates the file STOP; the solver then stops at the next write.
+    stopFile
+    {
+        type abort; libs (utilityFunctionObjects); file "<case>/STOP"; action nextWrite;
+    }
+}

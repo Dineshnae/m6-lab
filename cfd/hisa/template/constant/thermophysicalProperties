@@ -1,0 +1,14 @@
+FoamFile { version 2.0; format ascii; class dictionary; object thermophysicalProperties; }
+thermoType
+{
+    type hePsiThermo; mixture pureMixture; transport sutherland; thermo hConst;
+    equationOfState perfectGas; specie specie; energy sensibleInternalEnergy;
+}
+mixture
+{
+    // molWeight and Cp are set so that the solver uses exactly R = 287.05 J/(kg K) and gamma = 1.4 (SPEC section 5)
+    specie         { molWeight @MOLWEIGHT@; }
+    thermodynamics { Cp @CP@; Hf 0; }
+    // sutherland ignores Pr: conductivity is the Eucken form mu Cv (1.32 + 1.77 R/Cv), so the laminar Pr is 0.69
+    transport      { As 1.4584e-6; Ts 110.33; }
+}

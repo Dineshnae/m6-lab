@@ -1,0 +1,8 @@
+station,eta,"x/c, finest grid first",U95 finest grid,U95 of G3,U95 of G2,"rule and safety factor, or reason",other compression steepest on
+1,0.2,"0.058, 0.055, 0.050, 0.060",0.029014581330896034,0.02684498813765479,0.04604638024122655,"fixed first order, factor 3",
+2,0.44,"0.120, 0.112, 0.094, 0.060",0.03651104317788592,0.06588711791405875,0.12287219994689882,"fixed second order, factor 3","G3 (x/c 0.549), G2 (x/c 0.529)"
+3,0.65,"0.481, 0.473, 0.458, 0.453",0.12123484700644296,0.1537850623354135,0.1871467920170945,"fixed first plus second order, factor 3",
+4,0.8,"0.371, 0.372, 0.390, 0.394",,,,no shock (Cp not below critical ahead of the steepest rise) on at least one grid,
+5,0.9,"0.269, 0.278, 0.291, 0.265",0.08964241422949028,0.08585640515606216,0.14329226991453567,"fixed first order, factor 3",
+6,0.96,"0.208, 0.215, 0.205, 0.227",0.030896436833279674,0.05060443022518339,0.0806464300735403,"fixed second order, factor 3",
+7,0.99,"0.203, 0.196, 0.206, 0.200",0.03345416684186715,0.049222808289942604,0.04735405289735538,"fixed second order, factor 3",

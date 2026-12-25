@@ -1,0 +1,1 @@
+long_w256 0 width=256 sigma=1.0 beta=0.0 batch=2048 epochs=480 threads=2

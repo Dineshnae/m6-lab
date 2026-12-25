@@ -1,0 +1,9 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object p; }
+dimensions [1 -1 -2 0 0 0 0];
+internalField uniform @P_INF@;
+boundaryField
+{
+    wing      { type characteristicWallPressure; value uniform @P_INF@; }
+    farfield  { type characteristicFarfieldPressure; p @P_INF@; U ( @UX@ 0 @UZ@ ); T @T_INF@; value uniform @P_INF@; }
+    symmetry  { type symmetry; }
+}

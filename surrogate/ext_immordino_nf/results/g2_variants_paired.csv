@@ -1,0 +1,64 @@
+a,b,n_runs,metric,value,lo95,hi95,runs_a_better
+podgp,tps,40,rmse_ratio,1.0124,0.9619,1.0748,14
+podgp,tps,40,shock_score_pct,0.391,0.1409,0.6669,
+podgp,tps,40,n_false,13.0,0.0,27.0,
+a s0,tps,40,rmse_ratio,0.5268,0.4634,0.5847,29
+a s0,tps,40,shock_score_pct,-0.5607,-0.8366,-0.272,
+a s0,tps,40,n_false,-18.0,-31.0,-6.975,
+a s0,podgp,40,rmse_ratio,0.5203,0.4596,0.5706,38
+a s0,podgp,40,shock_score_pct,-0.9517,-1.2978,-0.6016,
+a s0,podgp,40,n_false,-31.0,-49.0,-15.0,
+b s0,tps,40,rmse_ratio,0.5655,0.4925,0.6242,28
+b s0,tps,40,shock_score_pct,-0.5544,-0.7996,-0.2962,
+b s0,tps,40,n_false,-15.0,-27.0,-4.0,
+b s0,podgp,40,rmse_ratio,0.5586,0.49,0.6082,38
+b s0,podgp,40,shock_score_pct,-0.9454,-1.2782,-0.5904,
+b s0,podgp,40,n_false,-28.0,-45.025,-12.0,
+b s0,a s0,40,rmse_ratio,1.0735,1.0395,1.0997,1
+b s0,a s0,40,shock_score_pct,0.0063,-0.125,0.1335,
+b s0,a s0,40,n_false,3.0,0.0,7.0,
+a_long s0,tps,4,rmse_ratio,0.8477,0.524,0.8688,4
+a_long s0,tps,4,shock_score_pct,-0.3346,-0.6227,0.075,
+a_long s0,tps,4,n_false,-3.0,-9.0,0.0,
+a_long s0,podgp,4,rmse_ratio,0.834,0.4522,0.8565,4
+a_long s0,podgp,4,shock_score_pct,-1.0769,-1.3455,-0.3857,
+a_long s0,podgp,4,n_false,-7.0,-14.0,0.0,
+a_long s0,a s0,4,rmse_ratio,1.4749,0.8397,1.5292,3
+a_long s0,a s0,4,shock_score_pct,0.0077,-1.2438,0.9182,
+a_long s0,a s0,4,n_false,0.0,0.0,0.0,
+a_long s0,b s0,4,rmse_ratio,1.3251,0.8074,1.3593,3
+a_long s0,b s0,4,shock_score_pct,0.0077,-1.1687,0.8591,
+a_long s0,b s0,4,n_false,0.0,0.0,0.0,
+c_long s0,tps,4,rmse_ratio,0.7512,0.5328,0.7656,4
+c_long s0,tps,4,shock_score_pct,-0.6942,-1.3955,-0.025,
+c_long s0,tps,4,n_false,-3.0,-9.0,0.0,
+c_long s0,podgp,4,rmse_ratio,0.7391,0.4598,0.7545,4
+c_long s0,podgp,4,shock_score_pct,-1.4365,-2.1182,-0.3929,
+c_long s0,podgp,4,n_false,-7.0,-14.0,0.0,
+c_long s0,a s0,4,rmse_ratio,1.3071,0.8539,1.347,3
+c_long s0,a s0,4,shock_score_pct,-0.3519,-1.3438,0.1455,
+c_long s0,a s0,4,n_false,0.0,0.0,0.0,
+c_long s0,b s0,4,rmse_ratio,1.1743,0.821,1.1973,3
+c_long s0,b s0,4,shock_score_pct,-0.3519,-1.2688,0.0864,
+c_long s0,b s0,4,n_false,0.0,0.0,0.0,
+c_long s0,a_long s0,4,rmse_ratio,0.8862,0.8808,1.0169,3
+c_long s0,a_long s0,4,shock_score_pct,-0.3596,-0.7727,-0.0071,
+c_long s0,a_long s0,4,n_false,0.0,0.0,0.0,
+held-out podgp,held-out tps,18,rmse_ratio,0.945,0.8996,1.0463,11
+held-out podgp,held-out tps,18,shock_score_pct,0.0457,-0.4594,0.3946,
+held-out podgp,held-out tps,18,n_false,3.0,-7.0,15.0,
+held-out a all folds,held-out tps,18,rmse_ratio,0.5539,0.4576,0.6838,15
+held-out a all folds,held-out tps,18,shock_score_pct,-0.289,-0.8325,0.1866,
+held-out a all folds,held-out tps,18,n_false,-8.0,-14.0,-3.0,
+held-out a all folds,held-out podgp,18,rmse_ratio,0.5861,0.4917,0.696,17
+held-out a all folds,held-out podgp,18,shock_score_pct,-0.3348,-0.6399,-0.0736,
+held-out a all folds,held-out podgp,18,n_false,-11.0,-25.0,-1.0,
+held-out b all folds,held-out tps,18,rmse_ratio,0.5832,0.4853,0.7308,14
+held-out b all folds,held-out tps,18,shock_score_pct,-0.271,-0.8285,0.1769,
+held-out b all folds,held-out tps,18,n_false,-9.0,-15.0,-4.0,
+held-out b all folds,held-out podgp,18,rmse_ratio,0.6171,0.5228,0.7283,16
+held-out b all folds,held-out podgp,18,shock_score_pct,-0.3167,-0.5992,-0.0645,
+held-out b all folds,held-out podgp,18,n_false,-12.0,-27.0,-2.0,
+held-out b all folds,held-out a all folds,18,rmse_ratio,1.053,1.0373,1.0822,1
+held-out b all folds,held-out a all folds,18,shock_score_pct,0.0181,-0.0141,0.0569,
+held-out b all folds,held-out a all folds,18,n_false,-1.0,-3.0,0.0,

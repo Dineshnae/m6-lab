@@ -1,0 +1,631 @@
+{
+ "case": "NASA TMR 2D zero pressure gradient flat plate, SA",
+ "conditions": {
+  "mu": 1.8468229701156028e-05,
+  "U": 69.44379021914055,
+  "rho": 1.3297250656161401,
+  "p": 114509.27402553392,
+  "T": 300.0,
+  "nu": 1.388875804382811e-05,
+  "q": 3206.2596727149503
+ },
+ "x_station": 0.970084071,
+ "reference_files": [
+  "sa/cf_convergence.dat",
+  "sa/drag_convergence.dat",
+  "sa/flatplate_u+y+.dat",
+  "sa/mut_0.97.dat",
+  "sa/cf_plate.dat"
+ ],
+ "nasa_finest": {
+  "CFL3D": {
+   "cf": 0.00270562153,
+   "CD": 0.00285985288
+  },
+  "FUN3D": {
+   "cf": 0.00270540472596778,
+   "CD": 0.002852469
+  }
+ },
+ "target_V1": {
+  "statement": "Cf at x = 0.97 within 2 % of the NASA reference on the finest grid run",
+  "grid": "273x193",
+  "largest_difference_percent_same_grid": 0.12313981306685262,
+  "largest_difference_percent_nasa_finest_grid": 0.08194462753985388,
+  "met": true
+ },
+ "runs": [
+  {
+   "case": "t0_35x25",
+   "grid": "35x25",
+   "cells": 816,
+   "iterations": 12000.0,
+   "cf_wss": 0.0027016309982435607,
+   "cf_grad": 0.0027016309982481296,
+   "CD": 0.002863456589500784,
+   "CD_grad": 0.0028634566120487597,
+   "CD_monitor": 0.002863445157131,
+   "CD_change_last_1000": 4.5122976999843745e-08,
+   "CD_rel_change_last_1000": 1.5758282252227332e-05,
+   "residual_drop_orders": {
+    "rho": 6.29568171391833,
+    "rhoUx": 7.421779402563117,
+    "rhoE": 6.353474458305837,
+    "nuTilda": 8.099297220217048
+   },
+   "y_plus_first_cell_centre": {
+    "min": 0.719041057363006,
+    "mean": 0.7759577008285639,
+    "max": 1.4214090777156516
+   },
+   "nut_wall_over_nu_max": 0.0,
+   "max_mut_at_station": 210.63820459402044,
+   "Tw_over_Tinf": 1.0071743551206787,
+   "u_tau": 2.5613228038877,
+   "inflow": {
+    "p_over_pinf": 1.000119669386364,
+    "U_over_Uinf": 0.9977001978608475,
+    "T_over_Tinf": 1.0000358454107316
+   },
+   "edge_U_at_station": 0.9988052471502982,
+   "settings": {
+    "GRAD_DEFAULT": "faceLeastSquares linear",
+    "GRAD_U": "cellLimited faceLeastSquares linear 0.6",
+    "GRAD_NUT_K": "0.1",
+    "TURB_CONV": "upwind phi",
+    "LIMITER": "wVanLeer",
+    "LIMITER_U": "wVanLeer",
+    "NUT_WALL": "boundaryCorrectedNutLowReWallFunction",
+    "RELAX_NUT": "0.5",
+    "CFL_INIT": "0.1",
+    "CFL_MAX": "20",
+    "P_INF": "114509.27402553392",
+    "T_INF": "300.0",
+    "UX": "69.44379021914055",
+    "UZ": "0",
+    "U_INF": "69.44379021914055",
+    "RHO_INF": "1.3297250656161401",
+    "NUTILDA_INF": "4.1666274131484335e-05",
+    "NUT_INF": "2.9227260367983175e-06",
+    "ALPHAT_INF": "4.3182467456218264e-06",
+    "COSA": "1",
+    "SINA": "0",
+    "MSINA": "0",
+    "S_REF": "0.2",
+    "C_REF": "2.0",
+    "MAX_ITER": "4000",
+    "WRITE_INTERVAL": "100",
+    "CORES": "1",
+    "MOLWEIGHT": "28.96520682164515",
+    "CP": "1004.6750000000002"
+   },
+   "template_sha256": "9b0e6bd02d25aa6516955ade96d0e4ece5f928f49abbb0ea58d2878d76dee57d",
+   "init": "uniform free stream",
+   "h": 0.03500700210070024,
+   "nasa_same_grid": {
+    "CFL3D": {
+     "cf": 0.00279568508,
+     "CD": 0.00295438152
+    },
+    "FUN3D": {
+     "cf": 0.0026673777377449,
+     "CD": 0.002773859
+    }
+   },
+   "diff_percent_same_grid": {
+    "CFL3D": {
+     "cf": -3.3642588154614073,
+     "CD": -3.0776299500822724
+    },
+    "FUN3D": {
+     "cf": 1.2841548466854702,
+     "CD": 3.2300700756882073
+    }
+   },
+   "diff_percent_nasa_finest": {
+    "CFL3D": {
+     "cf": -0.14749039036658917,
+     "CD": 0.12601031073962154
+    },
+    "FUN3D": {
+     "cf": -0.13948847239000361,
+     "CD": 0.38519575500326475
+    }
+   }
+  },
+  {
+   "case": "t0_69x49",
+   "grid": "69x49",
+   "cells": 3264,
+   "iterations": 14000.0,
+   "cf_wss": 0.002698680817680623,
+   "cf_grad": 0.0026986808176835656,
+   "CD": 0.002864074380341582,
+   "CD_grad": 0.0028640744029157852,
+   "CD_monitor": 0.002864062945505,
+   "CD_change_last_1000": 5.914553999992675e-08,
+   "CD_rel_change_last_1000": 2.06509218286395e-05,
+   "residual_drop_orders": {
+    "rho": 6.4017144481337915,
+    "rhoUx": 7.322717619170843,
+    "rhoE": 7.0068720561267925,
+    "nuTilda": 8.016336517220111
+   },
+   "y_plus_first_cell_centre": {
+    "min": 0.3498264371147441,
+    "mean": 0.3768976076691396,
+    "max": 0.7805064180576003
+   },
+   "nut_wall_over_nu_max": 0.0,
+   "max_mut_at_station": 208.99476407578288,
+   "Tw_over_Tinf": 1.0071909464621358,
+   "u_tau": 2.559957491857786,
+   "inflow": {
+    "p_over_pinf": 1.0001196641335608,
+    "U_over_Uinf": 0.9976459041874015,
+    "T_over_Tinf": 1.0000363632059277
+   },
+   "edge_U_at_station": 0.9986488720238266,
+   "settings": {
+    "GRAD_DEFAULT": "faceLeastSquares linear",
+    "GRAD_U": "cellLimited faceLeastSquares linear 0.6",
+    "GRAD_NUT_K": "0.1",
+    "TURB_CONV": "upwind phi",
+    "LIMITER": "wVanLeer",
+    "LIMITER_U": "wVanLeer",
+    "NUT_WALL": "boundaryCorrectedNutLowReWallFunction",
+    "RELAX_NUT": "0.5",
+    "CFL_INIT": "0.1",
+    "CFL_MAX": "20",
+    "P_INF": "114509.27402553392",
+    "T_INF": "300.0",
+    "UX": "69.44379021914055",
+    "UZ": "0",
+    "U_INF": "69.44379021914055",
+    "RHO_INF": "1.3297250656161401",
+    "NUTILDA_INF": "4.1666274131484335e-05",
+    "NUT_INF": "2.9227260367983175e-06",
+    "ALPHAT_INF": "4.3182467456218264e-06",
+    "COSA": "1",
+    "SINA": "0",
+    "MSINA": "0",
+    "S_REF": "0.2",
+    "C_REF": "2.0",
+    "MAX_ITER": "4000",
+    "WRITE_INTERVAL": "100",
+    "CORES": "1",
+    "MOLWEIGHT": "28.96520682164515",
+    "CP": "1004.6750000000002"
+   },
+   "template_sha256": "9b0e6bd02d25aa6516955ade96d0e4ece5f928f49abbb0ea58d2878d76dee57d",
+   "init": "uniform free stream",
+   "h": 0.01750350105035012,
+   "nasa_same_grid": {
+    "CFL3D": {
+     "cf": 0.00272834697,
+     "CD": 0.00288437885
+    },
+    "FUN3D": {
+     "cf": 0.00269497594242929,
+     "CD": 0.002822641
+    }
+   },
+   "diff_percent_same_grid": {
+    "CFL3D": {
+     "cf": -1.087330630802319,
+     "CD": -0.7039460041255774
+    },
+    "FUN3D": {
+     "cf": 0.13747340720204893,
+     "CD": 1.4678940871893476
+    }
+   },
+   "diff_percent_nasa_finest": {
+    "CFL3D": {
+     "cf": -0.2565293128554136,
+     "CD": 0.1476125003179174
+    },
+    "FUN3D": {
+     "cf": -0.24853613297181054,
+     "CD": 0.40685386384855526
+    }
+   }
+  },
+  {
+   "case": "t0_137x97",
+   "grid": "137x97",
+   "cells": 13056,
+   "iterations": 6000.0,
+   "cf_wss": 0.002701895730850892,
+   "cf_grad": 0.002701895730846368,
+   "CD": 0.0028635727745748574,
+   "CD_grad": 0.002863572797011471,
+   "CD_monitor": 0.002863572774575,
+   "CD_change_last_1000": 1.3579957899986436e-07,
+   "CD_rel_change_last_1000": 4.742312827024946e-05,
+   "residual_drop_orders": {
+    "rho": 3.3731668717669754,
+    "rhoUx": 3.9659691552521,
+    "rhoE": 3.6470892537200417,
+    "nuTilda": 3.570330662053381
+   },
+   "y_plus_first_cell_centre": {
+    "min": 0.1739158741477259,
+    "mean": 0.18710562673927641,
+    "max": 0.4416779493784899
+   },
+   "nut_wall_over_nu_max": 0.0,
+   "max_mut_at_station": 208.28735756018574,
+   "Tw_over_Tinf": 1.0071611527091706,
+   "u_tau": 2.561445630510381,
+   "inflow": {
+    "p_over_pinf": 1.0001179775997988,
+    "U_over_Uinf": 0.9976692199703495,
+    "T_over_Tinf": 1.000035946401421
+   },
+   "edge_U_at_station": 0.9985620152680114,
+   "settings": {
+    "GRAD_DEFAULT": "faceLeastSquares linear",
+    "GRAD_U": "cellLimited faceLeastSquares linear 0.6",
+    "GRAD_NUT_K": "0.1",
+    "TURB_CONV": "upwind phi",
+    "LIMITER": "wVanLeer",
+    "LIMITER_U": "wVanLeer",
+    "NUT_WALL": "boundaryCorrectedNutLowReWallFunction",
+    "RELAX_NUT": "0.5",
+    "CFL_INIT": "0.1",
+    "CFL_MAX": "200.0",
+    "P_INF": "114509.27402553392",
+    "T_INF": "300.0",
+    "UX": "69.44379021914055",
+    "UZ": "0",
+    "U_INF": "69.44379021914055",
+    "RHO_INF": "1.3297250656161401",
+    "NUTILDA_INF": "4.1666274131484335e-05",
+    "NUT_INF": "2.9227260367983175e-06",
+    "ALPHAT_INF": "4.3182467456218264e-06",
+    "COSA": "1",
+    "SINA": "0",
+    "MSINA": "0",
+    "S_REF": "0.2",
+    "C_REF": "2.0",
+    "MAX_ITER": "6000",
+    "WRITE_INTERVAL": "100",
+    "CORES": "4",
+    "MOLWEIGHT": "28.96520682164515",
+    "CP": "1004.6750000000002"
+   },
+   "template_sha256": "9b0e6bd02d25aa6516955ade96d0e4ece5f928f49abbb0ea58d2878d76dee57d",
+   "init": "~/m6/runs/dev_flatplate/t0_69x49",
+   "h": 0.00875175052517506,
+   "nasa_same_grid": {
+    "CFL3D": {
+     "cf": 0.00271115173,
+     "CD": 0.00286620917
+    },
+    "FUN3D": {
+     "cf": 0.00270215403362043,
+     "CD": 0.002840045
+    }
+   },
+   "diff_percent_same_grid": {
+    "CFL3D": {
+     "cf": -0.34140468962641224,
+     "CD": -0.09198196184483365
+    },
+    "FUN3D": {
+     "cf": -0.009559143051207641,
+     "CD": 0.8284296401943392
+    }
+   },
+   "diff_percent_nasa_finest": {
+    "CFL3D": {
+     "cf": -0.13770585086628762,
+     "CD": 0.1300729349006824
+    },
+    "FUN3D": {
+     "cf": -0.12970314878238964,
+     "CD": 0.38926889564294687
+    }
+   }
+  },
+  {
+   "case": "t0_273x193",
+   "grid": "273x193",
+   "cells": 52224,
+   "iterations": 3700.0,
+   "cf_wss": 0.0027034044185146036,
+   "cf_grad": 0.0027034044185170994,
+   "CD": 0.0028626713040789467,
+   "CD_grad": 0.0028626713264698093,
+   "CD_monitor": 0.002862659874845,
+   "CD_change_last_1000": 1.1849653999999529e-07,
+   "CD_rel_change_last_1000": 4.139385927097307e-05,
+   "residual_drop_orders": {
+    "rho": 3.2921817971317555,
+    "rhoUx": 3.8920142159120013,
+    "rhoE": 4.155372615878761,
+    "nuTilda": 2.8515056958477563
+   },
+   "y_plus_first_cell_centre": {
+    "min": 0.08685699292630805,
+    "mean": 0.09339157621917865,
+    "max": 0.2579713360799757
+   },
+   "nut_wall_over_nu_max": 0.0,
+   "max_mut_at_station": 208.4979777090067,
+   "Tw_over_Tinf": 1.007053216280279,
+   "u_tau": 2.5620228383667936,
+   "inflow": {
+    "p_over_pinf": 1.0001125946972202,
+    "U_over_Uinf": 0.9977707475713503,
+    "T_over_Tinf": 1.000034346749448
+   },
+   "edge_U_at_station": 0.9985490985769181,
+   "settings": {
+    "GRAD_DEFAULT": "faceLeastSquares linear",
+    "GRAD_U": "cellLimited faceLeastSquares linear 0.6",
+    "GRAD_NUT_K": "0.1",
+    "TURB_CONV": "upwind phi",
+    "LIMITER": "wVanLeer",
+    "LIMITER_U": "wVanLeer",
+    "NUT_WALL": "boundaryCorrectedNutLowReWallFunction",
+    "RELAX_NUT": "0.5",
+    "CFL_INIT": "0.1",
+    "CFL_MAX": "200.0",
+    "P_INF": "114509.27402553392",
+    "T_INF": "300.0",
+    "UX": "69.44379021914055",
+    "UZ": "0",
+    "U_INF": "69.44379021914055",
+    "RHO_INF": "1.3297250656161401",
+    "NUTILDA_INF": "4.1666274131484335e-05",
+    "NUT_INF": "2.9227260367983175e-06",
+    "ALPHAT_INF": "4.3182467456218264e-06",
+    "COSA": "1",
+    "SINA": "0",
+    "MSINA": "0",
+    "S_REF": "0.2",
+    "C_REF": "2.0",
+    "MAX_ITER": "6000",
+    "WRITE_INTERVAL": "100",
+    "CORES": "4",
+    "MOLWEIGHT": "28.96520682164515",
+    "CP": "1004.6750000000002"
+   },
+   "template_sha256": "9b0e6bd02d25aa6516955ade96d0e4ece5f928f49abbb0ea58d2878d76dee57d",
+   "init": "~/m6/runs/dev_flatplate/t0_137x97",
+   "h": 0.00437587526258753,
+   "nasa_same_grid": {
+    "CFL3D": {
+     "cf": 0.00270673749,
+     "CD": 0.00286130951
+    },
+    "FUN3D": {
+     "cf": 0.00270448474835251,
+     "CD": 0.002847933
+    }
+   },
+   "diff_percent_same_grid": {
+    "CFL3D": {
+     "cf": -0.12313981306685262,
+     "CD": 0.047593385971955726
+    },
+    "FUN3D": {
+     "cf": -0.0399458654209206,
+     "CD": 0.517508806525524
+    }
+   },
+   "diff_percent_nasa_finest": {
+    "CFL3D": {
+     "cf": -0.08194462753985388,
+     "CD": 0.09855136600407377
+    },
+    "FUN3D": {
+     "cf": -0.07393745689791009,
+     "CD": 0.357665730247958
+    }
+   }
+  }
+ ],
+ "unconverged_runs_not_used": [
+  {
+   "case": "t0_545x385",
+   "grid": "545x385",
+   "cells": 208896,
+   "iterations": 300.0,
+   "cf_wss": 0.002704024813782932,
+   "cf_grad": 0.0027040248137916285,
+   "CD": 0.00285837797185834,
+   "CD_grad": 0.002858377993229632,
+   "CD_monitor": 0.002858377971858,
+   "CD_change_last_1000": 0.0024939794577580002,
+   "CD_rel_change_last_1000": 0.8725156303023376,
+   "residual_drop_orders": {
+    "rho": 2.33717363726245,
+    "rhoUx": 1.7584001565676233,
+    "rhoE": 3.1291460844883123,
+    "nuTilda": 0.600388380560118
+   },
+   "y_plus_first_cell_centre": {
+    "min": 0.04344084357632757,
+    "mean": 0.04669141216685441,
+    "max": 0.14677091975227385
+   },
+   "nut_wall_over_nu_max": 0.0,
+   "max_mut_at_station": 208.50964735818133,
+   "Tw_over_Tinf": 1.006434159597563,
+   "u_tau": 2.5615283333371335,
+   "inflow": {
+    "p_over_pinf": 1.0001046655382055,
+    "U_over_Uinf": 0.9979248349490966,
+    "T_over_Tinf": 1.000031958507676
+   },
+   "edge_U_at_station": 0.9985870736866452,
+   "settings": {
+    "GRAD_DEFAULT": "faceLeastSquares linear",
+    "GRAD_U": "cellLimited faceLeastSquares linear 0.6",
+    "GRAD_NUT_K": "0.1",
+    "TURB_CONV": "upwind phi",
+    "LIMITER": "wVanLeer",
+    "LIMITER_U": "wVanLeer",
+    "NUT_WALL": "boundaryCorrectedNutLowReWallFunction",
+    "RELAX_NUT": "0.5",
+    "CFL_INIT": "0.1",
+    "CFL_MAX": "200.0",
+    "P_INF": "114509.27402553392",
+    "T_INF": "300.0",
+    "UX": "69.44379021914055",
+    "UZ": "0",
+    "U_INF": "69.44379021914055",
+    "RHO_INF": "1.3297250656161401",
+    "NUTILDA_INF": "4.1666274131484335e-05",
+    "NUT_INF": "2.9227260367983175e-06",
+    "ALPHAT_INF": "4.3182467456218264e-06",
+    "COSA": "1",
+    "SINA": "0",
+    "MSINA": "0",
+    "S_REF": "0.2",
+    "C_REF": "2.0",
+    "MAX_ITER": "9000",
+    "WRITE_INTERVAL": "50",
+    "CORES": "4",
+    "MOLWEIGHT": "28.96520682164515",
+    "CP": "1004.6750000000002"
+   }
+  }
+ ],
+ "setting_checks": [
+  {
+   "case": "t0_69x49_cfl200",
+   "grid": "69x49",
+   "cells": 3264,
+   "iterations": 8000.0,
+   "cf_wss": 0.0026986841998303825,
+   "cf_grad": 0.0026986841998318804,
+   "CD": 0.002863904103395826,
+   "CD_grad": 0.0028639041259554947,
+   "CD_monitor": 0.00286389266924,
+   "CD_change_last_1000": 7.916935199992273e-08,
+   "CD_rel_change_last_1000": 2.7643966147981425e-05,
+   "residual_drop_orders": {
+    "rho": 6.45308838794839,
+    "rhoUx": 7.283102788549155,
+    "rhoE": 6.92558349105798,
+    "nuTilda": 7.929460665725005
+   },
+   "y_plus_first_cell_centre": {
+    "min": 0.34983140994934064,
+    "mean": 0.37689318248616155,
+    "max": 0.7798657579173144
+   },
+   "nut_wall_over_nu_max": 0.0,
+   "max_mut_at_station": 208.99344225726455,
+   "Tw_over_Tinf": 1.00718523169678,
+   "u_tau": 2.5599518311261598,
+   "inflow": {
+    "p_over_pinf": 1.0001196634169958,
+    "U_over_Uinf": 0.9976459172014196,
+    "T_over_Tinf": 1.0000363629989169
+   },
+   "edge_U_at_station": 0.9986488595649995,
+   "settings": {
+    "GRAD_DEFAULT": "faceLeastSquares linear",
+    "GRAD_U": "cellLimited faceLeastSquares linear 0.6",
+    "GRAD_NUT_K": "0.1",
+    "TURB_CONV": "upwind phi",
+    "LIMITER": "wVanLeer",
+    "LIMITER_U": "wVanLeer",
+    "NUT_WALL": "boundaryCorrectedNutLowReWallFunction",
+    "RELAX_NUT": "0.5",
+    "CFL_INIT": "0.1",
+    "CFL_MAX": "200.0",
+    "P_INF": "114509.27402553392",
+    "T_INF": "300.0",
+    "UX": "69.44379021914055",
+    "UZ": "0",
+    "U_INF": "69.44379021914055",
+    "RHO_INF": "1.3297250656161401",
+    "NUTILDA_INF": "4.1666274131484335e-05",
+    "NUT_INF": "2.9227260367983175e-06",
+    "ALPHAT_INF": "4.3182467456218264e-06",
+    "COSA": "1",
+    "SINA": "0",
+    "MSINA": "0",
+    "S_REF": "0.2",
+    "C_REF": "2.0",
+    "MAX_ITER": "8000",
+    "WRITE_INTERVAL": "100",
+    "CORES": "4",
+    "MOLWEIGHT": "28.96520682164515",
+    "CP": "1004.6750000000002"
+   }
+  }
+ ],
+ "three_finest_grids": {
+  "cf_wss": {
+   "e21": -1.5086876637114555e-06,
+   "e32": -3.2149131702690834e-06,
+   "monotone": true,
+   "observed_order": 1.0914856105423305,
+   "extrapolated": 0.0027047384382311575,
+   "gci_fine_percent": 0.06168239699070506
+  },
+  "CD": {
+   "e21": 9.014704959106612e-07,
+   "e32": 5.016057667245159e-07,
+   "monotone": true
+  }
+ },
+ "three_finest_grids_nasa": {
+  "CFL3D": {
+   "cf": {
+    "e21": 1.1159599999999506e-06,
+    "e32": 4.414239999999802e-06,
+    "monotone": true,
+    "observed_order": 1.9838797536101658,
+    "extrapolated": 0.0027052439493453558,
+    "gci_fine_percent": 0.017444266061309686
+   },
+   "CD": {
+    "e21": 1.4566300000000247e-06,
+    "e32": 4.899660000000014e-06,
+    "monotone": true,
+    "observed_order": 1.7500471768149268,
+    "extrapolated": 0.0028592366289197303,
+    "gci_fine_percent": 0.026935436284988058
+   }
+  },
+  "FUN3D": {
+   "cf": {
+    "e21": -9.199776152702538e-07,
+    "e32": -2.3307147320799845e-06,
+    "monotone": true,
+    "observed_order": 1.3411017732433166,
+    "extrapolated": 0.0027060046668089996,
+    "gci_fine_percent": 0.027719551323547673
+   },
+   "CD": {
+    "e21": -4.535999999999863e-06,
+    "e32": -7.888000000000166e-06,
+    "monotone": true,
+    "observed_order": 0.7982389114357565,
+    "extrapolated": 0.002858607214797135,
+    "gci_fine_percent": 0.2689869196271332
+   }
+  }
+ },
+ "profile": {
+  "grid": "273x193",
+  "u_plus_vs_cfl3d_finest_max_percent": 0.04022259272444817,
+  "u_plus_minus_loglaw_50_500": {
+   "min": 0.11571105397107928,
+   "max": 0.46024774698928184
+  },
+  "max_mut_over_mu_inf": {
+   "HiSA": 208.4979777090067,
+   "CFL3D": 208.316452,
+   "FUN3D": 208.3327457
+  }
+ }
+}

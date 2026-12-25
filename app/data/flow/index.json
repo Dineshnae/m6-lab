@@ -1,0 +1,7 @@
+{"schema": 1, "cases": [
+  {"case_id": "hisa_g3_m08395_a0306_tun", "mach": 0.8395, "alpha_deg": 3.06, "grid": "g3", "label": "Test 2308: Mach 0.84, 3.1°", "file": "hisa_g3_m08395_a0306_tun.json"},
+  {"case_id": "hisa_g2_m08372_a0606_tun", "mach": 0.8372, "alpha_deg": 6.06, "grid": "g2", "label": "Test 2565: Mach 0.84, 6.1°", "file": "hisa_g2_m08372_a0606_tun.json"},
+  {"case_id": "hisa_g2_m06950_a0300_swp", "mach": 0.695, "alpha_deg": 3.0, "grid": "g2", "label": "Mach 0.70, 3.0°: thin pocket", "file": "hisa_g2_m06950_a0300_swp.json"},
+  {"case_id": "hisa_g2_m09300_a0300_swp", "mach": 0.93, "alpha_deg": 3.0, "grid": "g2", "label": "Mach 0.93, 3.0°: shock far aft", "file": "hisa_g2_m09300_a0300_swp.json"},
+  {"case_id": "hisa_g2_m09108_a0593_swp", "mach": 0.9108, "alpha_deg": 5.93, "grid": "g2", "label": "Mach 0.91, 5.9°: separated", "file": "hisa_g2_m09108_a0593_swp.json"}
+]}

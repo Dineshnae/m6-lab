@@ -1,0 +1,89 @@
+case,solver and version,grid,used for,case.json,taps.csv,sections.csv,history.csv
+hisa_g0_m08400_a0306_nasa,"hisa tag validated-v2606, commit f6171c1",G0,V2 grid study,c030be9ccb75,e712421026d7,cc449fe7e1d9,98efad80e602
+hisa_g1_m06950_a0000_swp,"hisa tag validated-v2606, commit f6171c1",G1,V7 uncertainty of G2 at another condition; grid study against the tunnel test next to it; V6 iterative error,f7ca13cc0fc1,0fd6e68850bf,da9971b9a735,b8e6b42cfc47
+hisa_g1_m08400_a0306_nasa,"hisa tag validated-v2606, commit f6171c1",G1,V2 grid study; V4 continuum estimate; V5 second solver; V7 uncertainty of G2; grid study against the tunnel test next to it; place where the boundary layer becomes turbulent; V6 iterative error,db556194cc74,db16f1b6dbf2,de2ae1842433,d3c766f68ffe
+hisa_g1_m08800_a0400_swp,"hisa tag validated-v2606, commit f6171c1",G1,V7 uncertainty of G2 at another condition; grid study against the tunnel test next to it; V6 iterative error,9096718901e1,988ca5073704,4fa40603ee9e,7c09df7f1f77
+hisa_g2_m06950_a0000_swp,"hisa tag validated-v2606, commit f6171c1",G2,V7 uncertainty of G2 at another condition; grid study against the tunnel test next to it; V6 iterative error,8a8c231acbd7,515566f19629,af07b021c271,9533bcc16c78
+hisa_g2_m06950_a0300_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,38a4e38e5555,d798dc92d079,c198b1c9957b,69fa9620a8df
+hisa_g2_m06950_a0610_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,0c059ba92e55,74a4f59d73ea,3ff559b266f5,f0c10d7b5ca1
+hisa_g2_m06971_a0609_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,7fc78c01a1ed,ee100f59d0fa,502ca7e17c73,c47895bad1cb
+hisa_g2_m06977_a0006_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,ada79b9b48f5,0e0364ba582b,bab5b8bce59d,52ab3137534b
+hisa_g2_m06990_a0306_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,f1f532c693a9,b7e6baaf97cf,c362d00e62f6,0c023d9571bd
+hisa_g2_m06998_a0004_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,b9cd7436ab96,7b5a86270b7e,fd98106266d7,4ab929aa4add
+hisa_g2_m07001_a0206_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,c8f77b00e6d5,9d174e8d2030,2ada0c44b873,e5d33695adbf
+hisa_g2_m07003_a0108_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,ad2303a744f1,2348dede17c0,e37677042982,5d45678bf1d9
+hisa_g2_m07009_a0408_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,a9ce758bc15b,e751658e75f9,4cdc4ab57d62,17c601bd34fd
+hisa_g2_m07019_a0506_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,4acb5f600712,7199265827ad,06125d57d8ee,a54376c46787
+hisa_g2_m07071_a0521_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,2d690b857fea,88df14ac388c,eb9de1d96f99,a1e365561380
+hisa_g2_m07126_a0252_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,3f5b76347fef,cb20d0a27c3f,287aa7ed1007,ee46a394f03c
+hisa_g2_m07199_a0562_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,8de7817c056f,e2e8644ad636,bdbac2faf78d,e5bab66d3198
+hisa_g2_m07233_a0012_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,401d4b5e3c62,3b788c14569b,ce2e3642ffb2,2b82c7f8fb1b
+hisa_g2_m07308_a0471_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,a43083044c26,befff7dea899,2b0a28cf9a3c,8d8a2dc56213
+hisa_g2_m07412_a0083_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,6384c3a23fe3,d23bf2eb00c1,11a9351656f8,86be663d05da
+hisa_g2_m07417_a0042_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,5f93ec271724,c4a18e91165b,cf06992080ea,f9237fdef2a6
+hisa_g2_m07467_a0393_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,0964a758c2e1,4e0d78998db5,0ae384af849e,d01c65716655
+hisa_g2_m07562_a0366_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,ee8d544b1fda,4c861c1d4c91,d1f6d1ca9b2b,3b097ecbd116
+hisa_g2_m07664_a0266_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,e4e032d07174,912d7969c42b,cb24a9bcceb5,ee79166fb44c
+hisa_g2_m07763_a0075_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,c3ffa945c401,ff1c2e7cddb2,acce681cc874,e8c8f19a2313
+hisa_g2_m07809_a0400_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,adee2de60221,c30ded5ef909,440fc5b520bb,fab603257af9
+hisa_g2_m07825_a0497_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,3996e97e1968,5cde9eea990d,afd890b353aa,d75e667f9ee1
+hisa_g2_m07884_a0240_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,bef5f4bab2f6,3e1984790c6c,3daedec99ff2,6792037645fd
+hisa_g2_m08010_a0444_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,0d36288f5909,b6602faddcf7,2cd28831ff99,5632d1c32242
+hisa_g2_m08046_a0206_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,f1eb3d2170d5,655341bffdb2,67e21228a85c,5bc9b70a3a1a
+hisa_g2_m08100_a0000_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,973ce57255a9,4e5a4a7bd149,b450e3d1c02e,7d447cddfe6b
+hisa_g2_m08100_a0610_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,ff6ea4f06c66,d32fb521a9a3,b2d27cb12d0b,7b89307a1f16
+hisa_g2_m08121_a0453_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,1e4e9b7e1359,551b2fcbe41b,6bc39e84569b,3514b75ba238
+hisa_g2_m08223_a0103_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,377be487d16a,250d83eab547,95f31e5302a5,59b68eb87dd4
+hisa_g2_m08339_a0163_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,555733423f4d,7cbb6a07c63b,e1cff85e9d01,599fbc9bb9ce
+hisa_g2_m08349_a0565_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,e938ecb50fa7,26e7a509d2ce,c989edb332e9,c0d587bfa8a3
+hisa_g2_m08359_a0408_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; place where the boundary layer becomes turbulent; V6 iterative error,5dd495a02a31,2061960bd87c,a434a353ac1d,10c83cde90d1
+hisa_g2_m08371_a0003_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,4f01ca011c3d,5a90f8830906,8071ee33c450,b02fb7fbfa93
+hisa_g2_m08372_a0606_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; place where the boundary layer becomes turbulent; base of a scenario run; V6 iterative error,d4a2f4257215,bc7f0f6a12ee,7add39e7705c,7b7b1caae7b4
+hisa_g2_m08375_a0306_sens,"hisa tag validated-v2606, commit f6171c1",G2,input uncertainty; V6 iterative error,5d8034a4a6ad,8be47e3f618e,f4c2b550d51b,39f92ec48d2f
+hisa_g2_m08386_a0206_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,3ba9bff1c91c,fece9c06d6ad,b9922df78a6d,c1a5e32ec472
+hisa_g2_m08395_a0301_sens,"hisa tag validated-v2606, commit f6171c1",G2,input uncertainty; V6 iterative error,b0706d838ef6,8f846409fc2c,f65cf4af8bcc,ed809e6e36fb
+hisa_g2_m08395_a0306_tun,"hisa tag validated-v2606, commit f6171c1",G2,"input uncertainty; test 2308 on G2, for information; tunnel tests on G2; place where the boundary layer becomes turbulent; base of a scenario run; V6 iterative error",d0d82f57bdf2,9dd460ea1e74,ef5f50301344,6c2dc3146577
+hisa_g2_m08395_a0311_sens,"hisa tag validated-v2606, commit f6171c1",G2,input uncertainty; V6 iterative error,7ec28285f559,3d1992d3bcc3,5f0e8797b4da,64c5b2bfa024
+hisa_g2_m08398_a0107_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,bc80109da72c,48c94b3c0400,3b356ab0abf4,78d55f0535e5
+hisa_g2_m08399_a0004_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,eaa35d840580,9bf49713915c,1050dcfd4abe,fe5cc684f950
+hisa_g2_m08400_a0306_nasa,"hisa tag validated-v2606, commit f6171c1",G2,V2 grid study; V4 continuum estimate; V5 second solver; V7 uncertainty of G2; grid study against the tunnel test next to it; distance between the solutions; place where the boundary layer becomes turbulent; V6 iterative error,169bf579ec15,0b909928eb62,38d6afa5765f,77401435055b
+hisa_g2_m08402_a0322_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,81b98f8eed14,d37de75094ff,9c078319240a,e403a6fb4f1a
+hisa_g2_m08415_a0306_sens,"hisa tag validated-v2606, commit f6171c1",G2,input uncertainty; V6 iterative error,19a74140c0ea,363569bcd6a8,f253e675ef79,12e0d01931a9
+hisa_g2_m08425_a0142_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,f05c9b16da20,c5eedc914300,35079872b95c,72008f9531f2
+hisa_g2_m08447_a0506_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; place where the boundary layer becomes turbulent; base of a scenario run; V6 iterative error,ca2728b16274,cb8552b920d1,11719654f13d,6f2df7e36141
+hisa_g2_m08569_a0543_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,eebc72fd77be,e949d933b331,2dcd89cdf9b5,da3f72917b68
+hisa_g2_m08605_a0031_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,82afef0cdcf4,6f32d732aaf8,340f3949ab31,38f75e1602f2
+hisa_g2_m08747_a0311_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,75485d42324a,25894d2c95e8,db595c126992,749f783e3635
+hisa_g2_m08766_a0115_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,a11481506030,d38bb8faa414,8300955f1475,9e72983dfbe8
+hisa_g2_m08800_a0400_swp,"hisa tag validated-v2606, commit f6171c1",G2,V7 uncertainty of G2 at another condition; grid study against the tunnel test next to it; V6 iterative error,82b9b02b721f,41fe3063409e,1f4f41599569,daa20250f017
+hisa_g2_m08803_a0205_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,6b8ec176e801,ff1668836399,b7a757f7e863,dccf5dc198a8
+hisa_g2_m08808_a0507_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,f7b6fc5dd37a,a56940997af7,69873aaa25c3,5e040a4a035c
+hisa_g2_m08809_a0306_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,a8d62b52b4d3,ff7e17dbbce4,90b6194acab1,1dc41bdf11b5
+hisa_g2_m08823_a0425_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,929773130f32,fd7ea8e55aa7,b6f422febf5b,173b4f0c3437
+hisa_g2_m08831_a0407_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,2f48528abd8c,45a71c908ef7,b4359f48eb8a,50e061314edc
+hisa_g2_m08833_a0108_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,88c52cbf1257,0be0d550c70a,cfb99d63912e,5cb999e50894
+hisa_g2_m08840_a0003_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,82be8389d1f7,f704da8d2c2c,24b29db953ac,3836cd0c6ba1
+hisa_g2_m08857_a0224_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,7875a4db362f,5047604f4757,d60959505806,a2fc4ba4afbe
+hisa_g2_m08868_a0607_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,444b21d486c3,8b99b007762f,b98e1a51d6d7,557bdf50b8ad
+hisa_g2_m08932_a0346_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,b5e74ba79009,d61b12cc2014,64bce433f363,5dedec479751
+hisa_g2_m09036_a0284_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,0aa0ae81ddf8,c19b48213d6d,7f61b751ce3d,47d1dfe101dd
+hisa_g2_m09093_a0170_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,506bbf80382a,18ab70d3d392,1c475e18eadc,99f7cbc00e4f
+hisa_g2_m09108_a0593_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,d3ad103bef7f,ecf02ac43bf8,5876648602a4,2c6b91cd1cea
+hisa_g2_m09180_a0205_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,e9116a79bed4,bb68323de08f,6b3017274c31,5f6bc44d04bc
+hisa_g2_m09181_a0506_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,0cb320661ac3,0bb25da4dc34,34143d73fc07,c9f37af7094d
+hisa_g2_m09190_a0307_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,be29ec3b1ed7,3225b78c1eb2,456c89fafacd,7536286916e9
+hisa_g2_m09207_a0003_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,b14659b8eac7,1c0b015ef20d,ae449d0a52c1,b6bfc2d6a04f
+hisa_g2_m09208_a0107_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,b15090580f63,65b75846c09e,c21488050184,eed7efcef046
+hisa_g2_m09262_a0408_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,3d7f7fa5315a,0c995667a0fa,b50b22b4a4b3,20d2a9c3f4c2
+hisa_g2_m09298_a0607_tun,"hisa tag validated-v2606, commit f6171c1",G2,tunnel tests on G2; V6 iterative error,177c6b098737,f2df19eef79e,1a3a7ea99c4c,abf018d69fd4
+hisa_g2_m09300_a0000_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,feca9b61a90b,c777b37bcb3f,db0c207ad057,9dc2aee939cf
+hisa_g2_m09300_a0300_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,78af79ca42fa,6a6309f28e9c,431cdaea2416,2dff6a6e57c0
+hisa_g2_m09300_a0610_swp,"hisa tag validated-v2606, commit f6171c1",G2,V6 iterative error,00879c81e3ae,85cd82ac0eec,c507f2f1ac4d,6444a6110a9c
+hisa_g3_m06950_a0000_swp,"hisa tag validated-v2606, commit f6171c1",G3,V7 uncertainty of G2 at another condition; grid study against the tunnel test next to it; V6 iterative error,0c62ac1d1a71,a94ae77fe52c,3b26f4a80635,4130b31749cf
+hisa_g3_m08395_a0306_tun,"hisa tag validated-v2606, commit f6171c1",G3,A1 to A4; V6 iterative error,ddcccd64ab05,37c0899c740e,0b485df9cb8f,9833b8ac5baf
+hisa_g3_m08400_a0306_nasa,"hisa tag validated-v2606, commit f6171c1",G3,V2 grid study; V3 code-to-code; V4 continuum estimate; V5 second solver; V7 uncertainty of G2; grid study against the tunnel test next to it; distance between the solutions; place where the boundary layer becomes turbulent; V6 iterative error,1595d9b3e185,c5990bbf3579,8ec14f1bf87a,a112ebed2b47
+hisa_g3_m08800_a0400_swp,"hisa tag validated-v2606, commit f6171c1",G3,V7 uncertainty of G2 at another condition; grid study against the tunnel test next to it; V6 iterative error,40cc5a9146e1,971468b4e8dd,0ffe55aa3544,e1bfe9153b9a
+hisa_g4_m08400_a0306_nasa,"hisa tag validated-v2606, commit f6171c1",G4,V2 grid study; V4 continuum estimate; V7 uncertainty of G2; grid study against the tunnel test next to it; distance between the solutions; place where the boundary layer becomes turbulent; V6 iterative error,2eecd21ff064,717f6ea30f35,44bf346158c3,03c877d576f1
+su2_g1_m08400_a0306_nasa,su2 v8.6.0,G1,V5 second solver; place where the boundary layer becomes turbulent,0b328686a903,650189a80f0b,317b1bf5850f,2e4eb13459e6
+su2_g2_m08400_a0306_nasa,su2 v8.6.0,G2,V5 second solver; place where the boundary layer becomes turbulent,1548e4908122,52dd9a12dad6,8e72bed705c8,f84cd463378a
+su2_g3_m08400_a0306_nasa,su2 v8.6.0,G3,V5 second solver; distance between the solutions; place where the boundary layer becomes turbulent,a154b15129b3,5d1c68770a14,2cf384cc4481,45a5036ec73f

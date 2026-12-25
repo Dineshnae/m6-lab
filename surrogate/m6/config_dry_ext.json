@@ -1,0 +1,16 @@
+{
+ "mode": "DRY RUN",
+ "label": "DRY RUN: external runs on the faces of grid g2, not our CFD",
+ "work": "~/m6/runs/sur_m6/dry_ext/work",
+ "out": "~/m6/runs/sur_m6/dry_ext/out",
+ "dataset": "~/m6/runs/sur_m6/dry_ext/dataset",
+ "hidden": "~/m6/runs/sur_m6/dry_ext/hidden",
+ "app": "~/m6/runs/sur_m6/dry_ext/app_data",
+ "tunnel_table": "~/m6/runs/sur_m6/inputs/agard_ar138_m6.csv",
+ "grid_study": "~/m6/runs/sur_m6/from_m2/_grid",
+ "grid_record": "~/m6/data/grids/g2/grid.json",
+ "models": ["nearest", "linear", "idw", "tps", "podgp", "nfield"],
+ "curve": [10, 20, 30],
+ "nf": "surrogate/ext_immordino_nf/project_g2.json",
+ "nf_net": {"epochs": 12}
+}

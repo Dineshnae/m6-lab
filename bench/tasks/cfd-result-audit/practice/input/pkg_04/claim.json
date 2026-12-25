@@ -1,0 +1,62 @@
+{
+  "canary": "M6LAB-BENCH-CANARY 7c1e4b9a-52d3-4f0e-9a6b-3d8f21c5e7a4",
+  "package": "pkg_04",
+  "wing": "M6-S35",
+  "mach": 0.8,
+  "alpha_deg": 4.0,
+  "scope": {
+    "part": "part of the wing",
+    "y_m": [
+      0.2575,
+      0.7028
+    ],
+    "x_over_c": [
+      0.0,
+      1.0
+    ],
+    "side": "both"
+  },
+  "grids": {
+    "t1": {
+      "cells": 46080,
+      "iterations": 1500,
+      "status": "limit_cycle",
+      "monitor_range": {
+        "CL": 0.0016926,
+        "CD": 0.0001213,
+        "CMy": 0.0012625
+      },
+      "CL": 0.1506516,
+      "CD": 0.0049395,
+      "CMy": -0.1176073
+    },
+    "t2": {
+      "cells": 155520,
+      "iterations": 1800,
+      "status": "converged",
+      "monitor_range": null,
+      "CL": 0.1512593,
+      "CD": 0.0048044,
+      "CMy": -0.1183233
+    },
+    "t3": {
+      "cells": 368640,
+      "iterations": 2200,
+      "status": "converged",
+      "monitor_range": null,
+      "CL": 0.1515639,
+      "CD": 0.0047528,
+      "CMy": -0.118652
+    }
+  },
+  "result": {
+    "grid": "t3",
+    "CL": 0.1515639,
+    "CD": 0.0047528,
+    "CMy": -0.118652,
+    "u95": {
+      "CL": 0.0027641,
+      "CD": 0.000235
+    }
+  }
+}

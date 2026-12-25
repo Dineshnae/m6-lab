@@ -1,0 +1,12 @@
+three.js 0.187.0, MIT licence (see LICENSE), copied unchanged on 24 December 2026.
+
+File                  Source                                                                             SHA-256
+three.module.min.js   https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.module.min.js        20be29171b068e93dfbf793ddbb4e940bf0e470534bdcfb487a783a61c9fb046
+three.core.min.js     https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.core.min.js          41e19c9b5219cc6f1a8d7260cbb6da4f2c75b3369403fd7988e4180116291102
+OrbitControls.js      https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/controls/OrbitControls.js  e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c
+LICENSE               https://cdn.jsdelivr.net/npm/three@0.187.0/LICENSE                                 8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc
+
+The npm package holds no minified build, so the two .min.js files come from cdnjs, whose published SHA-512 values they match.
+The other two match the SHA-256 values that jsDelivr publishes for the npm package.
+three.module.min.js imports "./three.core.js"; the import map in index.html points that name to three.core.min.js.
+node app/dev/test.mjs checks the four hashes.

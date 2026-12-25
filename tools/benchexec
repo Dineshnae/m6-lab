@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Runs one shell command inside the container of a benchmark trial.
+#   tools/benchexec <trial> '<command>'     run a command (cut after 600 s)
+#   tools/benchexec <trial> - <<'EOF'       same, with the command on stdin
+#   tools/benchexec <trial> --time          remaining time
+#   tools/benchexec <trial> --submit        close the trial and hand in /app/output
+# The first call starts the trial and its clock. The last printed line is the status line.
+# This script exits with 0 whenever the command was run; its exit code is in the status line.
+set -uo pipefail
+say() { printf '[benchexec] %s\n' "$*"; }
+usage() { say "usage: tools/benchexec <trial> '<command>' | - | --time | --submit   (quote the command as ONE argument)"; exit 2; }
+[ $# -eq 2 ] || usage
+trial="$1"
+[[ "$trial" =~ ^[a-z0-9][a-z0-9-]*__[a-z0-9][a-z0-9.-]*__[0-9][0-9]$ ]] || { say "bad trial id"; exit 2; }
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck disable=SC1090,SC1091
+source "${VM_ENV:-$HERE/../env/vm.env}" 2>/dev/null || { say "harness error: no machine is configured"; exit 4; }
+T="$(mktemp -d)" || exit 4
+trap 'rm -rf "$T"' EXIT
+: > "$T/in"
+case "$2" in
+  --time)   verb="time --autostart" ;;
+  --submit) verb="submit" ;;
+  --*)      usage ;;
+  -)        verb="exec --autostart"; cat > "$T/in" ;;
+  *)        verb="exec --autostart"; printf '%s\n' "$2" > "$T/in" ;;
+esac
+# The command travels on stdin. Only the checked trial id and a fixed verb are on the ssh command line.
+# ssh's own messages contain the machine address, so they are never printed.
+for try in 1 2 3; do
+  ssh -i "$VM_KEY" -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ServerAliveCountMax=6 \
+    -o ConnectTimeout=15 -o BatchMode=yes -o LogLevel=ERROR "$VM_USER@$VM_HOST" \
+    "python3 ~/m6/bench/harness/trialctl $verb $trial" < "$T/in" > "$T/out" 2> "$T/err"
+  # Retry only if no connection was made, so that a command can never run twice.
+  if [ ! -s "$T/out" ] && grep -q '^ssh: ' "$T/err"; then sleep $((try * 3)); continue; fi
+  break
+done
+cat "$T/out"
+if ! tail -n 1 "$T/out" | grep -q '^\[benchexec\] '; then
+  say "the connection to the trial was lost. If a command was sent, it may still be running. The trial itself is not affected; try again"
+  exit 5
+fi
+exit 0

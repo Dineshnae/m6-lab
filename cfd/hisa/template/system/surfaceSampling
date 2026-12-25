@@ -1,0 +1,19 @@
+FoamFile { version 2.0; format ascii; class dictionary; object surfaceSampling; }
+// Used by run_case.sh after reconstruction, in serial: postProcess -latestTime -dict system/surfaceSampling
+// Face data on the wing patch in polyMesh patch-face order, not interpolated to points.
+functions
+{
+wingSurface
+{
+    type surfaces; libs (sampling);
+    executeControl timeStep; writeControl timeStep; writeInterval 1;
+    interpolationScheme cell;
+    surfaceFormat vtk;
+    formatOptions { vtk { legacy false; format binary; precision 10; } }
+    fields (p wallShearStress yPlus);
+    surfaces
+    {
+        wing { type patch; patches (wing); interpolate false; triangulate false; }
+    }
+}
+}

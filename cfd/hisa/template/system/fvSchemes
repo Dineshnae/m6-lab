@@ -1,0 +1,42 @@
+FoamFile { version 2.0; format ascii; class dictionary; object fvSchemes; }
+fluxScheme   AUSMPlusUp;
+lowMachAusm  false;
+
+ddtSchemes   { default bounded dualTime rPseudoDeltaT steadyState; }
+
+gradSchemes
+{
+    default         @GRAD_DEFAULT@;
+    // Unlimited gradient that feeds the flux limiter. Never limit this one.
+    gradTVD         faceLeastSquares linear;
+    // The cellLimited wrapper is needed on grad(U) even where limiting is weak: plain faceLeastSquares leaves
+    // the first-cell gradient on the wall face, so forces and wallShearStress would not see the wall gradient
+    // that the solver itself uses. cellLimited replaces the wall-normal part by snGrad (see NOTES.md).
+    grad(U)         @GRAD_U@;
+    grad(nuTilda)   cellLimited Gauss linear @GRAD_NUT_K@;
+}
+
+divSchemes
+{
+    default           none;
+    div(tauMC)        Gauss linear;
+    div(phi,nuTilda)  bounded Gauss @TURB_CONV@;
+}
+
+laplacianSchemes
+{
+    default                Gauss linear @NONORTH@;
+    laplacian(muEff,U)     Gauss linear compact;
+    laplacian(alphaEff,e)  Gauss linear compact;
+}
+
+interpolationSchemes
+{
+    default           linear;
+    reconstruct(rho)  @LIMITER@ gradTVD;
+    reconstruct(U)    @LIMITER_U@ gradTVD;
+    reconstruct(T)    @LIMITER@ gradTVD;
+}
+
+snGradSchemes  { default @NONORTH@; }
+wallDist       { method meshWave; }

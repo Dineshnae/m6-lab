@@ -1,0 +1,677 @@
+{
+ "schema": 1,
+ "case_id": "hisa_g2_m09300_a0300_swp",
+ "mach": 0.93,
+ "alpha_deg": 3.0,
+ "grid": "g2",
+ "solver": "HiSA",
+ "turbulence_model": "SA",
+ "n_cells": 368640,
+ "iteration": 1900,
+ "bin": "hisa_g2_m09300_a0300_swp.bin",
+ "layers": {
+  "sonic": {
+   "kind": "mesh",
+   "title": "Sonic surface",
+   "position": {
+    "offset": 0,
+    "count": 38067,
+    "dtype": "float32"
+   },
+   "index": {
+    "offset": 152268,
+    "count": 74250,
+    "dtype": "uint16"
+   },
+   "scalar": {
+    "offset": 300768,
+    "count": 12689,
+    "dtype": "float32"
+   },
+   "scalar_name": "cp"
+  },
+  "friction": {
+   "kind": "lines",
+   "title": "Surface flow lines",
+   "position": {
+    "offset": 351524,
+    "count": 55329,
+    "dtype": "float32"
+   },
+   "offsets": {
+    "offset": 572840,
+    "count": 489,
+    "dtype": "uint32"
+   },
+   "time": {
+    "offset": 574796,
+    "count": 18443,
+    "dtype": "float32"
+   },
+   "scalar": {
+    "offset": 648568,
+    "count": 18443,
+    "dtype": "float32"
+   },
+   "scalar_name": "cf"
+  },
+  "vortex": {
+   "kind": "lines",
+   "title": "Tip vortex",
+   "position": {
+    "offset": 722340,
+    "count": 16008,
+    "dtype": "float32"
+   },
+   "offsets": {
+    "offset": 786372,
+    "count": 51,
+    "dtype": "uint32"
+   },
+   "time": {
+    "offset": 786576,
+    "count": 5336,
+    "dtype": "float32"
+   },
+   "scalar": {
+    "offset": 807920,
+    "count": 5336,
+    "dtype": "float32"
+   },
+   "scalar_name": "total pressure ratio"
+  }
+ },
+ "stats": {
+  "cp_critical": -0.1265,
+  "sonic_area_percent": 82.2,
+  "sonic_area_lower_percent": 71.2,
+  "mach_max": 1.609,
+  "mach_max_at": {
+   "x_over_c": 0.039,
+   "eta": 0.997,
+   "side": "upper",
+   "height_mm": 0.2
+  },
+  "sonic_height_max_chord": 2.425,
+  "sonic_height_max_m": 1.109,
+  "sonic_height_max_eta": 0.996,
+  "sonic_eta_max": 1.639,
+  "cf_reversed_percent": 23.35,
+  "shock_merge_eta": null,
+  "shocks_x_over_c": [
+   [
+    0.064,
+    null,
+    0.929
+   ],
+   [
+    0.187,
+    0.054,
+    0.86
+   ],
+   [
+    0.293,
+    0.07,
+    0.818
+   ],
+   [
+    0.387,
+    0.061,
+    0.777
+   ],
+   [
+    0.469,
+    null,
+    0.743
+   ],
+   [
+    0.54,
+    null,
+    0.712
+   ],
+   [
+    0.603,
+    null,
+    0.678
+   ],
+   [
+    0.658,
+    null,
+    0.641
+   ],
+   [
+    0.706,
+    null,
+    0.615
+   ],
+   [
+    0.748,
+    null,
+    0.605
+   ],
+   [
+    0.785,
+    null,
+    0.567
+   ],
+   [
+    0.817,
+    null,
+    0.51
+   ],
+   [
+    0.845,
+    null,
+    0.462
+   ],
+   [
+    0.87,
+    null,
+    0.427
+   ],
+   [
+    0.891,
+    null,
+    0.401
+   ],
+   [
+    0.91,
+    null,
+    0.391
+   ],
+   [
+    0.927,
+    null,
+    0.386
+   ],
+   [
+    0.941,
+    null,
+    0.386
+   ],
+   [
+    0.954,
+    null,
+    0.392
+   ],
+   [
+    0.965,
+    null,
+    0.398
+   ],
+   [
+    0.975,
+    null,
+    0.406
+   ],
+   [
+    0.983,
+    null,
+    0.419
+   ],
+   [
+    0.99,
+    null,
+    0.427
+   ],
+   [
+    0.997,
+    null,
+    0.433
+   ]
+  ],
+  "p0_min": 0.34,
+  "p0_core": 0.612,
+  "p0_core_one_chord": 0.886,
+  "note": "CFD solution (HiSA, SA model) on grid g2 with 368,640 cells, not a surrogate prediction. The sonic surface is drawn outside the boundary layer."
+ },
+ "definitions": {
+  "cp_critical": "Cp at local Mach 1, isentropic relation",
+  "sonic_area_percent": "share of the upper surface (plan-view area, y up to 1.1963 m) with Cp below the critical value",
+  "sonic_area_lower_percent": "the same for the lower surface",
+  "mach_max": "largest local Mach number in any cell",
+  "mach_max_at": "centre of that cell; height is its distance from the wing along the grid line",
+  "sonic_height_max_chord": "largest distance of the sonic surface from the wing, in chords of the section below it",
+  "sonic_height_max_m": "the same in metres",
+  "sonic_height_max_eta": "spanwise position of that largest distance, y / 1.1963 m",
+  "sonic_eta_max": "outermost point of the sonic surface, y / 1.1963 m; above 1 it reaches round the tip",
+  "cf_reversed_percent": "share of the upper surface (plan-view area, y up to 1.1963 m) where the wall shear points upstream",
+  "shock_merge_eta": "upper surface: spanwise position where the front and the rear shock become one, from the wall pressure of each row of cells (rules in analysis/flow/m6flow/shocks.py); null if there is no clean pair of shocks",
+  "shocks_x_over_c": "per row of cells: eta, front shock, rear shock (place of the steepest pressure rise, x/c) or null",
+  "p0_min": "lowest value on the drawn vortex lines: total pressure over that of the free stream; it lies where a line passes through the boundary layer of the tip",
+  "p0_core": "lowest total pressure in the vortex core, over that of the free stream, 0.1 tip chords (46 mm) behind the tip trailing edge",
+  "p0_core_one_chord": "lowest total pressure on the drawn vortex lines, which start round the core, one root chord (0.81 m) behind the tip trailing edge, over that of the free stream; a good part of the recovery is numerical diffusion, because the cells are large there"
+ },
+ "settings": {
+  "friction_spacing_m": 0.007,
+  "friction_lift_m": 0.0008,
+  "friction_time_speed": "10 friction velocities",
+  "line_tolerance_m": 0.0001,
+  "vortex_seed_plane_x_m": 1.15569,
+  "vortex_ends_x_m": [
+   0.53109,
+   1.95706
+  ],
+  "sonic_lattice_m": 0.02512
+ },
+ "reader_checks": {
+  "wall_shear_sign": -1.0,
+  "cos_shear_to_first_cell_velocity": {
+   "min": 0.99797,
+   "p1": 0.99969,
+   "median": 1.0,
+   "p99": 1.0,
+   "max": 1.0
+  },
+  "first_cell_shear_over_wall_shear": {
+   "min": 0.98942,
+   "p1": 0.99882,
+   "median": 1.00001,
+   "p99": 1.00025,
+   "max": 1.00243
+  }
+ },
+ "checks": {
+  "sonic": {
+   "crossings_to_surface_mm": {
+    "n": 5438,
+    "median": 0.2,
+    "p95": 5.726,
+    "max": 22.933
+   },
+   "crossings_to_surface_cells": {
+    "n": 4604,
+    "median": 0.025,
+    "p95": 0.146,
+    "max": 1.09
+   },
+   "foot_to_critical_pressure_front_cells": {
+    "n": 24,
+    "median": 0.032,
+    "p95": 0.155,
+    "max": 0.192
+   },
+   "foot_to_critical_pressure_front_percent_chord": {
+    "n": 24,
+    "median": 0.018,
+    "p95": 0.085,
+    "max": 0.14
+   },
+   "foot_to_critical_pressure_front_mean_offset_cells": 0.027,
+   "rows_with_thick_layer_front": 0,
+   "foot_to_critical_pressure_rear_cells": null,
+   "foot_to_critical_pressure_rear_percent_chord": null,
+   "rows_with_thick_layer_rear": 24,
+   "foot_rows": [
+    {
+     "eta": 0.064,
+     "front": [
+      0.0182,
+      0.0184
+     ],
+     "rear": [
+      0.9439,
+      null
+     ]
+    },
+    {
+     "eta": 0.187,
+     "front": [
+      0.0114,
+      0.0128
+     ],
+     "rear": [
+      0.8949,
+      null
+     ]
+    },
+    {
+     "eta": 0.293,
+     "front": [
+      0.0107,
+      0.0109
+     ],
+     "rear": [
+      0.8575,
+      null
+     ]
+    },
+    {
+     "eta": 0.387,
+     "front": [
+      0.0105,
+      0.0106
+     ],
+     "rear": [
+      0.8335,
+      null
+     ]
+    },
+    {
+     "eta": 0.469,
+     "front": [
+      0.0104,
+      0.0105
+     ],
+     "rear": [
+      0.8162,
+      null
+     ]
+    },
+    {
+     "eta": 0.54,
+     "front": [
+      0.0103,
+      0.0104
+     ],
+     "rear": [
+      0.804,
+      null
+     ]
+    },
+    {
+     "eta": 0.603,
+     "front": [
+      0.0102,
+      0.0104
+     ],
+     "rear": [
+      0.7936,
+      null
+     ]
+    },
+    {
+     "eta": 0.658,
+     "front": [
+      0.0102,
+      0.0104
+     ],
+     "rear": [
+      0.7781,
+      null
+     ]
+    },
+    {
+     "eta": 0.706,
+     "front": [
+      0.0101,
+      0.0103
+     ],
+     "rear": [
+      0.7658,
+      null
+     ]
+    },
+    {
+     "eta": 0.748,
+     "front": [
+      0.0101,
+      0.0103
+     ],
+     "rear": [
+      0.7426,
+      null
+     ]
+    },
+    {
+     "eta": 0.785,
+     "front": [
+      0.0101,
+      0.0103
+     ],
+     "rear": [
+      0.781,
+      null
+     ]
+    },
+    {
+     "eta": 0.817,
+     "front": [
+      0.0101,
+      0.0103
+     ],
+     "rear": [
+      0.7974,
+      null
+     ]
+    },
+    {
+     "eta": 0.845,
+     "front": [
+      0.01,
+      0.0102
+     ],
+     "rear": [
+      0.8144,
+      null
+     ]
+    },
+    {
+     "eta": 0.87,
+     "front": [
+      0.01,
+      0.0102
+     ],
+     "rear": [
+      0.8061,
+      null
+     ]
+    },
+    {
+     "eta": 0.891,
+     "front": [
+      0.01,
+      0.0102
+     ],
+     "rear": [
+      0.7684,
+      null
+     ]
+    },
+    {
+     "eta": 0.91,
+     "front": [
+      0.0099,
+      0.0101
+     ],
+     "rear": [
+      0.7244,
+      null
+     ]
+    },
+    {
+     "eta": 0.927,
+     "front": [
+      0.0099,
+      0.0101
+     ],
+     "rear": [
+      0.6716,
+      null
+     ]
+    },
+    {
+     "eta": 0.941,
+     "front": [
+      0.0098,
+      0.01
+     ],
+     "rear": [
+      0.6401,
+      null
+     ]
+    },
+    {
+     "eta": 0.954,
+     "front": [
+      0.0098,
+      0.0099
+     ],
+     "rear": [
+      0.6232,
+      null
+     ]
+    },
+    {
+     "eta": 0.965,
+     "front": [
+      0.0096,
+      0.0098
+     ],
+     "rear": [
+      0.6142,
+      null
+     ]
+    },
+    {
+     "eta": 0.975,
+     "front": [
+      0.0095,
+      0.0096
+     ],
+     "rear": [
+      0.614,
+      null
+     ]
+    },
+    {
+     "eta": 0.983,
+     "front": [
+      0.0092,
+      0.0093
+     ],
+     "rear": [
+      0.6235,
+      null
+     ]
+    },
+    {
+     "eta": 0.99,
+     "front": [
+      0.0086,
+      0.0087
+     ],
+     "rear": [
+      0.6497,
+      null
+     ]
+    },
+    {
+     "eta": 0.997,
+     "front": [
+      0.0078,
+      0.0069
+     ],
+     "rear": [
+      0.6807,
+      null
+     ]
+    }
+   ],
+   "vtk_contour_to_surface_mm": {
+    "n": 10685,
+    "median": 0.231,
+    "p95": 6.095,
+    "max": 24.458
+   }
+  },
+  "friction": {
+   "half_step_mm": {
+    "n": 61,
+    "median": 0.0208,
+    "p95": 0.2975,
+    "max": 0.4645
+   },
+   "half_step_lines_above_1_mm": [
+    0,
+    61
+   ],
+   "vtk_tracer_mm": {
+    "n": 57,
+    "median": 6.548,
+    "p95": 20.226,
+    "max": 28.793
+   },
+   "vtk_tracer_length_share": 0.999,
+   "nearest_neighbour_mm": {
+    "median": 7.08,
+    "min_same_side": 3.69
+   },
+   "length_running_upstream_percent": 10.85,
+   "total_length_m": 218.61,
+   "clearance_mm": {
+    "g2": {
+     "min": 0.695,
+     "p1": 0.723,
+     "median": 0.798
+    }
+   }
+  },
+  "vortex": {
+   "downstream_reached": [
+    50,
+    50
+   ],
+   "downstream_half_step_mm": {
+    "n": 50,
+    "median": 0.01,
+    "p95": 0.041,
+    "max": 2.906
+   },
+   "downstream_other_method_mm": {
+    "n": 50,
+    "median": 0.01,
+    "p95": 0.041,
+    "max": 2.265
+   },
+   "downstream_other_method_disagrees_on_reach": 0,
+   "upstream_reached": [
+    49,
+    50
+   ],
+   "upstream_half_step_mm": {
+    "n": 48,
+    "median": 0.012,
+    "p95": 0.923,
+    "max": 5.601
+   },
+   "upstream_other_method_mm": {
+    "n": 48,
+    "median": 0.012,
+    "p95": 4.834,
+    "max": 106.578
+   },
+   "upstream_other_method_disagrees_on_reach": 2,
+   "total_pressure_ratio_at_upstream_end": [
+    0.6123,
+    1.0
+   ],
+   "cells_at_the_tip_wake": [
+    {
+     "root_chords_behind": 0.1,
+     "cell_mm": [
+      8.6,
+      22.0,
+      27.0
+     ]
+    },
+    {
+     "root_chords_behind": 0.5,
+     "cell_mm": [
+      30.8,
+      50.4,
+      84.6
+     ]
+    },
+    {
+     "root_chords_behind": 1.0,
+     "cell_mm": [
+      59.2,
+      77.2,
+      162.4
+     ]
+    }
+   ]
+  }
+ }
+}

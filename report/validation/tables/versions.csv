@@ -1,0 +1,12 @@
+software,version
+OpenFOAM ESI,v2606 (apt 2606.0~rc2-1)
+"Open MPI (for OpenFOAM, HiSA)",4.1.6
+HiSA,"tag validated-v2606, commit f6171c1"
+SU2,v8.6.0 linux64-mpi
+MPICH (for SU2),4.2.0
+gcc / cmake / flex / bison,13.3.0 / 3.28.3 / 2.6.4 / 3.8.2
+gmsh,4.12.1
+uv,0.14.0
+Python venv,3.12.3
+Node.js / npm,v26.15.1 LTS / 11.21.3
+Xvfb / Mesa,21.1.12 / 25.2.8

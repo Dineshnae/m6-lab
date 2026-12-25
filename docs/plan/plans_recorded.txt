@@ -1,0 +1,52 @@
+file: campaign/PLAN.md
+sha256: 3be55f320afb24ab75f313b38b3bc2e91733b9fd3d4a61b8e5591792ca00dd68
+recorded_utc: 2026-12-23T07:49:20Z
+file: bench/DESIGN.md
+sha256: e02d3f6dd72a2f69161bfb06f72c02fccaab49b11efc36e767988117681619c6
+recorded_utc: 2026-12-23T07:49:20Z
+29cf95ee5db084528fe89652ebeedaffc3a225eae8dc066217006334828f1abc  campaign/PLAN.md  amended 2026-12-23T09:03:56Z (hidden-design seed from a private salt; second machine)
+c9448a3fa77e3a501474128e9be863d4fcd0ba039697cf8b3430b0e740d13ffe  campaign/design_train.csv  recorded 2026-12-23T09:03:56Z
+10e3ceb7bf3609eb10daeea2b088a33f6e536f563544541e5681f6e7fd425bcf  campaign/PLAN.md  amended 2026-12-23T09:13:25Z (machine assignment; early trial runs)
+d2fd10861db4b25b38945874749f61a40afca604129cc10813eff409f4c5f224  campaign/PLAN.md  amended 2026-12-23T13:48:32Z (settings frozen; early runs become results; two cases at a time)
+92954612909ba24802fed2eb4f316cacbdb596c47fb44a95fd7fde4773792151  campaign/PLAN.md  corrected 2026-12-23T13:48:48Z (clock time in the last amendment)
+d239713324a20c92bdb7ae14e5772a632f9566f62053042393124527938b22c7  campaign/PLAN.md  amended 2026-12-23T13:52:09Z (training hull widened to cover all tunnel conditions)
+678f6c6f389ae91c51abd7f89458574bf923dbcd5efd48489b2925af947eae09  campaign/design_train.csv  recorded 2026-12-23T13:52:10Z (six hull points moved)
+82a8cee6496a04cc6fbae4497f643bef7da98cecb7106b0d6af160cb7eb9a510  campaign/PLAN.md  corrected 2026-12-23T13:52:23Z (clock time; pointer to section 5)
+c2ddd2fd1f5d445c49d7d28e8cce52b908f0b6e6fcdde1d94f003450db6be704  docs/plan/SPEC.md  amended 2026-12-23T13:58:10Z (section 8.1: additions to the case record)
+26ba51c2719c6dc62c286785daa8991c9ca3b0eee8b5fd4f73c4201fc58598db  campaign/PLAN.md  amended 2026-12-23T14:04:24Z (sweep shared between the machines)
+8fff0107961e85a0413bd55549181974ba7dbb3bbd5252788f6f7d4101a42f9e  data/exp/agard_ar138_m6.csv  recorded 2026-12-23T14:04:24Z (final tunnel table, before any comparison with a production run)
+e7d6a23fd6713e2f0ace893392effb6e5f2e7a75707c8af02d8c286b74f484f4  campaign/PLAN.md  amended 2026-12-23T14:12:57Z (mapped starts by grid index)
+1f7dcb3c9bf4e3a64e49ff7794f30199ef5fd4f14edbfd53ce1378627cb38d21  campaign/PLAN.md  corrected 2026-12-23T14:19:49Z (block letter E, not D, in the 19:34 IST amendment)
+6af80aa6942abf81adf5258774d4f952556e3ac786e012b0795dee3478d01b04  campaign/PLAN.md  amended 2026-12-23T14:22:52Z (rule for faster pseudo-time stepping, before its test)
+86715cc563984c3fcfae1da4206b8b9bae657e9204c112b9503bccc53d54380f  campaign/PLAN.md  amended 2026-12-23T15:38:02Z (result of the pseudo-time test)
+858db58b053b728fb4302f0fefc40320085792c221178451a407c27f56920e30  campaign/PLAN.md  amended 2026-12-23T19:55:15Z (sweep shared by Mach number; g4 continued)
+0f616f9b1ef989215d01518eb898b1324b2a04dda78491e9f7e7b2509130efc5  campaign/PLAN.md  amended 2026-12-24T02:23:04Z (g2 run for the second ladder corner; five hidden points on machine 2; shared list for the lanes)
+6d610d8a76e676c2dafa5074e9dee7ee9fe0b88d723d24dfd10912302741c63d  campaign/PLAN.md  corrected 2026-12-24T02:25:22Z (six instead of five hidden points on machine 2, before the first of them ran)
+c3e36edc1051e8640725edd9cc6fd1880d593b7af7d1d75fefa9110e58286bd9  campaign/PLAN.md  amended 2026-12-24T02:40:41Z (SU2 set-up frozen; which SU2 runs count for V5)
+aa9d09772b7eb74d71268dfabc6002ccf8751b8528eb5672ec89accfe3232970  campaign/PLAN.md  corrected 2026-12-24T02:40:59Z (clock time of the last two amendments)
+2fcd0ecfc9852628289b67aa9fe56f107e3a171e9ace08ad6abf45516cfa954e  campaign/PLAN.md  amended 2026-12-24T03:19:18Z (stopping rule near zero lift)
+b9be97fa613ad467214cb3d91e5fd59a40be6cbc64ce4edb3797b0700d33c13d  campaign/PLAN.md  amended 2026-12-24T03:20:37Z (correction of the g4 drift, continuation dropped)
+e5e68a395fe1c3ea021ed8607e8753e22ff179c549e7378bfb233917f73da993  campaign/PLAN.md  corrected 2026-12-24T03:20:56Z (clock times of the last two amendments)
+b7a26a34e68a3a9e53bd69c1d459e666716958309f65092de139d99755044a36  campaign/PLAN.md  amended 2026-12-24T07:01:59Z (lanes continue g2 runs until the acceptance rule of the data set is met)
+792db7bfe5b8c4ed0df02523b78bd782b601e6f95fe7132b6719534367894fce  campaign/PLAN.md  corrected 2026-12-24T07:30:55Z (dry run of the models named; two hidden conditions withheld)
+2aa5a0b94d7ea44844a5dbd62643868f3c1f6b1b79473d5b4487ccfd8b4f2637  surrogate/m6/RULES.md  recorded 2026-12-24T07:30:55Z (text as it stands; changes since 02:20 IST are listed in it)
+1ac7b7f19c078ae4a36a6d2cd5ed5a96146027bbdb08ee39c25d167ad281e9e2  campaign/PLAN.md  amended 2026-12-24T07:44:00Z (count of finished runs corrected; longer continuation of late-settling runs)
+6d72f4151a4713c649511379fba09d128771b6159e3cb66c05e2fc17f9016355  surrogate/m6/RULES.md  amended 2026-12-24T08:03:28Z (dry run with networks named; two announced points; shock values of single runs; hash of the code at an opening)
+2a526cde0e3c2940e55a12291bdfac3c68a34ec7f2480c1e21daebc815a4a365  surrogate/m6/RULES.md  amended 2026-12-24T08:09:02Z (coverage of the bands at steep places and near shocks is reported as well)
+43005f151443ef8b9d5c446a000b56cd03111b613b304a539d8f5bf6ebec71bd  campaign/PLAN.md  amended 2026-12-24T12:45:44Z (free stream read back from every stored solution, entry of 15:41 IST; state of the hidden set when it was opened)
+cfb3598a8a0cfcb003849ddf561eeb476b31ab3641b32f4203d7312a3f0c1133  campaign/PLAN.md  amended 2026-12-24T13:38:07Z (scenario runs for test 2565 with the reading of each outcome; expectation for tests 2541 and 2542)
+daf29cde8b071fe8a62208cee851eccbd7940af2c48a155cabcbc2aac4b821aa  campaign/PLAN.md  amended 2026-12-24T13:48:38Z (when a flow counts as separated in block S; corrections: reason for the freeze, what the start changes, clock time of two entries)
+87d2a699f341e01bd1b1cb8fcebe0c2a97956e6ae28659d109cd0fde2d8e2f65  campaign/PLAN.md  corrected 2026-12-24T14:30:05Z (four runs of block S were passed over by the lanes, not waiting)
+1cadc37eb736b5daa3196308faaf0e2ea389216a21a26886d8c50a506edf08e9  campaign/PLAN.md  amended 2026-12-24T14:43:58Z (the four runs of block S queued again; their pseudo-time step)
+f789f0fce88caf305cb83dcd2ef2698f08e3903943aa9397b3f02debd992094c  docs/plan/validation_plan.md  recorded 2026-12-23T07:21:15Z (the limits of the validation. Not changed since. Copied on 2026-12-24 from validation_plan.sha256, where it was recorded)
+1d89caf009d514bbc8a283b79616a8a4716087429dc5345947c9f3369a855c00  surrogate/m6/RULES.md  amended 2026-12-24T15:54:40Z (the reason why two hidden runs were left out is given as well)
+a0a4ea8436cf41e2782ef74c45a700c802edf295a0eb594b64bb9b29997a21cc  bench/tasks/transonic-wing-cfd/authoring/NOTES.md, section 'The bands are set again after the first four trials' alone  recorded 2026-12-24T16:51:34Z (rule for the new bands, before the runs on t2 and t3 had finished)
+d5724a1bc6ff70cf8a269631aa18306e34fd91cf3514a8369cc26aa1dbe9ed96  campaign/PLAN.md  amended 2026-12-24T22:44:09Z (temperature check of every cell; result of block S; one more run of test 2565 on a finer grid; the two withheld points count as known)
+5b2ea013f4cc0364c171e8b4e2bf1ac20b4272ee0e94bdc2e558a154e026c3f5  campaign/PLAN.md  amended 2026-12-24T23:24:06Z (four more runs of block S before they start: the SST model with the reading of each outcome, and test 2308 with 0.3 degrees more and less; heading of section 5)
+ccef4484f154fc076111b95f869415fa6d70c2322c210642c01ac2581f4f72fd  campaign/PLAN.md  amended 2026-12-24T23:58:25Z (wording only: internal names removed from four lines)
+a6b877155387741d56531e73cfb095ff07a6e22374417bec7db1258293305a4a  campaign/PLAN.md  amended 2026-12-25T00:50:25Z (wording only: the pointer to a note that is not public)
+bcd1aa3e9b9a3e9e40bce67a797bb5adbab24fa0d24da24742e2662c653b2cb9  campaign/PLAN.md  amended 2026-12-25T04:40:05Z (results of the SST runs and of the runs with another angle; test 2593 accepted and the tunnel set opened; one evaluation added after the tunnel runs were known)
+# Only the last hash of a file can match it. Three of the last ones match no file of the public copy:
+# docs/plan/SPEC.md was changed after 2026-12-23T13:58:10Z without a new record, and the public copy is a shortened one.
+# bench/DESIGN.md was changed after 2026-12-23T07:49:20Z without a new record, and it is not in the public copy.
+# The rule for the bands of transonic-wing-cfd stands in a private file, because its text names what sets which band. Evaluators can get it and check the hash.

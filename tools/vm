@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Helper for the AWS CFD machine. Run it from Git Bash on the laptop, from the project folder.
+#   tools/vm run '<command>'            run a command on the VM (login shell)
+#   tools/vm push <local> <remote_dir>  copy a local file or folder into a VM folder
+#   tools/vm pull <remote> <local_dir>  copy a VM file or folder into a local folder
+#   tools/vm q <name> <cores> '<cmd>'   QUEUE a job that needs <cores> of the VM's 8 cores (use this for every solver run)
+#   tools/vm q <name> <cores> < job.sh  same, with the job script on stdin
+#   tools/vm bg <name> '<command>'      start a detached job at once, outside the queue (light jobs only: downloads, copies)
+#   tools/vm bg <name> < script.sh      same, with the job script on stdin
+#   tools/vm status <name> [lines]      QUEUED, RUNNING or FINISHED, plus the last log lines
+#   tools/vm wait <name> [seconds]      block until the job ends or the timeout passes (default 540 s)
+#   tools/vm qstat                      list the queue
+#   tools/vm kill <name>                remove a queued job or stop a running one
+# Jobs live on the VM in ~/m6/jobs/<name>.sh with logs in ~/m6/logs/<name>.log
+# Set VM_ENV=env/vm2.env to address a second machine.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck disable=SC1090,SC1091
+source "${VM_ENV:-$HERE/../env/vm.env}"
+SSH=(ssh -i "$VM_KEY" -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ServerAliveCountMax=6 -o ConnectTimeout=15 -o BatchMode=yes -o LogLevel=ERROR "$VM_USER@$VM_HOST")
+cmd="${1:-}"; [ $# -gt 0 ] && shift
+case "$cmd" in
+  run)
+    "${SSH[@]}" "bash -lc $(printf '%q' "$*")"
+    ;;
+  push)
+    src="$1"; dst="$2"
+    tar -C "$(dirname "$src")" -czf - "$(basename "$src")" | "${SSH[@]}" "mkdir -p $dst && tar -C $dst -xzf -"
+    ;;
+  pull)
+    src="$1"; dst="$2"; mkdir -p "$dst"
+    "${SSH[@]}" "tar -C \$(dirname $src) -czf - \$(basename $src)" | tar -C "$dst" -xzf -
+    ;;
+  install-queue)
+    "${SSH[@]}" "mkdir -p ~/m6/bin && cat > ~/m6/bin/m6q && chmod +x ~/m6/bin/m6q && (tsp -S 8; echo queue slots: \$(tsp -S))" < "$HERE/remote/m6q"
+    ;;
+  q)
+    name="$1"; n="$2"; shift 2
+    if [ $# -gt 0 ]; then body="$*"; else body="$(cat)"; fi
+    printf '%s\n' "$body" | "${SSH[@]}" "~/m6/bin/m6q submit $name $n"
+    ;;
+  qstat)
+    "${SSH[@]}" "~/m6/bin/m6q list"
+    ;;
+  bg)
+    name="$1"; shift
+    if [ $# -gt 0 ]; then body="$*"; else body="$(cat)"; fi
+    printf '%s\n' "$body" | "${SSH[@]}" "mkdir -p ~/m6/jobs ~/m6/logs && cat > ~/m6/jobs/$name.sh && chmod +x ~/m6/jobs/$name.sh && rm -f ~/m6/logs/$name.done ~/m6/logs/$name.tsp && (nohup setsid bash -lc 'bash ~/m6/jobs/$name.sh; rc=\$?; echo \"[job $name exit \$rc]\"; echo \$rc > ~/m6/logs/$name.done' > ~/m6/logs/$name.log 2>&1 < /dev/null & echo \$! > ~/m6/logs/$name.pid) && echo started $name"
+    ;;
+  status)
+    name="$1"; n="${2:-15}"
+    "${SSH[@]}" "~/m6/bin/m6q state $name; tail -n $n ~/m6/logs/$name.log 2>/dev/null"
+    ;;
+  wait)
+    name="$1"; limit="${2:-540}"
+    "${SSH[@]}" "t=0; while [ ! -f ~/m6/logs/$name.done ] && [ \$t -lt $limit ]; do sleep 5; t=\$((t+5)); done; ~/m6/bin/m6q state $name; tail -n 8 ~/m6/logs/$name.log 2>/dev/null"
+    ;;
+  kill)
+    name="$1"
+    "${SSH[@]}" "~/m6/bin/m6q kill $name"
+    ;;
+  *)
+    sed -n '2,16p' "${BASH_SOURCE[0]}"; exit 2
+    ;;
+esac

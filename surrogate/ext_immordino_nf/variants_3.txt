@@ -1,0 +1,4 @@
+long_s1_b0 1 sigma=1.0 beta=0.0 batch=2048 epochs=480
+long_s1_b2 1 sigma=1.0 beta=2.0 batch=2048 epochs=480
+long_nomirror 0 sigma=1.0 beta=0.0 batch=2048 epochs=480 mirror=false
+long_s05_b0 0 sigma=0.5 beta=0.0 batch=2048 epochs=480

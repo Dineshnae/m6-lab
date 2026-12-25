@@ -1,0 +1,8 @@
+{
+ "dataset": "~/m6/data/ext_immordino",
+ "out": "~/m6/runs/sur_nf/base",
+ "folds": [0],
+ "seeds": [0],
+ "net": {"width": 128, "depth": 4, "n_freq": 64, "sigma": 1.0, "beta": 2.0, "points_per_case": 4096, "batch": 8192,
+         "epochs": 300, "lr": 0.003, "mirror": true, "threads": 2}
+}

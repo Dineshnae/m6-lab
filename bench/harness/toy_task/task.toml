@@ -1,0 +1,34 @@
+# M6LAB-BENCH-CANARY 7c1e4b9a-52d3-4f0e-9a6b-3d8f21c5e7a4
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "m6lab/toy-section-normal-force"
+description = "Integrate a pressure distribution. Smoke test of the Harbor plumbing, not a benchmark task."
+keywords = ["smoke-test"]
+
+[metadata]
+purpose = "infrastructure smoke test"
+
+[agent]
+timeout_sec = 300.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 1024
+storage_mb = 2048
+network_mode = "no-network"
+workdir = "/app"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 120.0
+
+[verifier.environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 1024
+storage_mb = 2048
+network_mode = "no-network"

@@ -1,0 +1,19 @@
+condition,quantity,value on G2,value on G3,U95 on G2,"U95, %",method
+NASA case,CL,0.2663568560712619,0.26996160509175904,0.024829657355653748,9.321951656093564,Eca-Hoekstra least squares
+NASA case,CD,0.019429388491174048,0.018001419351509132,0.009680972336178028,49.82643864769951,Eca-Hoekstra least squares
+NASA case,CDp,0.014901140111952434,0.013213427781477707,0.01107976280042132,74.35513468888244,Eca-Hoekstra least squares
+NASA case,CDv,0.0045282483792216145,0.004787991570031426,0.001015578819092982,22.427630598910643,Eca-Hoekstra least squares
+NASA case,CMy,-0.18947282354048384,-0.19185547427635335,0.01795532214722892,9.476463068273475,Eca-Hoekstra least squares
+NASA case,Cp at the taps (RMS of U95),,,0.2122916623377975,,per tap
+"Mach 0.695, alpha 0 deg",CL,-1.6745376672811058e-06,-8.392703480614741e-06,4.2784108600703675e-05,,"grid convergence index, three grids, bounded order, percent not given (value near zero)"
+"Mach 0.695, alpha 0 deg",CD,0.00974255482735592,0.008129200540510764,0.010274519405698101,105.46021641929578,"grid convergence index, three grids, bounded order"
+"Mach 0.695, alpha 0 deg",CDp,0.00485372015516979,0.002937873196684388,0.005083716710016089,104.73856232937791,"grid convergence index, three grids, bounded order"
+"Mach 0.695, alpha 0 deg",CDv,0.004888834672186131,0.005191327343826375,0.003931178962202019,80.41137051673135,"grid convergence index, three grids, bounded order"
+"Mach 0.695, alpha 0 deg",CMy,8.210997615978504e-06,8.03454958004672e-06,8.098208543332264e-05,,"three times the range of the three grids, which give no order: a bound, no 95 % value, percent not given (value near zero)"
+"Mach 0.695, alpha 0 deg",Cp at the taps (RMS of U95),,,0.16550371714525244,,"grid convergence index at every tap, three grids"
+"Mach 0.88, alpha 4 deg",CL,0.34534845731076785,0.3522468855611732,0.0439320956999496,12.721092209894119,"grid convergence index, three grids, bounded order"
+"Mach 0.88, alpha 4 deg",CD,0.03951624959989321,0.03965578813994078,0.00476809614460573,12.066165673319908,"three times the range of the three grids, which give no order: a bound, no 95 % value"
+"Mach 0.88, alpha 4 deg",CDp,0.035398761428518735,0.03527952959912887,0.0007593184924302096,2.145042543263874,"grid convergence index, three grids, bounded order"
+"Mach 0.88, alpha 4 deg",CDv,0.004117488171374473,0.0043762585408119135,0.004543603662608321,110.34891840603892,"grid convergence index, three grids, bounded order"
+"Mach 0.88, alpha 4 deg",CMy,-0.2644884847263362,-0.27202323180183624,0.047984441901868735,18.142355782149757,"grid convergence index, three grids, bounded order"
+"Mach 0.88, alpha 4 deg",Cp at the taps (RMS of U95),,,0.38427746046939265,,"grid convergence index at every tap, three grids"

@@ -1,0 +1,9 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object nuTilda; }
+dimensions [0 2 -1 0 0 0 0];
+internalField uniform @NUTILDA_INF@;   // 3 nu_inf
+boundaryField
+{
+    wing      { type boundaryCorrectedFixedValue; value uniform 0; }
+    farfield  { type inletOutlet; inletValue uniform @NUTILDA_INF@; value uniform @NUTILDA_INF@; }
+    symmetry  { type symmetry; }
+}

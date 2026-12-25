@@ -1,0 +1,218 @@
+--- a/app/js/explorer.js
++++ b/app/js/explorer.js
+@@ -94,7 +94,7 @@
+     $('station-table').addEventListener('toggle', () => this.table());
+     const cv = app.model.info?.cv ?? {}, pct = (v) => `${(100 * v).toFixed(0)} %`;
+     this.held = Number.isFinite(cv.coverage_2sd) && CONFIG.bandSd === 2
+-      ? ` In cross-validation it held ${pct(cv.coverage_2sd)} of the surface on average${Number.isFinite(cv.coverage_2sd_worst_run) ? ` and ${pct(cv.coverage_2sd_worst_run)} in the worst run` : ''}${cv.coverage_2sd < 0.945 ? ', so it is not a 95 % band' : ''}.` : '';
++      ? ` In cross-validation it held ${pct(cv.coverage_2sd)} of the surface on average${Number.isFinite(cv.coverage_2sd_worst_run) ? ` and ${pct(cv.coverage_2sd_worst_run)} in the worst run` : ''}${cv.coverage_2sd < 0.945 ? ', so it is not a 95 % band' : ''}.${Number.isFinite(cv.coverage_2sd_shock) ? ` Within 0.05 chord of a shock it held only ${pct(cv.coverage_2sd_shock)}.` : ''}` : '';
+     this.select(app.state.station);
+   }
+ 
+--- a/src/m6sur/export.py
++++ b/src/m6sur/export.py
+@@ -309,13 +309,15 @@
+     return np.array([[float(rows[i][c]) for c in LOADS] for i in ds.case_ids])
+ 
+ 
+-def sd_band_coverage(Y, Mean, S, weights, multiple):
+-    """Area-average share of a held-out run inside mean +- multiple * calibrated sd, factor from the other runs."""
++def sd_band_coverage(Y, Mean, S, weights, multiple, where):
++    """Area-average share of a held-out run inside mean +- multiple * calibrated sd, factor from the other runs. Third value: the shares held
++    at the steep places and near shocks (`where` from conformal.SteepPlaces)."""
+     Z = conformal.standardized(Y, Mean, S)
+     A = np.asarray(weights) / np.sum(weights)
+     r = conformal._Ranked(Z, weights)
+-    c = [1 - ((Z[i] > multiple * r.factor(conformal.LEVELS[0], leave=i)) @ A) for i in range(len(Z))]
+-    return float(np.mean(c)), float(np.min(c))
++    lam = [multiple * r.factor(conformal.LEVELS[0], leave=i) for i in range(len(Z))]
++    c = [1 - ((Z[i] > lam[i]) @ A) for i in range(len(Z))]
++    return float(np.mean(c)), float(np.min(c)), conformal._at_places(where, lam)
+ 
+ 
+ def cross_validation(ds, oof, L):
+@@ -323,7 +325,8 @@
+     tr, w = ds.train_index, ds.weights
+     Y, mean, sd = np.asarray(ds.Y[tr]), oof["mean"][tr], oof["sd"][tr]
+     cal = conformal.calibrate(Y, mean, sd, w)
+-    loo = conformal.leave_one_out_coverage(Y, mean, sd, w)
++    places = conformal.SteepPlaces(ds)
++    loo = conformal.leave_one_out_coverage(Y, mean, sd, w, places=places, X=ds.X[tr])
+     f = M.field_metrics(Y, mean, w)
+     st = M.Stations(ds)
+     shocks = []
+@@ -339,8 +342,9 @@
+           "shock_score_pct_chord": finite(s["shock_score_pct"]), "shock_score_aft_pct_chord": finite(s["shock_score_aft_pct"]),
+           "shocks_reference": s["n_ref"], "shocks_missed": s["n_missed"], "shocks_false": s["n_false"]}
+     for k in (1, 2):
+-        c, worst = sd_band_coverage(Y, mean, sd, w, k)
++        c, worst, at = sd_band_coverage(Y, mean, sd, w, k, places(ds.X[tr], Y, mean, sd))
+         cv[f"coverage_{k}sd"], cv[f"coverage_{k}sd_worst_run"] = c, worst
++        cv[f"coverage_{k}sd_steep"], cv[f"coverage_{k}sd_shock"], cv["shock_runs"] = at["steep_coverage"], at["shock_coverage"], at["shock_runs"]
+     cv["band_coverage"] = loo["pointwise"]                # the bands of conformal.LEVELS, factors from the other runs
+     A, s2, e2 = w / w.sum(), (cal["sd_factor"] * conformal.scale(sd)) ** 2, (np.asarray(Y, float) - mean) ** 2
+     cv["cp_sd_rms"] = float(np.sqrt((s2 @ A).mean()))     # RMS of sd over the same runs and weights as cp_rmse
+@@ -359,11 +363,14 @@
+     pct = lambda v: f"{100 * v:.0f} %"
+     wider = [f"{cal['pointwise'][f'{v:g}'] / cal['sd_factor']:.2f} for {pct(v)}" for v in conformal.LEVELS[1:]
+              if math.isfinite(cal["pointwise"][f"{v:g}"])]
++    shock = "" if cv.get("coverage_2sd_shock") is None else (
++        f"The band does not hold at shocks: within {conformal.NEAR:g} chord of a shock mean \u00b1 2 sd holds {pct(cv['coverage_2sd_shock'])} "
++        f"({cv['shock_runs']} runs with a shock behind 10 % chord), on the steepest 5 % of the surface {pct(cv['coverage_2sd_steep'])}. ")
+     return (f"sd is the half-width of a {pct(conformal.LEVELS[0])} band, not the RMS error. Over {cv['n_runs']} runs, each "
+             f"predicted by a model fitted without it, mean \u00b1 sd holds {pct(cv['coverage_1sd'])} of the surface on average and "
+             f"{pct(cv['coverage_1sd_worst_run'])} in the worst run, mean \u00b1 2 sd {pct(cv['coverage_2sd'])} and "
+             f"{pct(cv['coverage_2sd_worst_run'])}. RMS in Cp: sd {cv['cp_sd_rms']:.4f}, error {cv['cp_rmse']:.4f}; "
+-            f"{pct(cv['sq_error_share_outside_2sd'])} of the squared error lies outside \u00b1 2 sd. "
++            f"{pct(cv['sq_error_share_outside_2sd'])} of the squared error lies outside \u00b1 2 sd. {shock}"
+             + (f"Wider bands: multiply sd by {' and '.join(wider)}. " if wider else ""))
+ 
+ 
+--- a/surrogate/m6/make_cards.py
++++ b/surrogate/m6/make_cards.py
+@@ -208,6 +208,7 @@
+ 
+ def t_coverage(c):
+     m, rows = c["selection"]["selected"], []
++    at = lambda e, n, k: "band needs more runs" if e["mean_width"] is None else one_run(k) if e.get(n) is None else f"{100 * e[n]:.1f} %"
+     for k, v in (c.get("test") or {}).items():
+         for g, d in split_groups(v["models"][m]["coverage"]):
+             for q, e in d["pointwise"].items():
+@@ -215,8 +216,10 @@
+                 few = "band needs more runs"
+                 rows.append([SETS[k], GROUPS[g], d["n_runs"], f"{100 * float(q):.0f} %",
+                              f"{100 * e['coverage']:.1f} %" if e["mean_width"] is not None else few, f"{100 * e['worst_run']:.1f} %" if e.get("worst_run") is not None else one_run(k),
++                             at(e, "steep_coverage", k),
++                             at(e, "shock_coverage", k) + (f" ({e['shock_runs']} runs)" if None not in (e["mean_width"], e.get("shock_coverage")) else ""),
+                              f"{w['hits']} of {w['n']}" if w["mean_width"] is not None else few, show(e["mean_width"], ".4f")])
+-    return ["Set", "Runs", "Number", "Nominal level", "Wing area inside the band", "Worst run", "Whole wing inside the whole-field band", "Mean width of the band, Cp"], rows
++    return ["Set", "Runs", "Number", "Nominal level", "Wing area inside the band", "Worst run", "Steepest 5 % of the area", "Within 0.05 chord of a shock", "Whole wing inside the whole-field band", "Mean width of the band, Cp"], rows
+ 
+ 
+ def t_curve(c):
+--- a/surrogate/m6/pipeline.py
++++ b/surrogate/m6/pipeline.py
+@@ -299,7 +299,7 @@
+     def select(self):
+         """Cross-validation tables, the fixed rule, and the calibration of every model from its out-of-fold residuals."""
+         ds, X, Y = self.ds, self.X, self.Y
+-        edge, ref_mean = np.zeros(len(X), bool), np.zeros(Y.shape)
++        edge, ref_mean, at = np.zeros(len(X), bool), np.zeros(Y.shape), {"places": self.wing.places, "X": X}
+         for _, fit, val in ds.cv():
+             edge[val], ref_mean[val] = ~inside_hull(X[val], X[fit]), Y[fit].mean(0)
+         self.edge = edge
+@@ -310,8 +310,8 @@
+             direct["nfield"] = direct["podgp"]
+         for m, (mean, sd) in self.oof.items():
+             r, s = self.wing.score(ds.case_ids, X, Y, mean, sd, edge, ref_mean, model=m)
+-            self.cal[m] = {**conformal.calibrate(Y, mean, sd, ds.weights), "runs": ds.case_ids,
+-                           "leave_one_out": conformal.leave_one_out_coverage(Y, mean, sd, ds.weights)}
++            self.cal[m] = {**conformal.calibrate(Y, mean, sd, ds.weights, **at), "runs": ds.case_ids,
++                           "leave_one_out": conformal.leave_one_out_coverage(Y, mean, sd, ds.weights, **at)}
+             self.load_factors[m] = S.load_factors(self.L, *direct[m])
+             a = S.load_table(ds.case_ids, edge, self.L, *direct[m], self.load_factors[m], model=m, kind="direct")
+             b = S.load_table(ds.case_ids, edge, self.wing.pressure_loads(X, Y), self.wing.pressure_loads(X, mean), model=m, kind="pressure part from field")
+@@ -438,7 +438,7 @@
+                 if n is None:
+                     p = S.load_table(ids, edge, wing.pressure_loads(X, Y), wing.pressure_loads(X, mean), model=m, kind="pressure part from field")
+                     out[m] = {"field": f, "stations": S.by_station(s), "loads": S.load_summary(d), "loads_from_field": S.load_summary(p),
+-                              "coverage": S.coverage(Y, mean, sd, wing.w, self.cal[m], edge)}
++                              "coverage": S.coverage(Y, mean, sd, wing.w, self.cal[m], edge, wing.places, X)}
+                     runs, secs, loads, fields[m] = runs + [r], secs + [s], loads + [d, p], (mean, sd)
+         return ({"n_runs": len(ids), "n_edge": int(edge.sum()), "models": out, "curve": curve},
+                 pd.concat(runs, ignore_index=True), pd.concat(secs, ignore_index=True), pd.concat(loads, ignore_index=True), fields)
+@@ -654,6 +654,7 @@
+     """What may leave the hidden folder: a list of allowed keys. No value of a single run (so no largest error), no name of a run.
+ 
+     If only one run lies inside or outside the hull, its values would follow from the totals: then only the totals are given.
++    For the same reason the coverage near shocks is given for all runs only, and only if at least two of them have a shock.
+     """
+     split = min(res["n_edge"], res["n_runs"] - res["n_edge"]) != 1
+     field = ("n_runs", "rmse", "mae", "shock_score_pct", "paired_mae_pct", "n_ref", "n_missed", "n_false", "regions",
+@@ -667,7 +668,9 @@
+              "coverage": {}}
+         for g, d in parts(v["coverage"]).items():
+             q["coverage"][g] = {"n_runs": d["n_runs"], "whole_field": d["whole_field"], "pointwise": {
+-                k: {a: e[a] for a in ("coverage", "mean_width")} for k, e in d["pointwise"].items()}}
++                k: {a: e[a] for a in ("coverage", "mean_width", *(["steep_coverage"] if "steep_coverage" in e else []),
++                                      *(["shock_coverage", "shock_runs"] if g == "all" and e.get("shock_runs", 0) > 1 else []))}
++                for k, e in d["pointwise"].items()}}
+         out["models"][m] = q
+     for m, rows in res["curve"].items():
+         out["curve"][m] = [{k: r[k] for k in ("n_fit", "rmse", "shock_score_pct", "paired_mae_pct", "n_ref", "n_missed", "n_false",
+--- a/surrogate/m6/scoring.py
++++ b/surrogate/m6/scoring.py
+@@ -38,7 +38,7 @@
+     """Mesh of a dataset folder with everything the scores need."""
+ 
+     def __init__(self, ds):
+-        self.ds, self.w, self.stations = ds, ds.weights, M.Stations(ds)
++        self.ds, self.w, self.stations, self.places = ds, ds.weights, M.Stations(ds), conformal.SteepPlaces(ds)
+         x, y, z = np.asarray(ds.coords, float).T
+         t, eta, w = ref.x_over_c(x, y), y / ref.B_SEMI, ds.weights
+         self.regions = {"upper side": z > 0, "lower side": z < 0,
+@@ -137,13 +137,14 @@
+ 
+ 
+ # ---------------------------------------------------------------- uncertainty
+-def coverage(Y, mean, sd, weights, cal, edge):
+-    """Counts and area shares inside the calibrated bands, all, interior and edge runs."""
++def coverage(Y, mean, sd, weights, cal, edge, places=None, X=None):
++    """Counts and area shares inside the calibrated bands, all, interior and edge runs. With places (Wing.places) and X also the shares held on
++    the steepest 5 % of the area and near shocks."""
+     Y, mean, sd, edge = np.asarray(Y, float), np.asarray(mean, float), np.asarray(sd, float), np.asarray(edge, bool)
+     out = {}
+     for g, k in (("all", np.ones(len(Y), bool)), ("interior", ~edge), ("edge", edge)):
+         if k.any():
+-            out[g] = conformal.coverage(Y[k], mean[k], sd[k], weights, cal)
++            out[g] = conformal.coverage(Y[k], mean[k], sd[k], weights, cal, places, None if X is None else np.asarray(X)[k])
+     return clean(out)
+ 
+ 
+--- a/surrogate/m6/templates/MODEL_CARD.md
++++ b/surrogate/m6/templates/MODEL_CARD.md
+@@ -127,6 +127,8 @@
+ {{table:coverage}}
+ 
+ The band at each point is meant to hold the stated share of the wing area, on average over runs. The whole-field band is meant to hold the entire wing.
++The average hides the places where the pressure changes fastest. Do not read the band at a shock without the column
++for the surroundings of shocks: it gives the share that the same band holds there, over the runs with a shock behind the nose region.
+ {{else}}
+ Coverage on runs that took no part in the calibration is not known yet: no test set has been opened.
+ {{/if}}
+--- a/tests/sur/test_export.py
++++ b/tests/sur/test_export.py
+@@ -154,6 +154,8 @@
+ def test_sd_statement_leaves_out_a_band_that_needs_more_runs():
+     cv = {"n_runs": 12, "coverage_1sd": 0.7, "coverage_1sd_worst_run": 0.3, "coverage_2sd": 0.9, "coverage_2sd_worst_run": 0.5,
+           "cp_sd_rms": 0.01, "cp_rmse": 0.02, "sq_error_share_outside_2sd": 0.8}
++    q = E.sd_statement({"sd_factor": 0.5, "pointwise": {"0.6827": 0.5, "0.9": 1.2, "0.95": np.inf}}, {**cv, "coverage_2sd_shock": 0.42, "coverage_2sd_steep": 0.66, "shock_runs": 5})
++    assert "within 0.05 chord of a shock mean \u00b1 2 sd holds 42 % (5 runs" in q and "steepest 5 % of the surface 66 %" in q
+     s = E.sd_statement({"sd_factor": 0.5, "pointwise": {"0.6827": 0.5, "0.9": 1.2, "0.95": np.inf}}, cv)
+     assert "multiply sd by 2.40 for 90 %. " in s and "95 %" not in s and "inf" not in s
+ 
+@@ -178,7 +180,9 @@
+     assert cv["cp_sd_rms"] == pytest.approx(np.sqrt((s**2 @ A).mean())) and cv["cp_rmse"] == pytest.approx(np.sqrt((e**2 @ A).mean()))
+     assert cv["sq_error_share_outside_2sd"] == pytest.approx(((e**2 * (e > 2 * s)) @ A).sum() / (e**2 @ A).sum())
+     assert set(cv["band_coverage"]) == set(cal["pointwise"]) and cv["band_coverage"]["0.6827"]["coverage"] == pytest.approx(cv["coverage_1sd"])
+-    assert {"coverage_2sd", "coverage_2sd_worst_run"} <= set(cv)      # the page reads these two
++    assert {"coverage_2sd", "coverage_2sd_worst_run", "coverage_2sd_shock"} <= set(cv)                      # the page reads these three
++    assert cv["coverage_1sd_steep"] == pytest.approx(cv["band_coverage"]["0.6827"]["steep_coverage"])
++    assert ("at shocks" in m["notes"]) == (cv["shock_runs"] > 0) == (cv["coverage_2sd_shock"] is not None)
+     assert "68 % band, not the RMS error" in m["notes"] and f"sd {cv['cp_sd_rms']:.4f}, error {cv['cp_rmse']:.4f}" in m["notes"]
+     ref = json.loads((out / "reference.json").read_text())["cases"]
+     assert len(ref) >= 5 and {c["inside"] for c in ref} == {True, False}
+--- a/tests/sur/test_own_dataset.py
++++ b/tests/sur/test_own_dataset.py
+@@ -456,6 +456,11 @@
+     res = lambda edge: {"n_runs": 6, "n_edge": edge, "models": {"m": {"field": groups(field), "loads": groups(load), "coverage": groups(cov)}}, "curve": {}}
+     one, two = (pipeline.aggregate_only(res(k))["models"]["m"] for k in (1, 2))
+     assert all(set(v) == {"all"} for v in one.values()) and all(set(v) == {"all", "interior", "edge"} for v in two.values())
++    for n, given in ((1, False), (2, True)):                             # near shocks: never the value of a single run, and no groups to subtract
++        cov["pointwise"]["0.9"].update(steep_coverage=0.7, steep_worst_run=0.4, shock_coverage=0.5, shock_worst_run=0.2, shock_runs=n)
++        q = {g: v["pointwise"]["0.9"] for g, v in pipeline.aggregate_only(res(2))["models"]["m"]["coverage"].items()}
++        assert ("shock_coverage" in q["all"]) == given and not any("shock_coverage" in q[g] for g in ("interior", "edge"))
++        assert all(v["steep_coverage"] == 0.7 and "worst" not in json.dumps(v) for v in q.values())
+     assert "h01" not in json.dumps(two) and "worst" not in json.dumps(two) and "max_abs" not in json.dumps(two)
+ 
+ 

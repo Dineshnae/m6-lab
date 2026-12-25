@@ -1,0 +1,41 @@
+case_id,mach,alpha_deg,split,fold,status,accepted_by,CL,CD,CMy,surrogate_cv_rmse,surrogate_cv_region
+hisa_g2_m06950_a0000_swp,0.6950,0.00,train,4,converged,absolute ranges,-1.677531e-06,0.009742534,8.212598e-06,0.00469,edge
+hisa_g2_m09300_a0000_swp,0.9300,0.00,train,8,converged,absolute ranges,-8.115014e-05,0.03724314,0.0001091632,0.04567,edge
+hisa_g2_m06950_a0610_swp,0.6950,6.10,train,1,converged,monitor,0.4273324,0.03513312,-0.2969495,0.03291,edge
+hisa_g2_m09300_a0610_swp,0.9300,6.10,train,5,converged,monitor,0.4043513,0.0852505,-0.2954364,0.06175,edge
+hisa_g2_m08100_a0000_swp,0.8100,0.00,train,6,converged,absolute ranges,4.85581e-05,0.009883763,-4.130533e-05,0.00318,interior
+hisa_g2_m08100_a0610_swp,0.8100,6.10,train,4,converged,monitor,0.4221605,0.0531061,-0.2969684,0.03681,interior
+hisa_g2_m06950_a0300_swp,0.6950,3.00,train,2,converged,monitor,0.2192942,0.0146842,-0.1556619,0.00542,interior
+hisa_g2_m09300_a0300_swp,0.9300,3.00,train,4,converged,monitor,0.1725149,0.04709112,-0.1016899,0.04970,interior
+hisa_g2_m08010_a0444_swp,0.8010,4.44,train,0,converged,monitor,0.3607225,0.02625221,-0.2500825,0.01016,interior
+hisa_g2_m08857_a0224_swp,0.8857,2.24,train,7,converged,monitor,0.2033767,0.02238914,-0.1573727,0.01539,interior
+hisa_g2_m08569_a0543_swp,0.8569,5.43,train,8,converged,monitor,0.4181286,0.05340571,-0.305234,0.04050,interior
+hisa_g2_m07233_a0012_swp,0.7233,0.12,train,2,not_converged,absolute ranges,0.009054324,0.00972754,-0.006463309,0.00274,interior
+hisa_g2_m07308_a0471_swp,0.7308,4.71,train,4,converged,monitor,0.3484806,0.02428608,-0.2428786,0.00736,interior
+hisa_g2_m08223_a0103_swp,0.8223,1.03,train,9,converged,monitor,0.08539232,0.01069645,-0.06027613,0.00413,interior
+hisa_g2_m08932_a0346_swp,0.8932,3.46,train,6,converged,monitor,0.2902805,0.03612645,-0.2238984,0.02311,interior
+hisa_g2_m07664_a0266_swp,0.7664,2.66,train,1,converged,monitor,0.2055335,0.01433575,-0.1448379,0.00487,interior
+hisa_g2_m07562_a0366_swp,0.7562,3.66,train,9,converged,monitor,0.2791854,0.01866156,-0.195634,0.00478,interior
+hisa_g2_m09036_a0284_swp,0.9036,2.84,train,5,converged,monitor,0.2272572,0.03310518,-0.1737,0.02049,interior
+hisa_g2_m08121_a0453_swp,0.8121,4.53,train,2,converged,monitor,0.3749494,0.02844122,-0.2610977,0.02436,interior
+hisa_g2_m07412_a0083_swp,0.7412,0.83,train,5,converged,monitor,0.06298082,0.01011507,-0.04473103,0.00279,interior
+hisa_g2_m07199_a0562_swp,0.7199,5.62,train,5,converged,monitor,0.4067275,0.03118793,-0.2813801,0.01744,interior
+hisa_g2_m08605_a0031_swp,0.8605,0.31,train,0,converged,absolute ranges,0.02817068,0.01077116,-0.02064054,0.00700,interior
+hisa_g2_m08823_a0425_swp,0.8823,4.25,train,1,converged,monitor,0.3603692,0.04347242,-0.276356,0.02791,interior
+hisa_g2_m08046_a0206_swp,0.8046,2.06,train,9,converged,monitor,0.1663802,0.01286446,-0.1170978,0.00431,interior
+hisa_g2_m07825_a0497_swp,0.7825,4.97,train,8,converged,monitor,0.3912448,0.02970831,-0.270456,0.01600,interior
+hisa_g2_m08766_a0115_swp,0.8766,1.15,train,1,converged,monitor,0.106643,0.01466067,-0.08142313,0.01295,interior
+hisa_g2_m08402_a0322_swp,0.8402,3.22,train,7,converged,monitor,0.2799013,0.02057398,-0.1989418,0.01565,interior
+hisa_g2_m07126_a0252_swp,0.7126,2.52,train,8,converged,monitor,0.1866176,0.01330315,-0.1324444,0.00398,interior
+hisa_g2_m07467_a0393_swp,0.7467,3.93,train,3,converged,monitor,0.2965447,0.01988791,-0.2075977,0.00467,interior
+hisa_g2_m08339_a0163_swp,0.8339,1.63,train,2,converged,monitor,0.1383691,0.0121358,-0.09761925,0.00646,interior
+hisa_g2_m09108_a0593_swp,0.9108,5.93,train,9,converged,monitor,0.4343592,0.07633568,-0.3357156,0.05987,interior
+hisa_g2_m07763_a0075_swp,0.7763,0.75,train,3,converged,monitor,0.05876204,0.01011016,-0.04165052,0.00295,interior
+hisa_g2_m07809_a0400_swp,0.7809,4.00,train,6,converged,monitor,0.3145359,0.02156602,-0.2189397,0.01232,interior
+hisa_g2_m09093_a0170_swp,0.9093,1.70,train,6,converged,monitor,0.1265297,0.02806895,-0.09327644,0.02435,interior
+hisa_g2_m08349_a0565_swp,0.8349,5.65,train,0,converged,monitor,0.4022111,0.05046199,-0.2840378,0.03278,interior
+hisa_g2_m07417_a0042_swp,0.7417,0.42,train,7,limit_cycle,absolute ranges,0.0320181,0.009814443,-0.02279257,0.00255,interior
+hisa_g2_m07071_a0521_swp,0.7071,5.21,train,7,converged,monitor,0.3750813,0.0268078,-0.2608564,0.01431,interior
+hisa_g2_m08425_a0142_swp,0.8425,1.42,train,3,converged,monitor,0.1228537,0.01187997,-0.08714561,0.00556,interior
+hisa_g2_m08747_a0311_swp,0.8747,3.11,train,3,converged,monitor,0.2823962,0.02674504,-0.2134457,0.02835,interior
+hisa_g2_m07884_a0240_swp,0.7884,2.40,train,0,converged,monitor,0.189952,0.01374302,-0.1337023,0.00381,interior

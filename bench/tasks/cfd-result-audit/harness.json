@@ -1,0 +1,12 @@
+{
+  "_canary": "M6LAB-BENCH-CANARY 7c1e4b9a-52d3-4f0e-9a6b-3d8f21c5e7a4",
+  "_note": "Image: docker build --target base -t m6bench/cfd-result-audit:1 environment. The runner mounts input and hidden.",
+  "image": "m6bench/cfd-result-audit:1",
+  "cpus": 2,
+  "memory_gb": 4,
+  "time_limit_s": 2700,
+  "input": "~/m6/bench/tasks_input/cfd-result-audit",
+  "hidden": "~/m6/bench/hidden/cfd-result-audit/final",
+  "output_cap_mb": 5,
+  "verifier": {"image": "m6bench/verifier:1", "command": "bash /tests/test.sh", "cpus": 1, "memory_gb": 1, "timeout_s": 120, "hidden_mount": "/hidden"}
+}

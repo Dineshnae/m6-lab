@@ -1,0 +1,62 @@
+{
+ "_doc": "Scheme files of the flat-plate runs, from the case folders on machine 1. `files`: sha256, to compare with frozen_setup.json.",
+ "made_by": "analysis/validation/evidence/collect.py plate",
+ "made_utc": "2026-12-24T03:45:23+00:00",
+ "folder": "~/m6/runs/dev_flatplate",
+ "cases": [
+  {
+   "case": "t0_137x97",
+   "flux": "AUSMPlusUp",
+   "template_sha256": "9b0e6bd02d25aa6516955ade96d0e4ece5f928f49abbb0ea58d2878d76dee57d",
+   "files": {
+    "system/fvSchemes": "9cdbe8079ab08c677a254d833d83c907da698fd959caba39e29dc11207dda121",
+    "constant/turbulenceProperties": "7c50a8e0748e5654beb2ba6ecc6cb75cf85fb72d10d33b67c230ae0e13674c78"
+   }
+  },
+  {
+   "case": "t0_273x193",
+   "flux": "AUSMPlusUp",
+   "template_sha256": "9b0e6bd02d25aa6516955ade96d0e4ece5f928f49abbb0ea58d2878d76dee57d",
+   "files": {
+    "system/fvSchemes": "9cdbe8079ab08c677a254d833d83c907da698fd959caba39e29dc11207dda121",
+    "constant/turbulenceProperties": "7c50a8e0748e5654beb2ba6ecc6cb75cf85fb72d10d33b67c230ae0e13674c78"
+   }
+  },
+  {
+   "case": "t0_35x25",
+   "flux": "AUSMPlusUp",
+   "template_sha256": "9b0e6bd02d25aa6516955ade96d0e4ece5f928f49abbb0ea58d2878d76dee57d",
+   "files": {
+    "system/fvSchemes": "9cdbe8079ab08c677a254d833d83c907da698fd959caba39e29dc11207dda121",
+    "constant/turbulenceProperties": "7c50a8e0748e5654beb2ba6ecc6cb75cf85fb72d10d33b67c230ae0e13674c78"
+   }
+  },
+  {
+   "case": "t0_545x385",
+   "flux": "AUSMPlusUp",
+   "template_sha256": "9b0e6bd02d25aa6516955ade96d0e4ece5f928f49abbb0ea58d2878d76dee57d",
+   "files": {
+    "system/fvSchemes": "9cdbe8079ab08c677a254d833d83c907da698fd959caba39e29dc11207dda121",
+    "constant/turbulenceProperties": "7c50a8e0748e5654beb2ba6ecc6cb75cf85fb72d10d33b67c230ae0e13674c78"
+   }
+  },
+  {
+   "case": "t0_69x49",
+   "flux": "AUSMPlusUp",
+   "template_sha256": "9b0e6bd02d25aa6516955ade96d0e4ece5f928f49abbb0ea58d2878d76dee57d",
+   "files": {
+    "system/fvSchemes": "9cdbe8079ab08c677a254d833d83c907da698fd959caba39e29dc11207dda121",
+    "constant/turbulenceProperties": "7c50a8e0748e5654beb2ba6ecc6cb75cf85fb72d10d33b67c230ae0e13674c78"
+   }
+  },
+  {
+   "case": "t0_69x49_cfl200",
+   "flux": "AUSMPlusUp",
+   "template_sha256": "9b0e6bd02d25aa6516955ade96d0e4ece5f928f49abbb0ea58d2878d76dee57d",
+   "files": {
+    "system/fvSchemes": "9cdbe8079ab08c677a254d833d83c907da698fd959caba39e29dc11207dda121",
+    "constant/turbulenceProperties": "7c50a8e0748e5654beb2ba6ecc6cb75cf85fb72d10d33b67c230ae0e13674c78"
+   }
+  }
+ ]
+}
